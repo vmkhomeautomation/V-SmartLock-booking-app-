@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vsmartlock Home Automation Technology | Official LOOCK Smart Lock Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: {
+              950: '#070d19',
+              900: '#0f172a',
+              800: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & clean micro-interactions */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- TOP COMPLIANCE & TRUST BAR -->
+  <div class="bg-navy-950 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          DTI &amp; BIR Registered
+        </span>
+        <span class="text-slate-600">•</span>
+        <span class="inline-flex items-center gap-1 text-amber-300 font-semibold">
+          🚚 FREE Metro Manila Transportation
+        </span>
+        <span class="hidden md:inline text-slate-600">•</span>
+        <span class="hidden md:inline text-slate-300">🛡️ 1-Year On-Site Warranty</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] font-semibold">
+        <span class="bg-blue-500/15 text-blue-300 border border-blue-500/30 px-2.5 py-0.5 rounded-full">
+          Digital Payment Only (GCash / BDO InstaPay)
+        </span>
+        <a href="tel:+639685385338" class="hidden sm:inline-flex items-center gap-1 text-slate-300 hover:text-white transition">
+          📞 +63 968-538-5338
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-950 via-slate-900 to-emerald-800 flex items-center justify-center shadow-md border border-emerald-500/30 shrink-0 group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 36 36" fill="none">
+            <rect x="8" y="3" width="20" height="30" rx="4" stroke="currentColor" stroke-width="2.2" fill="#070d19"/>
+            <circle cx="18" cy="11" r="3" stroke="#fbbf24" stroke-width="2"/>
+            <path d="M14 18h2m4 0h2M14 22h2m4 0h2" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M18 26.5v3" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-900 leading-none">
+              Vsmartlock <span class="text-emerald-700 font-extrabold">home automation technology</span>
+            </h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium mt-1">
+            Official LOOCK Smart Lock Partner • Supply &amp; Professional Installation
+          </p>
+        </div>
+      </a>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <a href="#catalogSection" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
+          Catalog (46 Models)
+        </a>
+        <button type="button" onclick="openRecentReceiptModal()" id="recentReceiptBtn" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+          <span>🧾 Last Receipt</span>
+        </button>
+        <a href="#checkoutSection" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>Booking</span>
+          <span id="headerCartCount" class="bg-emerald-500 text-navy-950 px-2 py-0.5 rounded-full text-xs font-black">1</span>
+          <span id="headerCartTotal" class="hidden sm:inline text-emerald-300 font-bold">₱5,999</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="bg-gradient-to-br from-navy-950 via-slate-900 to-slate-800 text-white py-9 sm:py-12 px-4 border-b border-slate-800 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="max-w-7xl mx-auto relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold">
+            ✓ All-In Packages With Installation
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-amber-400/15 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-bold">
+            🏢 SMDC • DMCI • Century • Avida &amp; Megaworld Approved
+          </span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.12]">
+          Upgrade Your Door Security With <span class="text-emerald-400">LOOCK Smart Locks</span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Transparent <strong class="text-white">With Installation</strong> pricing only—every unit includes brand-new LOOCK hardware, precision mortise installation by certified technicians, mobile app configuration, <strong class="text-emerald-300">FREE Metro Manila Transportation</strong>, and a <strong class="text-amber-300">1-Year On-Site Warranty</strong>.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#catalogSection" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-950/50 transition">
+            Explore All 46 Models
+          </a>
+          <button type="button" onclick="quickFilterCondo()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-sm transition">
+            🏢 View Condo-Approved Locks
+          </button>
+        </div>
+      </div>
+
+      <!-- Trust & Inclusions Card -->
+      <div class="lg:col-span-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Every Booking Includes</p>
+            <h3 class="text-base font-extrabold text-white">Turnkey Installation Package</h3>
+          </div>
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-black text-sm">100%</span>
+        </div>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-black mt-0.5">✓</span>
+            <span><strong>Brand-New LOOCK Smart Lock</strong> + 2 RFID Cards, 2 Mechanical Keys &amp; Alkaline Batteries</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-black mt-0.5">✓</span>
+            <span><strong>Certified On-Site Installation</strong>, Door Boring, Alignment &amp; App Setup</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-black mt-0.5">✓</span>
+            <span><strong>FREE Metro Manila Transportation</strong> (₱0 Travel Fee)</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-black mt-0.5">✓</span>
+            <span><strong>1-Year On-Site Service &amp; Parts Warranty</strong> (DTI &amp; BIR Registered)</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT GRID -->
+  <main id="catalogSection" class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- LEFT COLUMN: COMPLETE LOOCK CATALOG (8 COLS) -->
+    <div class="lg:col-span-8 space-y-5">
+
+      <!-- Search & Category Filter Controls -->
+      <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">LOOCK Smart Lock Catalog</h2>
+              <span id="visibleCountBadge" class="bg-slate-100 text-slate-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full">46 Models</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">All displayed rates are complete <strong>With Installation</strong> packages.</p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full sm:w-72">
+            <input
+              type="text"
+              id="searchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="Search model, SMDC, Face, Tuya, IP66..."
+              class="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-700 text-xs font-bold px-1">✕</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">🔍</div>
+        <h3 class="text-base font-extrabold text-slate-900">No matching LOOCK model found</h3>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">Try searching by model code (e.g., S-12, F-07, G-04), developer (SMDC, DMCI, Avida), or feature (Face, Waterproof, TTLock).</p>
+        <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-slate-800 transition">Show All 46 Models</button>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: STICKY BOOKING & CHECKOUT BUILDER (4 COLS) -->
+    <aside id="checkoutSection" class="lg:col-span-4 lg:sticky lg:top-20 space-y-5">
+      <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+
+        <!-- Checkout Header -->
+        <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-black tracking-tight">Installation Booking Builder</h2>
+            <p class="text-[11px] text-slate-300">Multi-unit packages • FREE Metro Manila Transpo</p>
+          </div>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold px-2.5 py-1 rounded-full">
+            1-Yr Warranty
+          </span>
+        </div>
+
+        <div class="p-5 space-y-5">
+
+          <!-- 1. SELECTED SMART LOCK UNITS (MULTI-UNIT SUPPORT) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Selected Smart Lock(s)</h3>
+              <a href="#catalogSection" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Add Another Lock</a>
+            </div>
+
+            <div id="cartItemsContainer" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- 2. DOOR TYPE & OPTIONAL RECTIFICATION ADD-ONS -->
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Door Type &amp; Modification Add-Ons</h3>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Primary Door Material *</label>
+              <select id="doorMaterial" required class="w-full px-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+                <option value="Wooden Door">Wooden Door (Standard Condo / House)</option>
+                <option value="Steel / Security Door">Steel / Security Door</option>
+                <option value="Aluminum / UPVC Sliding Door">Aluminum / UPVC Sliding Door</option>
+                <option value="Frameless Glass Door">Frameless Glass Door (10mm–12mm)</option>
+                <option value="Main Gate (Metal / Grill)">Main Gate (Metal / Grill Outgate)</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <span class="block text-xs font-bold text-slate-700">Optional Door Restoration / Add-Ons:</span>
+              <div id="addonsContainer" class="space-y-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. CUSTOMER LOCATION, SCHEDULE & DOOR PHOTO -->
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">3. Schedule &amp; Installation Site</h3>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+              <input type="text" id="custName" required placeholder="e.g., Maria Santos" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (09XX) *</label>
+                <input type="tel" id="custMobile" required pattern="^(09|\+639)\d{9}$" placeholder="09171234567" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+                <input type="email" id="custEmail" required placeholder="maria@email.com" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">City / Area *</label>
+                <select id="custCity" required class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="Makati City">Makati City (FREE Transpo)</option>
+                  <option value="Taguig / BGC">Taguig / BGC (FREE Transpo)</option>
+                  <option value="Mandaluyong City">Mandaluyong City (FREE Transpo)</option>
+                  <option value="Quezon City">Quezon City (FREE Transpo)</option>
+                  <option value="Pasig / Ortigas">Pasig / Ortigas (FREE Transpo)</option>
+                  <option value="Manila">Manila (FREE Transpo)</option>
+                  <option value="Pasay / MOA">Pasay / MOA (FREE Transpo)</option>
+                  <option value="Parañaque / Alabang">Parañaque / Alabang (FREE Transpo)</option>
+                  <option value="San Juan / Marikina">San Juan / Marikina (FREE Transpo)</option>
+                  <option value="Caloocan / Malabon / Navotas / Valenzuela">CAMANAVA (FREE Transpo)</option>
+                  <option value="Las Piñas / Muntinlupa">Las Piñas / Muntinlupa (FREE Transpo)</option>
+                  <option value="Nearby Province (Cavite / Laguna / Rizal / Bulacan)">Nearby Province (Cavite/Laguna/Rizal/Bulacan)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Date *</label>
+                <input type="date" id="custDate" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Time Slot *</label>
+              <div class="grid grid-cols-3 gap-1.5" id="timeSlotGroup">
+                <button type="button" onclick="selectTimeSlot('Morning (9AM–12PM)')" data-slot="Morning (9AM–12PM)" class="slot-btn py-2 px-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-[11px] font-extrabold text-center transition">
+                  Morning<br><span class="font-semibold text-[10px]">9AM–12PM</span>
+                </button>
+                <button type="button" onclick="selectTimeSlot('Afternoon (1PM–4PM)')" data-slot="Afternoon (1PM–4PM)" class="slot-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-[11px] font-bold text-center hover:bg-slate-50 transition">
+                  Afternoon<br><span class="font-medium text-[10px]">1PM–4PM</span>
+                </button>
+                <button type="button" onclick="selectTimeSlot('Late Afternoon (4PM–7PM)')" data-slot="Late Afternoon (4PM–7PM)" class="slot-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-[11px] font-bold text-center hover:bg-slate-50 transition">
+                  Late PM<br><span class="font-medium text-[10px]">4PM–7PM</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Condo / Building Name, Unit # &amp; Street Address *</label>
+              <textarea id="custAddress" rows="2" required placeholder="e.g., Tower 2, 18F Unit 1812, SMDC Jazz Residences, Nicanor Garcia St., Makati" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+
+            <!-- Door Photo Upload Preview -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-800">Door Edge / Lock Photo (Optional)</label>
+                <span class="text-[10px] font-semibold text-slate-500">Helps verify mortise fit</span>
+              </div>
+              <label for="doorPhotoInput" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 border border-dashed border-slate-300 hover:border-emerald-600 rounded-xl bg-white cursor-pointer transition text-xs font-semibold text-slate-700">
+                <span>📷 Upload Door Edge / Current Lock Photo</span>
+                <input id="doorPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'door')" />
+              </label>
+              <div id="doorPhotoPreviewBox" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <img id="doorPhotoPreviewImg" alt="Door Preview" class="w-full max-h-32 object-contain mx-auto" />
+                <button type="button" onclick="clearImageUpload('door')" class="absolute top-1.5 right-1.5 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg hover:bg-red-600">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. OPTIONAL TECHNICIAN PRIORITY TIP BOOST -->
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-950 flex items-center gap-1">
+                ⭐ Technician Priority Tip Boost
+              </span>
+              <span class="text-[10px] font-black bg-amber-400/30 text-amber-950 px-2 py-0.5 rounded-full">100% to Installer</span>
+            </div>
+            <p class="text-[11px] text-amber-900 leading-snug">
+              Optional tip — <strong>100% goes directly to your assigned installer</strong> with zero company deduction.
+            </p>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="selectTip(0)" data-tip="0" class="tip-btn py-1.5 rounded-xl text-xs font-extrabold border border-amber-600 bg-amber-600 text-white transition">₱0</button>
+              <button type="button" onclick="selectTip(200)" data-tip="200" class="tip-btn py-1.5 rounded-xl text-xs font-bold border border-amber-300 bg-white text-slate-800 hover:bg-amber-100 transition">₱200</button>
+              <button type="button" onclick="selectTip(300)" data-tip="300" class="tip-btn py-1.5 rounded-xl text-xs font-bold border border-amber-300 bg-white text-slate-800 hover:bg-amber-100 transition">₱300</button>
+              <button type="button" onclick="selectTip(500)" data-tip="500" class="tip-btn py-1.5 rounded-xl text-xs font-bold border border-amber-300 bg-white text-slate-800 hover:bg-amber-100 transition">₱500</button>
+            </div>
+          </div>
+
+          <!-- 5. ITEMIZED SUMMARY & DIGITAL PAYMENT (GCASH / BDO INSTAPAY) -->
+          <div class="border-t border-slate-200 pt-4 space-y-3.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">4. Summary &amp; Digital Payment</h3>
+
+            <!-- Itemized Breakdown Box -->
+            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2 text-xs">
+              <div class="flex justify-between text-slate-700">
+                <span>Smart Lock Package(s) With Installation</span>
+                <span id="summaryLocksSubtotal" class="font-extrabold text-slate-900">₱5,999</span>
+              </div>
+              <div id="summaryAddonsRow" class="hidden flex justify-between text-slate-700">
+                <span>Door Modification / Add-Ons</span>
+                <span id="summaryAddonsSubtotal" class="font-bold text-slate-900">₱0</span>
+              </div>
+              <div class="flex justify-between text-emerald-700 font-bold">
+                <span>Metro Manila Transportation</span>
+                <span>FREE (₱0)</span>
+              </div>
+              <div id="summaryTipRow" class="hidden flex justify-between text-amber-700 font-bold">
+                <span>Technician Tip (100% to Installer)</span>
+                <span id="summaryTipSubtotal">₱0</span>
+              </div>
+              <div class="border-t border-slate-200 pt-2 flex justify-between items-center text-sm">
+                <span class="font-extrabold text-slate-900">Grand Total</span>
+                <span id="summaryGrandTotal" class="text-lg font-black text-slate-900">₱5,999</span>
+              </div>
+            </div>
+
+            <!-- Payment Option Toggle: ₱1,000 Reservation Deposit vs Full Payment -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="payModeDepositBtn" onclick="selectPaymentMode('deposit')" class="p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition">
+                <span class="block text-[11px] font-black text-emerald-900">₱1,000 Reservation</span>
+                <span class="block text-[10px] text-emerald-700 font-medium">Balance upon install</span>
+              </button>
+              <button type="button" id="payModeFullBtn" onclick="selectPaymentMode('full')" class="p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left hover:bg-slate-50 transition">
+                <span class="block text-[11px] font-black text-slate-800">Full Payment</span>
+                <span class="block text-[10px] text-slate-500 font-medium">100% settled upfront</span>
+              </button>
+            </div>
+
+            <!-- Amount Due Now Banner -->
+            <div class="bg-navy-900 text-white rounded-2xl px-4 py-3 flex items-center justify-between">
+              <div>
+                <p id="dueNowLabel" class="text-[11px] text-slate-300 font-semibold">Reservation Deposit Due Now</p>
+                <p id="balanceNoteLabel" class="text-[10px] text-amber-300">Remaining balance due after installation</p>
+              </div>
+              <span id="amountDueNowDisplay" class="text-xl font-black text-emerald-400">₱1,000</span>
+            </div>
+
+            <!-- Digital Wallet Channel Tabs (GCash vs BDO InstaPay) -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="channelGcashBtn" onclick="selectPaymentChannel('GCash')" class="py-2 px-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                GCash Express
+              </button>
+              <button type="button" id="channelBdoBtn" onclick="selectPaymentChannel('BDO InstaPay')" class="py-2 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-50 transition">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                BDO InstaPay
+              </button>
+            </div>
+
+            <!-- GCash Card -->
+            <div id="gcashCard" class="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Official GCash Account</p>
+                  <p class="text-sm font-black">Vsmartlock / MI**E M.</p>
+                  <p class="text-xs font-mono text-blue-100 mt-0.5">0968-538-5338</p>
+                </div>
+                <div class="bg-white p-1.5 rounded-xl shrink-0">
+                  <svg class="w-14 h-14 text-blue-700" viewBox="0 0 64 64" fill="currentColor">
+                    <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="9" y="9" width="8" height="8"/>
+                    <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="47" y="9" width="8" height="8"/>
+                    <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="9" y="47" width="8" height="8"/>
+                    <rect x="28" y="8" width="8" height="8"/><rect x="8" y="28" width="8" height="8"/>
+                    <rect x="27" y="27" width="10" height="10" rx="2" fill="#0284c7"/>
+                    <rect x="44" y="28" width="12" height="6"/><rect x="28" y="44" width="6" height="12"/>
+                    <rect x="42" y="42" width="8" height="8"/><rect x="52" y="52" width="8" height="8"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-blue-900/40 rounded-xl px-3 py-1.5 text-[11px]">
+                <span>GCash Number: <strong>09685385338</strong></span>
+                <button type="button" onclick="copyToClipboard('09685385338', 'GCash number copied!')" class="font-extrabold underline text-blue-100 hover:text-white">Copy</button>
+              </div>
+            </div>
+
+            <!-- BDO InstaPay Card -->
+            <div id="bdoCard" class="hidden bg-gradient-to-r from-navy-950 to-blue-950 text-white rounded-2xl p-3.5 space-y-2.5 border border-amber-400/30 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block bg-amber-400 text-navy-950 text-[9px] font-black px-2 py-0.5 rounded uppercase mb-1">BDO InstaPay QR</span>
+                  <p class="text-sm font-black">Vsmartlock Home Automation</p>
+                  <p class="text-xs font-mono text-amber-300 mt-0.5">Acct No: 0068-4019-3224</p>
+                </div>
+                <div class="bg-white p-1.5 rounded-xl shrink-0">
+                  <svg class="w-14 h-14 text-navy-950" viewBox="0 0 64 64" fill="currentColor">
+                    <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="9" y="9" width="8" height="8"/>
+                    <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="47" y="9" width="8" height="8"/>
+                    <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <rect x="9" y="47" width="8" height="8"/>
+                    <rect x="27" y="27" width="10" height="10" rx="2" fill="#d97706"/>
+                    <rect x="28" y="6" width="6" height="10"/><rect x="6" y="28" width="10" height="6"/>
+                    <rect x="42" y="28" width="14" height="6"/><rect x="28" y="42" width="6" height="14"/>
+                    <rect x="44" y="44" width="14" height="14"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-white/10 rounded-xl px-3 py-1.5 text-[11px]">
+                <span>BDO Acct: <strong>006840193224</strong></span>
+                <button type="button" onclick="copyToClipboard('006840193224', 'BDO Account Number copied!')" class="font-extrabold underline text-amber-300 hover:text-amber-200">Copy</button>
+              </div>
+            </div>
+
+            <!-- Proof of Payment Screenshot Upload -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-800">Upload Proof of Payment Screenshot *</label>
+              <label for="receiptPhotoInput" class="flex flex-col items-center justify-center w-full p-3 border-2 border-dashed border-slate-300 hover:border-emerald-600 rounded-2xl bg-slate-50 hover:bg-emerald-50/40 cursor-pointer transition text-center">
+                <span class="text-xs font-bold text-slate-700" id="receiptFileName">📎 Attach GCash / BDO InstaPay Screenshot</span>
+                <span class="text-[10px] text-slate-400 mt-0.5">PNG, JPG, or WEBP</span>
+                <input id="receiptPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'receipt')" />
+              </label>
+              <div id="receiptPhotoPreviewBox" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                <img id="receiptPhotoPreviewImg" alt="Payment Proof" class="w-full max-h-36 object-contain mx-auto" />
+                <button type="button" onclick="clearImageUpload('receipt')" class="absolute top-1.5 right-1.5 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg hover:bg-red-600">Remove</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Payment Reference Number *</label>
+              <input type="text" id="paymentRefNumber" required placeholder="e.g., 804912345" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-black text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Confirm Installation Booking</span>
+          </button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-12 py-8 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-white font-extrabold text-sm">Vsmartlock home automation technology</p>
+        <p class="mt-0.5">Official LOOCK Smart Lock Partner • DTI &amp; BIR Registered • Metro Manila, Philippines</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-slate-300 font-semibold">
+        <span>🌐 www.loockph.com</span>
+        <span>📞 +63 968-538-5338</span>
+        <span>🛡️ 1-Year On-Site Warranty</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: VIEW FULL SPECS & BROCHURE PREVIEW                            -->
+  <!-- ===================================================================== -->
+  <div id="specsModal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span id="specModalSeries" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">LOOCK Smart Lock</span>
+          <h3 id="specModalTitle" class="text-lg font-black leading-tight">LOOCK S-12 (With Fingerprint)</h3>
+        </div>
+        <button type="button" onclick="closeSpecsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition">✕</button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <!-- Brochure Image / SVG Fallback Showcase -->
+        <div class="bg-gradient-to-b from-slate-100 to-slate-200/60 rounded-2xl p-4 border border-slate-200 flex items-center justify-center">
+          <div id="specModalVisual" class="w-full max-h-64 flex items-center justify-center"></div>
+        </div>
+
+        <!-- Condo / Rating Pill -->
+        <div id="specModalApproval" class="hidden bg-blue-50 border border-blue-200 rounded-xl px-3.5 py-2 text-xs font-extrabold text-blue-900 flex items-center gap-2">
+          <span>🏢</span>
+          <span id="specModalApprovalText"></span>
+        </div>
+
+        <!-- Unlocking Methods & Specs Checklist -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Unlocking Methods &amp; Technical Features</h4>
+          <div id="specModalFeatures" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Door Compatibility & Package Inclusions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1">
+            <p class="font-extrabold text-slate-900">🚪 Door Compatibility</p>
+            <p id="specModalCompatibility" class="text-slate-600 leading-relaxed"></p>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 space-y-1">
+            <p class="font-extrabold text-emerald-950">📦 Package Inclusions</p>
+            <ul class="text-emerald-900 space-y-0.5 font-medium">
+              <li>✓ Brand-New LOOCK Smart Lock</li>
+              <li>✓ Professional Installation</li>
+              <li>✓ FREE Metro Manila Transport</li>
+              <li>✓ 1-Year On-Site Warranty</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer CTA -->
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-300">All-In Price With Installation</span>
+          <span id="specModalPrice" class="text-2xl font-black text-white">₱5,999</span>
+        </div>
+        <button type="button" id="specModalBookBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-lg transition">
+          Book Installation →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: BOOKING CONFIRMATION & RECEIPT SUMMARY                       -->
+  <!-- ===================================================================== -->
+  <div id="confirmationModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-emerald-700 to-emerald-600 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center font-black text-lg">✓</div>
+          <div>
+            <h3 class="text-base font-black">Installation Booking Confirmed!</h3>
+            <p class="text-[11px] text-emerald-100">Vsmartlock home automation technology</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeConfirmationModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <div id="confirmationBody" class="p-5 space-y-4 overflow-y-auto text-xs">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-navy-950 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-2.5 max-w-md">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText">Added to booking</span>
+  </div>
+
+  <script>
+    /**
+     * VSMARTLOCK HOME AUTOMATION TECHNOLOGY — CUSTOMER BOOKING APPLICATION
+     * Strict Pricing Policy: Only "With Installation" package prices are displayed.
+     */
+
+    // =========================================================================
+    // 1. HIGH-DETAIL INLINE HARDWARE SVG FALLBACK ILLUSTRATIONS
+    // =========================================================================
+    function getHardwareFallbackSvg(type, accent = '#10b981') {
+      const svgs = {
+        condo_split: `
+          <svg viewBox="0 0 180 180" class="w-36 h-36 drop-shadow">
+            <rect x="44" y="16" width="40" height="148" rx="9" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="49" y="22" width="30" height="58" rx="5" fill="#0f172a"/>
+            <circle cx="64" cy="36" r="7" fill="#1e293b" stroke="${accent}" stroke-width="2.2"/>
+            <g fill="#cbd5e1" font-size="6.5" font-family="monospace" text-anchor="middle">
+              <text x="56" y="52">1</text><text x="64" y="52">2</text><text x="72" y="52">3</text>
+              <text x="56" y="61">4</text><text x="64" y="61">5</text><text x="72" y="61">6</text>
+              <text x="56" y="70">7</text><text x="64" y="70">8</text><text x="72" y="70">9</text>
+            </g>
+            <rect x="36" y="92" width="52" height="12" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <rect x="102" y="16" width="38" height="148" rx="9" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="108" y="30" width="26" height="36" rx="4" fill="#1e293b"/>
+            <rect x="96" y="92" width="50" height="12" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="121" cy="134" r="9" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          </svg>`,
+        lever_lock: `
+          <svg viewBox="0 0 180 180" class="w-36 h-36 drop-shadow">
+            <rect x="46" y="14" width="38" height="152" rx="9" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <rect x="51" y="22" width="28" height="54" rx="4" fill="#1e293b"/>
+            <g fill="#94a3b8" font-size="6.5" font-family="monospace" text-anchor="middle">
+              <text x="58" y="35">1</text><text x="65" y="35">2</text><text x="72" y="35">3</text>
+              <text x="58" y="45">4</text><text x="65" y="45">5</text><text x="72" y="45">6</text>
+              <text x="58" y="55">7</text><text x="65" y="55">8</text><text x="72" y="55">9</text>
+              <text x="65" y="65">0</text>
+            </g>
+            <circle cx="58" cy="94" r="7.5" fill="#020617" stroke="${accent}" stroke-width="2.2"/>
+            <rect x="54" y="88" width="52" height="12" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+            <rect x="104" y="14" width="36" height="152" rx="9" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <rect x="92" y="88" width="44" height="12" rx="6" fill="#334155"/>
+            <circle cx="122" cy="134" r="8" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+          </svg>`,
+        deadbolt_lock: `
+          <svg viewBox="0 0 180 180" class="w-36 h-36 drop-shadow">
+            <rect x="46" y="26" width="42" height="128" rx="11" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <circle cx="67" cy="48" r="10" fill="#1e293b" stroke="${accent}" stroke-width="2.4"/>
+            <g fill="#e2e8f0" font-size="7" font-family="monospace" text-anchor="middle">
+              <text x="57" y="74">1</text><text x="67" y="74">2</text><text x="77" y="74">3</text>
+              <text x="57" y="86">4</text><text x="67" y="86">5</text><text x="77" y="86">6</text>
+              <text x="57" y="98">7</text><text x="67" y="98">8</text><text x="77" y="98">9</text>
+              <text x="67" y="110">0</text>
+            </g>
+            <rect x="57" y="124" width="20" height="14" rx="3" fill="#1e293b" stroke="#64748b"/>
+            <rect x="104" y="34" width="38" height="112" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <circle cx="123" cy="94" r="14" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="120" y="82" width="6" height="24" rx="3" fill="#cbd5e1"/>
+          </svg>`,
+        glass_lock: `
+          <svg viewBox="0 0 180 180" class="w-36 h-36 drop-shadow">
+            <rect x="38" y="24" width="48" height="132" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <g fill="#e2e8f0" font-size="7.5" font-family="monospace" text-anchor="middle">
+              <text x="50" y="48">1</text><text x="62" y="48">2</text><text x="74" y="48">3</text>
+              <text x="50" y="61">4</text><text x="62" y="61">5</text><text x="74" y="61">6</text>
+              <text x="50" y="74">7</text><text x="62" y="74">8</text><text x="74" y="74">9</text>
+              <text x="62" y="87">0</text>
+            </g>
+            <circle cx="62" cy="126" r="11" fill="#1e293b" stroke="${accent}" stroke-width="2.5"/>
+            <rect x="86" y="78" width="14" height="24" rx="2" fill="#94a3b8"/>
+            <rect x="100" y="24" width="42" height="132" rx="10" fill="#334155" stroke="#64748b" stroke-width="2"/>
+          </svg>`,
+        outgate_lock: `
+          <svg viewBox="0 0 180 180" class="w-36 h-36 drop-shadow">
+            <rect x="30" y="20" width="42" height="140" rx="9" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <circle cx="51" cy="40" r="9" fill="#1e293b" stroke="${accent}" stroke-width="2.4"/>
+            <g fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">
+              <text x="41" y="64">1</text><text x="51" y="64">2</text><text x="61" y="64">3</text>
+              <text x="41" y="76">4</text><text x="51" y="76">5</text><text x="61" y="76">6</text>
+              <text x="41" y="88">7</text><text x="51" y="88">8</text><text x="61" y="88">9</text>
+              <text x="51" y="100">0</text>
+            </g>
+            <rect x="84" y="76" width="54" height="68" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="111" cy="110" r="13" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <rect x="142" y="76" width="16" height="68" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          </svg>`,
+        push_pull: `
+          <svg viewBox="0 0 180 180" class="w-36 h-36 drop-shadow">
+            <!-- Indoor Screen Unit -->
+            <rect x="36" y="12" width="44" height="156" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <rect x="42" y="18" width="32" height="44" rx="4" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.2"/>
+            <rect x="32" y="74" width="22" height="46" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+            <circle cx="58" cy="138" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8"/>
+            <!-- Outdoor 3D Face + Push-Pull Handle Unit -->
+            <rect x="96" y="12" width="46" height="156" rx="10" fill="#090d16" stroke="#334155" stroke-width="2"/>
+            <ellipse cx="119" cy="30" rx="13" ry="7" fill="#1e293b" stroke="${accent}" stroke-width="1.8"/>
+            <circle cx="114" cy="30" r="2" fill="#38bdf8"/><circle cx="124" cy="30" r="2" fill="#ef4444"/>
+            <g fill="#94a3b8" font-size="6.5" font-family="monospace" text-anchor="middle">
+              <text x="110" y="50">1</text><text x="119" y="50">2</text><text x="128" y="50">3</text>
+              <text x="110" y="60">4</text><text x="119" y="60">5</text><text x="128" y="60">6</text>
+              <text x="110" y="70">7</text><text x="119" y="70">8</text><text x="128" y="70">9</text>
+            </g>
+            <rect x="103" y="82" width="32" height="66" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="119" cy="96" r="6" fill="#090d16" stroke="${accent}" stroke-width="2"/>
+          </svg>`
+      };
+      return svgs[type] || svgs.lever_lock;
+    }
+
+    function renderLockThumbnail(item, isLarge = false) {
+      const fallbackSvg = getHardwareFallbackSvg(item.fallbackType, item.accent);
+      const imgClasses = isLarge
+        ? 'max-h-60 w-auto object-contain rounded-xl drop-shadow-md'
+        : 'h-40 w-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105';
+      return `
+        <img
+          src="${item.image}"
+          alt="${item.model}"
+          loading="lazy"
+          class="${imgClasses}"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden flex items-center justify-center">
+          ${fallbackSvg}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. COMPLETE LOOCK SMART LOCK CATALOG (46 MODELS — WITH INSTALLATION ONLY)
+    // =========================================================================
+    const LOOCK_CATALOG = [
+      // --- CONDO APPROVED SERIES (6 MODELS) ---
+      {
+        id: 'loock-s11',
+        model: 'LOOCK S-11 (Without Fingerprint)',
+        category: 'Condo Approved',
+        series: 'SMDC • DMCI • Century Approved',
+        condoTag: 'SMDC • DMCI • Century Approved',
+        app: 'TTLock App',
+        installedPrice: 5499,
+        image: 'images/1000067054.png',
+        fallbackType: 'condo_split',
+        accent: '#38bdf8',
+        compatibility: 'Approved for SMDC, DMCI, and Century Properties condo fire-rated doors (35mm–65mm thickness).',
+        features: ['TTLock App Control', 'Passcode / PIN', 'RFID Card (2x)', 'Mechanical Key (2x)', 'Temporary Passcode', 'Built-in Doorbell', 'Emergency USB Power Port', 'Moisture-Proof']
+      },
+      {
+        id: 'loock-s12',
+        model: 'LOOCK S-12 (With Fingerprint)',
+        category: 'Condo Approved',
+        series: 'SMDC • DMCI • Century Approved',
+        condoTag: 'SMDC • DMCI • Century Approved',
+        app: 'TTLock App',
+        installedPrice: 5999,
+        image: 'images/1000067055.png',
+        fallbackType: 'condo_split',
+        accent: '#10b981',
+        compatibility: 'Best-selling condo-compliant lock for SMDC, DMCI & Century units (35mm–65mm wooden/fire-rated doors).',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card (2x)', 'Mechanical Key (2x)', 'Temporary Passcode', 'Built-in Doorbell', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-s01',
+        model: 'LOOCK S-01',
+        category: 'Condo Approved',
+        series: 'SMDC • DMCI • Century Approved',
+        condoTag: 'SMDC • DMCI • Century Approved',
+        app: 'TTLock App',
+        installedPrice: 6499,
+        image: 'images/loock-s01.png',
+        fallbackType: 'condo_split',
+        accent: '#38bdf8',
+        compatibility: 'Engineered for SMDC, DMCI & Century condo main doors requiring split-escutcheon mortise compliance.',
+        features: ['TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Anti-Peep Virtual Password']
+      },
+      {
+        id: 'loock-s02',
+        model: 'LOOCK S-02',
+        category: 'Condo Approved',
+        series: 'SMDC • DMCI • Century Approved',
+        condoTag: 'SMDC • DMCI • Century Approved',
+        app: 'TTLock App',
+        installedPrice: 6999,
+        image: 'images/loock-s02.png',
+        fallbackType: 'condo_split',
+        accent: '#10b981',
+        compatibility: 'Upgraded biometric model approved by SMDC, DMCI, and Century property management offices.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-a11-avida',
+        model: 'LOOCK A-11 (Avida & Megaworld)',
+        category: 'Condo Approved',
+        series: 'Avida & Megaworld Approved',
+        condoTag: 'Avida & Megaworld Approved',
+        app: 'TTLock App',
+        installedPrice: 5999,
+        image: 'images/1000067064.png',
+        fallbackType: 'deadbolt_lock',
+        accent: '#3b82f6',
+        compatibility: 'Specifically sized for Avida Land & Megaworld condo deadbolt cutouts without altering existing lever handles.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-a11-cnc',
+        model: 'LOOCK A-11 (CNC Engraving)',
+        category: 'Condo Approved',
+        series: 'Avida & Megaworld Approved • CNC',
+        condoTag: 'Avida & Megaworld Approved',
+        app: 'TTLock App',
+        installedPrice: 5999,
+        image: 'images/1000067065.png',
+        fallbackType: 'deadbolt_lock',
+        accent: '#06b6d4',
+        compatibility: 'CNC-milled alloy edition for Avida & Megaworld condominiums and standard deadbolt residential doors.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'CNC Alloy Housing']
+      },
+
+      // --- LEVER, HOTEL & DEADBOLT SERIES (13 MODELS) ---
+      {
+        id: 'loock-s10',
+        model: 'LOOCK S-10 Hotel Lock',
+        category: 'Lever & Deadbolt',
+        series: 'Hospitality & Airbnb Series',
+        condoTag: '',
+        app: 'TTHotel App',
+        installedPrice: 5999,
+        image: 'images/1000067056.png',
+        fallbackType: 'condo_split',
+        accent: '#94a3b8',
+        compatibility: 'Ideal for hotels, condotels, Airbnb suites, and commercial offices (35mm–65mm doors).',
+        features: ['TTHotel App System', 'RFID Hotel Keycard', 'Mechanical Key', 'Moisture-Proof', 'Property Management Sync']
+      },
+      {
+        id: 'loock-h21',
+        model: 'LOOCK H-21 Hotel Lock',
+        category: 'Lever & Deadbolt',
+        series: 'Hospitality & Airbnb Series',
+        condoTag: '',
+        app: 'TTHotel App',
+        installedPrice: 4999,
+        image: 'images/1000067057.png',
+        fallbackType: 'lever_lock',
+        accent: '#94a3b8',
+        compatibility: 'Designed for boutique hotels, dormitories, offices, and rental bedrooms.',
+        features: ['TTHotel App System', 'RFID Hotel Keycard', 'Mechanical Key', 'ANSI / Euro Mortise Support']
+      },
+      {
+        id: 'loock-b02',
+        model: 'LOOCK B-02 Deadbolt',
+        category: 'Lever & Deadbolt',
+        series: 'Smart Deadbolt Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 4999,
+        image: 'images/1000067058.png',
+        fallbackType: 'deadbolt_lock',
+        accent: '#06b6d4',
+        compatibility: 'Fits standard tubular deadbolt holes (54mm bore) on wooden and steel doors.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-b02-frosted',
+        model: 'LOOCK B-02 Frosted Deadbolt',
+        category: 'Lever & Deadbolt',
+        series: 'Frosted Deadbolt Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 4999,
+        image: 'images/1000067059.png',
+        fallbackType: 'deadbolt_lock',
+        accent: '#38bdf8',
+        compatibility: 'Matte anti-fingerprint frosted finish for standard tubular deadbolt doors (35mm–55mm).',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Frosted Anti-Smudge Finish']
+      },
+      {
+        id: 'loock-b11',
+        model: 'LOOCK B-11 Compact Deadbolt',
+        category: 'Lever & Deadbolt',
+        series: 'Compact Deadbolt Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 4499,
+        image: 'images/1000067060.png',
+        fallbackType: 'deadbolt_lock',
+        accent: '#10b981',
+        compatibility: 'Compact smart deadbolt ideal for bedroom doors, home offices, and secondary entrances.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-b03',
+        model: 'LOOCK B-03 Smart Deadbolt',
+        category: 'Lever & Deadbolt',
+        series: 'Smart Deadbolt Series',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 4999,
+        image: 'images/1000067061.png',
+        fallbackType: 'deadbolt_lock',
+        accent: '#a855f7',
+        compatibility: 'Easy retrofit for existing cylindrical/tubular lockset doors (35mm–55mm).',
+        features: ['Biometric Fingerprint', 'Tuya App Control', 'Passcode / PIN', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-a01',
+        model: 'LOOCK A-01 Slim Lever',
+        category: 'Lever & Deadbolt',
+        series: 'Slim Lever Mortise Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 5499,
+        image: 'images/1000067062.png',
+        fallbackType: 'lever_lock',
+        accent: '#38bdf8',
+        compatibility: 'Sleek universal lever lock for wooden, composite, and aluminum frame doors.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-a10',
+        model: 'LOOCK A-10 Smart Lever',
+        category: 'Lever & Deadbolt',
+        series: 'Heavy-Duty Lever Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 6499,
+        image: 'images/1000067063.png',
+        fallbackType: 'lever_lock',
+        accent: '#38bdf8',
+        compatibility: 'Full-body smart lever lock for residential main doors, townhouses, and offices.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-a04',
+        model: 'LOOCK A-04 Frosted Lever',
+        category: 'Lever & Deadbolt',
+        series: 'Frosted Lever Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 5499,
+        image: 'images/1000067066.png',
+        fallbackType: 'lever_lock',
+        accent: '#2dd4bf',
+        compatibility: 'Scratch-resistant frosted keypad lever lock for bedroom and main wooden doors.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-a05',
+        model: 'LOOCK A-05 Lever Lock',
+        category: 'Lever & Deadbolt',
+        series: 'Smart Lever Series',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 4999,
+        image: 'images/1000067067.png',
+        fallbackType: 'lever_lock',
+        accent: '#10b981',
+        compatibility: 'Value-packed Tuya-enabled smart lever lock for interior and main doors.',
+        features: ['Biometric Fingerprint', 'Tuya App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-a12-ttlock',
+        model: 'LOOCK A-12 Blue Gem (TTLock)',
+        category: 'Lever & Deadbolt',
+        series: 'Blue Gem Tempered Glass Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 5999,
+        image: 'images/1000067068.png',
+        fallbackType: 'lever_lock',
+        accent: '#38bdf8',
+        compatibility: 'Sapphire-blue tempered panel lever lock for wooden and security doors.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Sunproof & Moisture-Proof']
+      },
+      {
+        id: 'loock-a12-tuya',
+        model: 'LOOCK A-12 Blue Gem (Tuya WiFi)',
+        category: 'Lever & Deadbolt',
+        series: 'Blue Gem Built-in WiFi Series',
+        condoTag: '',
+        app: 'Tuya WiFi App',
+        installedPrice: 6499,
+        image: 'images/1000067069.png',
+        fallbackType: 'lever_lock',
+        accent: '#f97316',
+        compatibility: 'Direct built-in WiFi (no gateway needed) for remote unlock logs and temporary passcodes.',
+        features: ['Direct Tuya WiFi App', 'Biometric Fingerprint', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Sunproof & Moisture-Proof']
+      },
+      {
+        id: 'loock-a02',
+        model: 'LOOCK A-02 Waterproof IP65',
+        category: 'Lever & Deadbolt',
+        series: 'IP65 Weather-Sealed Lever',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 5999,
+        image: 'images/1000067070.png',
+        fallbackType: 'lever_lock',
+        accent: '#0ea5e9',
+        compatibility: 'IP65 splash- and rain-resistant lever lock for semi-outdoor doors, balconies, and roof decks.',
+        features: ['Waterproof IP65', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode']
+      },
+
+      // --- GLASS DOOR & MAGNETIC LOCK SERIES (7 MODELS) ---
+      {
+        id: 'loock-g01',
+        model: 'LOOCK G-01 Glass Door Lock',
+        category: 'Glass & Magnetic',
+        series: 'Frameless Glass Door Series',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 5499,
+        image: 'images/1000067073.png',
+        fallbackType: 'glass_lock',
+        accent: '#3b82f6',
+        compatibility: 'No-drill clamp mount for 10mm–12mm single or double frameless tempered glass doors.',
+        features: ['Biometric Fingerprint', 'Tuya App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-g01-frosted',
+        model: 'LOOCK G-01 Frosted Glass',
+        category: 'Glass & Magnetic',
+        series: 'Frosted Glass Door Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 5999,
+        image: 'images/1000067074.png',
+        fallbackType: 'glass_lock',
+        accent: '#94a3b8',
+        compatibility: 'Frosted matte edition for 10mm–12mm office, clinic, and retail frameless glass doors.',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Temporary Passcode', 'Built-in Doorbell', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-g02',
+        model: 'LOOCK G-02 Face Glass Lock',
+        category: 'Glass & Magnetic',
+        series: '3D Facial Recognition Glass Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 6499,
+        image: 'images/1000067075.png',
+        fallbackType: 'glass_lock',
+        accent: '#10b981',
+        compatibility: 'Touchless 3D Face ID glass door lock for commercial offices, showrooms, and modern homes.',
+        features: ['Facial Recognition', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Temporary Passcode', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-g11',
+        model: 'LOOCK G-11 CNC Glass Lock',
+        category: 'Glass & Magnetic',
+        series: 'CNC Alloy Glass Door Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 5999,
+        image: 'images/1000067076.png',
+        fallbackType: 'glass_lock',
+        accent: '#38bdf8',
+        compatibility: 'Precision CNC metal body for single-swing or sliding frameless glass doors (10mm–12mm).',
+        features: ['Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Temporary Passcode', 'Built-in Doorbell', 'Emergency USB Power Port']
+      },
+      {
+        id: 'loock-g01a',
+        model: 'LOOCK G-01A Magnetic Lock (Silver)',
+        category: 'Glass & Magnetic',
+        series: 'Heavy-Duty Electromagnetic Access',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 11999,
+        image: 'images/1000067077.png',
+        fallbackType: 'glass_lock',
+        accent: '#3b82f6',
+        compatibility: '600-lb holding force magnetic lock kit for glass, wooden, or aluminum office doors.',
+        features: ['Heavy-Duty Magnetic Lock', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-g01b-silver',
+        model: 'LOOCK G-01B Magnetic Lock (Silver)',
+        category: 'Glass & Magnetic',
+        series: 'Face ID Electromagnetic Access',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 11999,
+        image: 'images/1000067078.png',
+        fallbackType: 'glass_lock',
+        accent: '#38bdf8',
+        compatibility: 'Commercial Face ID + Magnetic Lock system with exit button and power supply integration.',
+        features: ['Facial Recognition', 'Heavy-Duty Magnetic Lock', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-g01b-black',
+        model: 'LOOCK G-01B Magnetic Lock (Black)',
+        category: 'Glass & Magnetic',
+        series: 'Executive Black Face ID Magnetic',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 12999,
+        image: 'images/1000067079.png',
+        fallbackType: 'glass_lock',
+        accent: '#f59e0b',
+        compatibility: 'Executive matte-black Face ID magnetic lock system for corporate offices and glass entrances.',
+        features: ['Facial Recognition', 'Heavy-Duty Magnetic Lock', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Built-in Doorbell']
+      },
+
+      // --- SLIDING/SWING & OUTGATE IP66 SERIES (10 MODELS) ---
+      {
+        id: 'loock-g06a',
+        model: 'LOOCK G-06A Sliding/Swing',
+        category: 'Sliding & Outgate',
+        series: 'Narrow-Stile Aluminum & UPVC Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 7499,
+        image: 'images/1000067082.png',
+        fallbackType: 'lever_lock',
+        accent: '#38bdf8',
+        compatibility: 'Ultra-slim 38mm body for aluminum profile, UPVC sliding patio doors, and narrow-frame doors.',
+        features: ['Waterproof & Sunproof', 'Moisture-Proof', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key']
+      },
+      {
+        id: 'loock-g06b',
+        model: 'LOOCK G-06B Sliding/Swing',
+        category: 'Sliding & Outgate',
+        series: 'Handle-Free Slim Sliding Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 7499,
+        image: 'images/1000067083.png',
+        fallbackType: 'lever_lock',
+        accent: '#a855f7',
+        compatibility: 'Flush handle-free design for overlapping sliding screen doors and aluminum balcony doors.',
+        features: ['Waterproof & Sunproof', 'Moisture-Proof', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Mechanical Key']
+      },
+      {
+        id: 'loock-g07a',
+        model: 'LOOCK G-07A Sliding/Swing Lever',
+        category: 'Sliding & Outgate',
+        series: 'Weatherproof Slim Lever Series',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 6999,
+        image: 'images/1000067084.png',
+        fallbackType: 'lever_lock',
+        accent: '#06b6d4',
+        compatibility: 'Slim profile with lever handle for aluminum swing/sliding doors and outdoor service doors.',
+        features: ['Waterproof & Sunproof', 'Moisture-Proof', 'Biometric Fingerprint', 'Tuya App Control', 'Passcode / PIN', 'RFID Card', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-g07b',
+        model: 'LOOCK G-07B Sliding/Swing Slim',
+        category: 'Sliding & Outgate',
+        series: 'Weatherproof Slim Flush Series',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 6999,
+        image: 'images/1000067085.png',
+        fallbackType: 'lever_lock',
+        accent: '#06b6d4',
+        compatibility: 'Zero-protrusion slim body engineered for tight-clearance sliding glass and aluminum doors.',
+        features: ['Waterproof & Sunproof', 'Moisture-Proof', 'Biometric Fingerprint', 'Tuya App Control', 'Passcode / PIN', 'RFID Card', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-g26',
+        model: 'LOOCK G-26 Frosted Sliding/Swing',
+        category: 'Sliding & Outgate',
+        series: 'Flagship Face ID Slim Sliding Series',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 12999,
+        image: 'images/1000067086.png',
+        fallbackType: 'lever_lock',
+        accent: '#38bdf8',
+        compatibility: 'Flagship IP66 Face ID slim lock for high-end aluminum/UPVC sliding and swing doors.',
+        features: ['Facial Recognition', 'Waterproof IP66 & Sunproof', 'Biometric Fingerprint', 'TTLock App Control', 'Passcode / PIN', 'RFID Card', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-g04',
+        model: 'LOOCK G-04 Outgate IP66',
+        category: 'Sliding & Outgate',
+        series: 'Outdoor Main Gate Series',
+        condoTag: '',
+        app: 'TTLock / Tuya App',
+        installedPrice: 6999,
+        image: 'images/1000067087.png',
+        fallbackType: 'outgate_lock',
+        accent: '#38bdf8',
+        compatibility: 'Heavy-duty IP66 rainproof & sunproof rim lock for outdoor metal, steel, and wooden perimeter gates.',
+        features: ['Waterproof IP66 & Sunproof', 'Biometric Fingerprint', 'TTLock / Tuya App', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode']
+      },
+      {
+        id: 'loock-g04c',
+        model: 'LOOCK G-04C Outgate Two-Way',
+        category: 'Sliding & Outgate',
+        series: 'Dual-Side Auth Outgate Series',
+        condoTag: '',
+        app: 'TTLock / Tuya App',
+        installedPrice: 8499,
+        image: 'images/1000067088.png',
+        fallbackType: 'outgate_lock',
+        accent: '#f97316',
+        compatibility: 'Both outside AND inside require fingerprint/PIN/card—prevents reaching through grill gates to unlock.',
+        features: ['Two-Way Authentication', 'Waterproof IP66 & Sunproof', 'Biometric Fingerprint', 'TTLock / Tuya App', 'Passcode / PIN', 'RFID Card', 'Mechanical Key']
+      },
+      {
+        id: 'loock-g24b',
+        model: 'LOOCK G-24B Face Outgate',
+        category: 'Sliding & Outgate',
+        series: 'Facial Recognition Outgate Series',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 8499,
+        image: 'images/1000067089.png',
+        fallbackType: 'outgate_lock',
+        accent: '#10b981',
+        compatibility: 'Hands-free 3D Facial Recognition rim lock for residential driveway and pedestrian gates.',
+        features: ['Facial Recognition', 'Waterproof IP54', 'Biometric Fingerprint', 'Tuya App Control', 'Passcode / PIN', 'RFID Card', 'Temporary Passcode']
+      },
+      {
+        id: 'loock-g34a',
+        model: 'LOOCK G-34A Outgate IP66',
+        category: 'Sliding & Outgate',
+        series: 'Heavy-Duty IP66 Gate Series',
+        condoTag: '',
+        app: 'Tuya / TTLock App',
+        installedPrice: 7499,
+        image: 'images/1000067090.png',
+        fallbackType: 'outgate_lock',
+        accent: '#06b6d4',
+        compatibility: 'Reinforced weather-sealed IP66 gate lock for exposed outdoor metal and grill gates.',
+        features: ['Waterproof IP66 & Sunproof', 'Biometric Fingerprint', 'Tuya / TTLock App', 'Passcode / PIN', 'RFID Card', 'Mechanical Key', 'Temporary Passcode']
+      },
+      {
+        id: 'loock-g34c',
+        model: 'LOOCK G-34C Outgate Two-Way',
+        category: 'Sliding & Outgate',
+        series: 'Pro Dual-Side IP66 Gate Series',
+        condoTag: '',
+        app: 'Tuya / TTLock App',
+        installedPrice: 8999,
+        image: 'images/1000067091.png',
+        fallbackType: 'outgate_lock',
+        accent: '#10b981',
+        compatibility: 'Top-tier dual-sided biometric authentication outgate lock for open-grill perimeter gates.',
+        features: ['Two-Way Authentication', 'Waterproof IP66 & Sunproof', 'Biometric Fingerprint', 'Tuya / TTLock App', 'Passcode / PIN', 'RFID Card', 'Mechanical Key']
+      },
+
+      // --- FLAGSHIP PUSH-PULL F-SERIES (10 MODELS) ---
+      {
+        id: 'loock-f11',
+        model: 'LOOCK F-11 Push-Pull',
+        category: 'Push-Pull Flagship',
+        series: '3D Face + Palm Vein + Active Intercom',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 7999,
+        image: 'images/1000067093.png',
+        fallbackType: 'push_pull',
+        accent: '#38bdf8',
+        compatibility: 'Fully automatic push-pull mortise lock with indoor HD viewer for main wooden & steel doors (40mm–90mm).',
+        features: ['3D Facial Recognition', 'Palm Vein Unlock', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-f05',
+        model: 'LOOCK F-05 Push-Pull',
+        category: 'Push-Pull Flagship',
+        series: '3D Face + Palm Vein + Active Intercom',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 8499,
+        image: 'images/1000067098.png',
+        fallbackType: 'push_pull',
+        accent: '#06b6d4',
+        compatibility: 'Ergonomic integrated push-pull body with wide-angle indoor screen for main residential doors.',
+        features: ['3D Facial Recognition', 'Palm Vein Unlock', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-f20',
+        model: 'LOOCK F-20 Push-Pull',
+        category: 'Push-Pull Flagship',
+        series: '3D Face + Palm Vein + Active Intercom',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 8999,
+        image: 'images/1000067094.png',
+        fallbackType: 'push_pull',
+        accent: '#3b82f6',
+        compatibility: 'Next-gen 3D structured light Face ID & Palm Vein flagship push-pull lock for main entrances.',
+        features: ['3D Facial Recognition', 'Palm Vein Unlock', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-f21',
+        model: 'LOOCK F-21 Frosted Push-Pull',
+        category: 'Push-Pull Flagship',
+        series: 'Frosted Flagship • TTLock',
+        condoTag: '',
+        app: 'TTLock App',
+        installedPrice: 8999,
+        image: 'images/1000067095.png',
+        fallbackType: 'push_pull',
+        accent: '#a855f7',
+        compatibility: 'Matte frosted flagship push-pull lock combining TTLock ecosystem with Face ID & Palm Vein.',
+        features: ['3D Facial Recognition', 'Palm Vein Unlock', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'TTLock App Control', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-f12',
+        model: 'LOOCK F-12 Push-Pull',
+        category: 'Push-Pull Flagship',
+        series: '3D Face + Palm Vein + Active Intercom',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 8999,
+        image: 'images/1000067096.png',
+        fallbackType: 'push_pull',
+        accent: '#60a5fa',
+        compatibility: 'Sleek vertical contour push-pull lock with live mobile video call when visitors press the doorbell.',
+        features: ['3D Facial Recognition', 'Palm Vein Unlock', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-f03',
+        model: 'LOOCK F-03 Waterproof IP65',
+        category: 'Push-Pull Flagship',
+        series: 'IP65 Weatherproof Push-Pull Flagship',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 9999,
+        image: 'images/1000067097.png',
+        fallbackType: 'push_pull',
+        accent: '#f97316',
+        compatibility: 'Bronze-accented IP65 weather-sealed flagship push-pull lock for semi-exposed main doors.',
+        features: ['Waterproof IP65', '3D Facial Recognition', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-f04-v1',
+        model: 'LOOCK F-04 CNC Engraving V1',
+        category: 'Push-Pull Flagship',
+        series: 'CNC Aviation-Grade Alloy Flagship',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 11499,
+        image: 'images/1000067099.png',
+        fallbackType: 'push_pull',
+        accent: '#38bdf8',
+        compatibility: 'Precision CNC-engraved unibody aluminum flagship lock for luxury homes and executive condos.',
+        features: ['CNC Engraving Unibody', '3D Facial Recognition', 'Palm Vein Unlock', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control']
+      },
+      {
+        id: 'loock-f04-v2',
+        model: 'LOOCK F-04 CNC Engraving V2',
+        category: 'Push-Pull Flagship',
+        series: 'CNC Engraving V2 Flagship',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 11999,
+        image: 'images/1000067100.png',
+        fallbackType: 'push_pull',
+        accent: '#10b981',
+        compatibility: 'Updated V2 CNC-machined unibody push-pull lock with dual infrared night vision & palm vein.',
+        features: ['CNC Engraving Unibody V2', '3D Facial Recognition', 'Palm Vein Unlock', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control']
+      },
+      {
+        id: 'loock-f06',
+        model: 'LOOCK F-06 IP66 Waterproof',
+        category: 'Push-Pull Flagship',
+        series: 'All-Weather IP66 Push-Pull Flagship',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 12999,
+        image: 'images/1000067101.png',
+        fallbackType: 'push_pull',
+        accent: '#0ea5e9',
+        compatibility: 'Full IP66 rainproof & sunproof flagship push-pull smart lock built for exposed main doors.',
+        features: ['Waterproof IP66 & Sunproof', '3D Facial Recognition', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control', 'Built-in Doorbell']
+      },
+      {
+        id: 'loock-f07',
+        model: 'LOOCK F-07 Luxury Flagship',
+        category: 'Push-Pull Flagship',
+        series: 'Ultimate Luxury Smart Lock Edition',
+        condoTag: '',
+        app: 'Tuya App',
+        installedPrice: 15999,
+        image: 'images/1000067102.png',
+        fallbackType: 'push_pull',
+        accent: '#fbbf24',
+        compatibility: 'Vsmartlock & LOOCK flagship luxury edition with IP66 weatherproofing, 3D Face ID, and live intercom.',
+        features: ['Luxury Flagship Edition', 'Waterproof IP66 & Sunproof', '3D Facial Recognition', 'Active Video Intercom', 'Active Monitoring', 'Biometric Fingerprint', 'Tuya App Control']
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'All', label: 'All Models (46)' },
+      { id: 'Condo Approved', label: '🏢 Condo Approved (SMDC/DMCI/Avida)' },
+      { id: 'Push-Pull Flagship', label: '✨ Flagship Push-Pull (F-Series)' },
+      { id: 'Lever & Deadbolt', label: '🔑 Lever & Deadbolt' },
+      { id: 'Glass & Magnetic', label: '🪟 Glass & Magnetic' },
+      { id: 'Sliding & Outgate', label: '🌧️ Sliding/Swing & Outgate' }
+    ];
+
+    const DOOR_ADDONS = [
+      { id: 'addon-wood-patch', title: 'Old Mortise Hole Restoration / Wood Patching', price: 800 },
+      { id: 'addon-steel-cut', title: 'Steel / Security Door Cutting & Modification', price: 500 },
+      { id: 'addon-hinge-align', title: 'Door Alignment / Hinge Adjustment', price: 400 }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeCategory: 'All',
+      searchQuery: '',
+      cart: [
+        { id: 'loock-s12', qty: 1 } // Default best-selling SMDC/DMCI lock pre-selected
+      ],
+      selectedAddons: {},
+      selectedSlot: 'Morning (9AM–12PM)',
+      tipAmount: 0,
+      paymentMode: 'deposit', // 'deposit' (₱1,000) or 'full'
+      paymentChannel: 'GCash',
+      doorPhotoDataUrl: '',
+      receiptPhotoDataUrl: '',
+      lastBookingReceipt: null
+    };
+
+    // =========================================================================
+    // 4. RENDER CATALOG & FILTERS
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition border ${
+              isActive
+                ? 'bg-navy-900 text-white border-navy-900 shadow-sm'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.activeCategory = catId;
+      renderCategoryTabs();
+      renderProductGrid();
+    }
+
+    function quickFilterCondo() {
+      selectCategory('Condo Approved');
+      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+      renderProductGrid();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      state.activeCategory = 'All';
+      clearSearch();
+      renderCategoryTabs();
+      renderProductGrid();
+    }
+
+    function getFilteredProducts() {
+      return LOOCK_CATALOG.filter(item => {
+        const matchesCategory = state.activeCategory === 'All' || item.category === state.activeCategory;
+        if (!matchesCategory) return false;
+        if (!state.searchQuery) return true;
+        const haystack = [
+          item.model,
+          item.category,
+          item.series,
+          item.condoTag,
+          item.app,
+          ...item.features
+        ].join(' ').toLowerCase();
+        return haystack.includes(state.searchQuery);
+      });
+    }
+
+    function renderProductGrid() {
+      const filtered = getFilteredProducts();
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      document.getElementById('visibleCountBadge').textContent = `${filtered.length} Model${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const cartEntry = state.cart.find(c => c.id === item.id);
+        const qtyInCart = cartEntry ? cartEntry.qty : 0;
+
+        return `
+          <article class="bg-white rounded-3xl border ${qtyInCart > 0 ? 'border-emerald-500 ring-2 ring-emerald-500/15' : 'border-slate-200 hover:border-slate-300'} shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+            <div>
+              <!-- Product Brochure Image + SVG Fallback -->
+              <div onclick="openSpecsModal('${item.id}')" class="group cursor-pointer relative bg-gradient-to-b from-slate-100 via-slate-50 to-white p-3.5 border-b border-slate-100 h-48 flex items-center justify-center overflow-hidden">
+                ${renderLockThumbnail(item, false)}
+
+                <!-- App Platform Badge -->
+                <span class="absolute top-3 left-3 bg-navy-900/90 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+                  ${item.app}
+                </span>
+
+                <!-- View Full Specs Trigger -->
+                <button type="button" onclick="event.stopPropagation(); openSpecsModal('${item.id}')" class="absolute top-3 right-3 bg-white/95 hover:bg-white text-slate-800 border border-slate-200 text-[10px] font-extrabold px-2.5 py-1 rounded-xl shadow-sm transition">
+                  View Full Specs
+                </button>
+
+                <!-- Condo Approval Ribbon -->
+                ${item.condoTag ? `
+                  <div class="absolute bottom-2.5 left-3 right-3 bg-blue-700/95 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-xl text-center shadow-sm">
+                    🏢 ${item.condoTag}
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Model Title & Key Features -->
+              <div class="p-4 space-y-2.5">
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-400">${item.series}</p>
+                  <h3 class="text-sm sm:text-base font-black text-slate-900 leading-snug">${item.model}</h3>
+                </div>
+
+                <div class="flex flex-wrap gap-1">
+                  ${item.features.slice(0, 4).map(feat => `
+                    <span class="text-[10px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${feat}</span>
+                  `).join('')}
+                  ${item.features.length > 4 ? `<span class="text-[10px] font-bold text-emerald-700 px-1 py-0.5">+${item.features.length - 4} more</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer: Strictly WITH INSTALLATION Price Only -->
+            <div class="px-4 pb-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">With Installation</span>
+                <span class="text-lg sm:text-xl font-black text-slate-900">₱${item.installedPrice.toLocaleString()}</span>
+              </div>
+
+              ${qtyInCart > 0 ? `
+                <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-xl p-1">
+                  <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-black text-xs shadow-sm">−</button>
+                  <span class="w-6 text-center text-xs font-black text-emerald-950">${qtyInCart}</span>
+                  <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm">+</button>
+                </div>
+              ` : `
+                <button type="button" onclick="bookLockFromCatalog('${item.id}', false)" class="px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+                  Book Installation
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. MULTI-UNIT CART, ADD-ONS & CHECKOUT CALCULATIONS
+    // =========================================================================
+    function bookLockFromCatalog(id, shouldScroll = true) {
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id, qty: 1 });
+      }
+      const product = LOOCK_CATALOG.find(p => p.id === id);
+      renderProductGrid();
+      renderCheckout();
+      showToast(`Added ${product.model} (With Installation)`);
+
+      if (shouldScroll) {
+        document.getElementById('checkoutSection').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = state.cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const nextQty = state.cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        if (state.cart.length === 1) {
+          showToast('At least 1 smart lock package is required in your booking.');
+          return;
+        }
+        state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].qty = nextQty;
+      }
+      renderProductGrid();
+      renderCheckout();
+    }
+
+    function toggleAddon(addonId) {
+      state.selectedAddons[addonId] = !state.selectedAddons[addonId];
+      renderCheckout();
+    }
+
+    function selectTimeSlot(slot) {
+      state.selectedSlot = slot;
+      document.querySelectorAll('.slot-btn').forEach(btn => {
+        const active = btn.dataset.slot === slot;
+        btn.className = active
+          ? 'slot-btn py-2 px-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-[11px] font-extrabold text-center transition'
+          : 'slot-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-[11px] font-bold text-center hover:bg-slate-50 transition';
+      });
+    }
+
+    function selectTip(amount) {
+      state.tipAmount = amount;
+      document.querySelectorAll('.tip-btn').forEach(btn => {
+        const active = Number(btn.dataset.tip) === amount;
+        btn.className = active
+          ? 'tip-btn py-1.5 rounded-xl text-xs font-extrabold border border-amber-600 bg-amber-600 text-white transition'
+          : 'tip-btn py-1.5 rounded-xl text-xs font-bold border border-amber-300 bg-white text-slate-800 hover:bg-amber-100 transition';
+      });
+      renderCheckout();
+    }
+
+    function selectPaymentMode(mode) {
+      state.paymentMode = mode;
+      const depBtn = document.getElementById('payModeDepositBtn');
+      const fullBtn = document.getElementById('payModeFullBtn');
+
+      if (mode === 'deposit') {
+        depBtn.className = 'p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition';
+        depBtn.querySelector('span:first-child').className = 'block text-[11px] font-black text-emerald-900';
+        depBtn.querySelector('span:last-child').className = 'block text-[10px] text-emerald-700 font-medium';
+
+        fullBtn.className = 'p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left hover:bg-slate-50 transition';
+        fullBtn.querySelector('span:first-child').className = 'block text-[11px] font-black text-slate-800';
+        fullBtn.querySelector('span:last-child').className = 'block text-[10px] text-slate-500 font-medium';
+      } else {
+        fullBtn.className = 'p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition';
+        fullBtn.querySelector('span:first-child').className = 'block text-[11px] font-black text-emerald-900';
+        fullBtn.querySelector('span:last-child').className = 'block text-[10px] text-emerald-700 font-medium';
+
+        depBtn.className = 'p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left hover:bg-slate-50 transition';
+        depBtn.querySelector('span:first-child').className = 'block text-[11px] font-black text-slate-800';
+        depBtn.querySelector('span:last-child').className = 'block text-[10px] text-slate-500 font-medium';
+      }
+      renderCheckout();
+    }
+
+    function selectPaymentChannel(channel) {
+      state.paymentChannel = channel;
+      const gcashBtn = document.getElementById('channelGcashBtn');
+      const bdoBtn = document.getElementById('channelBdoBtn');
+      const gcashCard = document.getElementById('gcashCard');
+      const bdoCard = document.getElementById('bdoCard');
+
+      if (channel === 'GCash') {
+        gcashBtn.className = 'py-2 px-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 text-xs font-extrabold flex items-center justify-center gap-1.5 transition';
+        bdoBtn.className = 'py-2 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-50 transition';
+        gcashCard.classList.remove('hidden');
+        bdoCard.classList.add('hidden');
+      } else {
+        bdoBtn.className = 'py-2 px-3 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition';
+        gcashBtn.className = 'py-2 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-slate-50 transition';
+        bdoCard.classList.remove('hidden');
+        gcashCard.classList.add('hidden');
+      }
+    }
+
+    function calculateTotals() {
+      let locksSubtotal = 0;
+      let totalUnits = 0;
+      state.cart.forEach(entry => {
+        const prod = LOOCK_CATALOG.find(p => p.id === entry.id);
+        if (prod) {
+          locksSubtotal += prod.installedPrice * entry.qty;
+          totalUnits += entry.qty;
+        }
+      });
+
+      let addonsSubtotal = 0;
+      DOOR_ADDONS.forEach(addon => {
+        if (state.selectedAddons[addon.id]) {
+          addonsSubtotal += addon.price;
+        }
+      });
+
+      const grandTotal = locksSubtotal + addonsSubtotal + state.tipAmount;
+      const dueNow = state.paymentMode === 'deposit' ? Math.min(1000, grandTotal) : grandTotal;
+      const balanceAfterInstall = Math.max(0, grandTotal - dueNow);
+
+      return { locksSubtotal, totalUnits, addonsSubtotal, grandTotal, dueNow, balanceAfterInstall };
+    }
+
+    function renderCheckout() {
+      // 1. Render Cart Items
+      const cartContainer = document.getElementById('cartItemsContainer');
+      cartContainer.innerHTML = state.cart.map(entry => {
+        const prod = LOOCK_CATALOG.find(p => p.id === entry.id);
+        if (!prod) return '';
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-xs font-black text-slate-900 truncate">${prod.model}</p>
+              <p class="text-[11px] font-bold text-emerald-700">₱${prod.installedPrice.toLocaleString()} <span class="font-medium text-slate-500">With Install</span></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-black text-xs text-slate-700">−</button>
+              <span class="w-5 text-center text-xs font-black">${entry.qty}</span>
+              <button type="button" onclick="updateCartQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-navy-900 hover:bg-slate-800 text-white font-black text-xs">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Render Door Add-ons
+      const addonsContainer = document.getElementById('addonsContainer');
+      addonsContainer.innerHTML = DOOR_ADDONS.map(addon => {
+        const checked = !!state.selectedAddons[addon.id];
+        return `
+          <label onclick="toggleAddon('${addon.id}')" class="cursor-pointer flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${
+            checked ? 'border-emerald-600 bg-emerald-50/60' : 'border-slate-200 bg-slate-50/60 hover:bg-slate-100/70'
+          }">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-black border ${
+                checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300 text-transparent'
+              }">✓</span>
+              <span class="text-xs font-semibold text-slate-800">${addon.title}</span>
+            </div>
+            <span class="text-xs font-extrabold text-slate-900 shrink-0">+₱${addon.price.toLocaleString()}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 3. Update Totals & Badges
+      const totals = calculateTotals();
+      document.getElementById('headerCartCount').textContent = totals.totalUnits;
+      document.getElementById('headerCartTotal').textContent = `₱${totals.grandTotal.toLocaleString()}`;
+
+      document.getElementById('summaryLocksSubtotal').textContent = `₱${totals.locksSubtotal.toLocaleString()}`;
+
+      const addonsRow = document.getElementById('summaryAddonsRow');
+      addonsRow.classList.toggle('hidden', totals.addonsSubtotal === 0);
+      document.getElementById('summaryAddonsSubtotal').textContent = `+₱${totals.addonsSubtotal.toLocaleString()}`;
+
+      const tipRow = document.getElementById('summaryTipRow');
+      tipRow.classList.toggle('hidden', state.tipAmount === 0);
+      document.getElementById('summaryTipSubtotal').textContent = `+₱${state.tipAmount.toLocaleString()}`;
+
+      document.getElementById('summaryGrandTotal').textContent = `₱${totals.grandTotal.toLocaleString()}`;
+      document.getElementById('amountDueNowDisplay').textContent = `₱${totals.dueNow.toLocaleString()}`;
+
+      if (state.paymentMode === 'deposit') {
+        document.getElementById('dueNowLabel').textContent = 'Reservation Deposit Due Now';
+        document.getElementById('balanceNoteLabel').textContent = `Balance of ₱${totals.balanceAfterInstall.toLocaleString()} due after installation`;
+      } else {
+        document.getElementById('dueNowLabel').textContent = 'Full Package Payment Due Now';
+        document.getElementById('balanceNoteLabel').textContent = '₱0 balance upon installation completion';
+      }
+    }
+
+    // =========================================================================
+    // 6. FULL SPECS MODAL
+    // =========================================================================
+    function openSpecsModal(id) {
+      const item = LOOCK_CATALOG.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('specModalSeries').textContent = `${item.category} • ${item.app}`;
+      document.getElementById('specModalTitle').textContent = item.model;
+      document.getElementById('specModalVisual').innerHTML = renderLockThumbnail(item, true);
+      document.getElementById('specModalCompatibility').textContent = item.compatibility;
+      document.getElementById('specModalPrice').textContent = `₱${item.installedPrice.toLocaleString()}`;
+
+      const approvalBox = document.getElementById('specModalApproval');
+      if (item.condoTag) {
+        approvalBox.classList.remove('hidden');
+        document.getElementById('specModalApprovalText').textContent = item.condoTag;
+      } else {
+        approvalBox.classList.add('hidden');
+      }
+
+      document.getElementById('specModalFeatures').innerHTML = item.features.map(feat => `
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
+          <span class="text-emerald-600 font-black">✓</span>
+          <span>${feat}</span>
+        </div>
+      `).join('');
+
+      const bookBtn = document.getElementById('specModalBookBtn');
+      bookBtn.onclick = () => {
+        closeSpecsModal();
+        bookLockFromCatalog(item.id, true);
+      };
+
+      document.getElementById('specsModal').classList.remove('hidden');
+    }
+
+    function closeSpecsModal() {
+      document.getElementById('specsModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. PHOTO UPLOAD HANDLERS (DOOR PHOTO & PAYMENT RECEIPT)
+    // =========================================================================
+    function handleImageUpload(event, target) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (target === 'door') {
+          state.doorPhotoDataUrl = e.target.result;
+          document.getElementById('doorPhotoPreviewImg').src = e.target.result;
+          document.getElementById('doorPhotoPreviewBox').classList.remove('hidden');
+        } else {
+          state.receiptPhotoDataUrl = e.target.result;
+          document.getElementById('receiptPhotoPreviewImg').src = e.target.result;
+          document.getElementById('receiptPhotoPreviewBox').classList.remove('hidden');
+          document.getElementById('receiptFileName').textContent = `✓ Attached: ${file.name}`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImageUpload(target) {
+      if (target === 'door') {
+        state.doorPhotoDataUrl = '';
+        document.getElementById('doorPhotoInput').value = '';
+        document.getElementById('doorPhotoPreviewBox').classList.add('hidden');
+      } else {
+        state.receiptPhotoDataUrl = '';
+        document.getElementById('receiptPhotoInput').value = '';
+        document.getElementById('receiptPhotoPreviewBox').classList.add('hidden');
+        document.getElementById('receiptFileName').textContent = '📎 Attach GCash / BDO InstaPay Screenshot';
+      }
+    }
+
+    // =========================================================================
+    // 8. BOOKING SUBMISSION & RECEIPT CONFIRMATION MODAL
+    // =========================================================================
+    function generateBookingRef() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 4; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `VSL-2026-${code}`;
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+
+      if (!state.receiptPhotoDataUrl) {
+        showToast('Please attach your GCash or BDO InstaPay receipt screenshot.');
+        document.getElementById('receiptPhotoInput').focus();
+        return;
+      }
+
+      const totals = calculateTotals();
+      const refCode = generateBookingRef();
+
+      const orderedItems = state.cart.map(entry => {
+        const prod = LOOCK_CATALOG.find(p => p.id === entry.id);
+        return {
+          model: prod.model,
+          qty: entry.qty,
+          unitPrice: prod.installedPrice,
+          lineTotal: prod.installedPrice * entry.qty
+        };
+      });
+
+      const activeAddons = DOOR_ADDONS.filter(a => state.selectedAddons[a.id]);
+
+      const bookingRecord = {
+        refCode,
+        createdAt: new Date().toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' }),
+        customerName: document.getElementById('custName').value.trim(),
+        mobile: document.getElementById('custMobile').value.trim(),
+        email: document.getElementById('custEmail').value.trim(),
+        city: document.getElementById('custCity').value,
+        address: document.getElementById('custAddress').value.trim(),
+        date: document.getElementById('custDate').value,
+        timeSlot: state.selectedSlot,
+        doorMaterial: document.getElementById('doorMaterial').value,
+        items: orderedItems,
+        addons: activeAddons,
+        tipAmount: state.tipAmount,
+        grandTotal: totals.grandTotal,
+        paymentMode: state.paymentMode === 'deposit' ? '₱1,000 Reservation Deposit' : 'Full Payment',
+        dueNow: totals.dueNow,
+        balanceAfterInstall: totals.balanceAfterInstall,
+        paymentChannel: state.paymentChannel,
+        paymentRefNumber: document.getElementById('paymentRefNumber').value.trim(),
+        receiptPhoto: state.receiptPhotoDataUrl
+      };
+
+      state.lastBookingReceipt = bookingRecord;
+      try {
+        localStorage.setItem('vsmartlock_last_booking', JSON.stringify(bookingRecord));
+      } catch (err) {
+        // Ignore storage quota if image is large
+      }
+
+      document.getElementById('recentReceiptBtn').classList.remove('hidden');
+      document.getElementById('recentReceiptBtn').classList.add('inline-flex');
+
+      renderConfirmationModal(bookingRecord);
+    }
+
+    function buildPlainReceiptText(rec) {
+      const itemsLines = rec.items.map(i => `• ${i.model} (x${i.qty}) — ₱${i.lineTotal.toLocaleString()} With Install`).join('\n');
+      const addonsLines = rec.addons.length
+        ? rec.addons.map(a => `• ${a.title} — +₱${a.price.toLocaleString()}`).join('\n')
+        : '• None';
+
+      return [
+        `VSMARTLOCK HOME AUTOMATION TECHNOLOGY`,
+        `BOOKING REFERENCE: ${rec.refCode}`,
+        `----------------------------------------`,
+        `Customer: ${rec.customerName}`,
+        `Mobile: ${rec.mobile}`,
+        `Schedule: ${rec.date} | ${rec.timeSlot}`,
+        `Location: ${rec.address}, ${rec.city}`,
+        `Door Type: ${rec.doorMaterial}`,
+        `----------------------------------------`,
+        `SMART LOCK PACKAGE(S) WITH INSTALLATION:`,
+        itemsLines,
+        `DOOR ADD-ONS:`,
+        addonsLines,
+        `Transportation: FREE (₱0)`,
+        `Technician Tip (100% to Installer): ₱${rec.tipAmount.toLocaleString()}`,
+        `----------------------------------------`,
+        `GRAND TOTAL: ₱${rec.grandTotal.toLocaleString()}`,
+        `Payment Option: ${rec.paymentMode}`,
+        `Amount Paid (${rec.paymentChannel} Ref #${rec.paymentRefNumber}): ₱${rec.dueNow.toLocaleString()}`,
+        `Balance Upon Completion: ₱${rec.balanceAfterInstall.toLocaleString()}`
+      ].join('\n');
+    }
+
+    function renderConfirmationModal(rec) {
+      const plainSummary = buildPlainReceiptText(rec);
+      const viberShareUrl = `viber://forward?text=${encodeURIComponent(plainSummary)}`;
+      const messengerUrl = `https://m.me/LOOCKSmartLockPhilippines`;
+
+      document.getElementById('confirmationBody').innerHTML = `
+        <div class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Booking Reference Number</p>
+            <p class="text-xl font-black tracking-wider text-emerald-400 font-mono">${rec.refCode}</p>
+          </div>
+          <button type="button" onclick="copyToClipboard('${rec.refCode}', 'Reference code copied!')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">
+            Copy Ref
+          </button>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <div class="flex justify-between"><span class="text-slate-500">Customer:</span><span class="font-extrabold text-slate-900">${rec.customerName} (${rec.mobile})</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Schedule:</span><span class="font-extrabold text-slate-900">${rec.date} • ${rec.timeSlot}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Door Material:</span><span class="font-bold text-slate-800">${rec.doorMaterial}</span></div>
+          <div>
+            <span class="text-slate-500 block">Installation Site:</span>
+            <span class="font-bold text-slate-900">${rec.address}, ${rec.city}</span>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <p class="font-extrabold text-slate-900 uppercase tracking-wider text-[11px]">Booked Smart Lock Package(s)</p>
+          ${rec.items.map(i => `
+            <div class="flex justify-between items-start gap-2">
+              <span class="font-bold text-slate-800">${i.model} ×${i.qty}</span>
+              <span class="font-black text-slate-900">₱${i.lineTotal.toLocaleString()}</span>
+            </div>
+          `).join('')}
+          ${rec.addons.map(a => `
+            <div class="flex justify-between text-slate-600">
+              <span>+ ${a.title}</span>
+              <span class="font-bold">₱${a.price.toLocaleString()}</span>
+            </div>
+          `).join('')}
+          <div class="flex justify-between text-emerald-700 font-bold">
+            <span>Metro Manila Transportation</span>
+            <span>FREE (₱0)</span>
+          </div>
+          ${rec.tipAmount > 0 ? `
+            <div class="flex justify-between text-amber-700 font-bold">
+              <span>Technician Tip (100% to Installer)</span>
+              <span>+₱${rec.tipAmount.toLocaleString()}</span>
+            </div>
+          ` : ''}
+          <div class="border-t border-slate-200 pt-2 flex justify-between text-sm font-black text-slate-900">
+            <span>Grand Total</span>
+            <span>₱${rec.grandTotal.toLocaleString()}</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex justify-between items-center text-emerald-950 font-bold">
+            <span>Paid via ${rec.paymentChannel} (Ref #${rec.paymentRefNumber})</span>
+            <span class="font-black">₱${rec.dueNow.toLocaleString()}</span>
+          </div>
+          ${rec.balanceAfterInstall > 0 ? `
+            <div class="flex justify-between text-amber-800 font-bold">
+              <span>Remaining Balance Upon Completion:</span>
+              <span>₱${rec.balanceAfterInstall.toLocaleString()}</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Action Buttons: Copy Summary, Download Receipt, Viber / Messenger -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="copyReceiptSummaryBtn" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">
+            📋 Copy Booking Summary
+          </button>
+          <button type="button" id="downloadReceiptBtn" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold text-xs border border-slate-300 transition">
+            ⬇️ Download Receipt (.txt)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <a href="${viberShareUrl}" target="_blank" rel="noopener" class="py-3 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs text-center shadow-sm transition">
+            💬 Send via Viber
+          </a>
+          <a href="${messengerUrl}" target="_blank" rel="noopener" class="py-3 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs text-center shadow-sm transition">
+            ⚡ Confirm on Messenger
+          </a>
+        </div>
+      `;
+
+      document.getElementById('copyReceiptSummaryBtn').onclick = () => {
+        copyToClipboard(plainSummary, 'Full booking receipt copied to clipboard!');
+      };
+
+      document.getElementById('downloadReceiptBtn').onclick = () => {
+        const blob = new Blob([plainSummary], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${rec.refCode}-Vsmartlock-Receipt.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      document.getElementById('confirmationModal').classList.remove('hidden');
+    }
+
+    function openRecentReceiptModal() {
+      if (state.lastBookingReceipt) {
+        renderConfirmationModal(state.lastBookingReceipt);
+      }
+    }
+
+    function closeConfirmationModal() {
+      document.getElementById('confirmationModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. UTILITIES (CLIPBOARD FALLBACK & TOAST)
+    // =========================================================================
+    function copyToClipboard(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Copied!');
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3000);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set minimum install date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('custDate').min = tomorrow.toISOString().split('T')[0];
+      document.getElementById('custDate').value = tomorrow.toISOString().split('T')[0];
+
+      // Restore previous booking receipt button if present
+      try {
+        const saved = localStorage.getItem('vsmartlock_last_booking');
+        if (saved) {
+          state.lastBookingReceipt = JSON.parse(saved);
+          document.getElementById('recentReceiptBtn').classList.remove('hidden');
+          document.getElementById('recentReceiptBtn').classList.add('inline-flex');
+        }
+      } catch (e) {}
+
+      renderCategoryTabs();
+      renderProductGrid();
+      renderCheckout();
+    });
+  </script>
+</body>
+</html>
