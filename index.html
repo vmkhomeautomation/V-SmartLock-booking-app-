@@ -155,7 +155,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Add-on 1: Gateway device -->
             <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-extrabold text-slate-900">Gateway device</div>
@@ -165,7 +164,6 @@
               <input id="addonGatewayQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
             </div>
 
-            <!-- Add-on 2: 4pcs alkaline battery -->
             <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-extrabold text-slate-900">4pcs alkaline battery</div>
@@ -175,7 +173,6 @@
               <input id="addonBatteryQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
             </div>
 
-            <!-- Add-on 3: RFID key card -->
             <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-extrabold text-slate-900">RFID key card</div>
@@ -185,7 +182,6 @@
               <input id="addonRfidCardQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
             </div>
 
-            <!-- Add-on 4: RFID key plain white -->
             <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-extrabold text-slate-900">RFID key plain white</div>
@@ -271,7 +267,7 @@
         <!-- Cancellation & Payment Policy Reminder -->
         <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600 space-y-1">
           <div><strong>Cancellation Policy:</strong> Libre ang pag-cancel kapag wala pang technician na nag-a-accept <strong>AT</strong> higit sa <strong>4 hours</strong> pa bago ang iyong preferred schedule. Kapag accepted na o mas mababa sa 4 hours bago ang schedule, may <strong>₱300</strong> cancellation fee.</div>
-          <div><strong>Payment After Installation:</strong> <strong>GCash</strong> at <strong>BDO Bank Transfer</strong> lamang ang tinatanggap pagkatapos ng installation.</div>
+          <div><strong>Payment After Installation:</strong> <strong>GCash</strong> at <strong>BDO Bank Transfer</strong> lamang ang tinatanggap pagkatapos ng installation (puwede ring mag-upload ng screenshot ng resibo).</div>
         </div>
 
         <!-- Total Estimate Box -->
@@ -340,7 +336,6 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <!-- WhatsApp -->
         <a href="https://wa.me/639764827830?text=Hello%20Vsmartlock%20Home%20Automation%2C%20I%20need%20Customer%20Service%20%2F%20After-Sales%20assistance." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition shadow">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-100">WhatsApp Direct</div>
@@ -350,7 +345,6 @@
           <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">Chat &rarr;</span>
         </a>
 
-        <!-- Viber -->
         <a href="viber://chat?number=%2B639764827830" onclick="copyHotline('09764827830')" class="flex items-center justify-between p-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition shadow">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wide text-purple-100">Viber Direct</div>
@@ -360,7 +354,6 @@
           <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">Viber &rarr;</span>
         </a>
 
-        <!-- Email -->
         <a href="mailto:vmk.homeautomation@gmail.com?subject=Customer%20Service%20%2F%20After-Sales%20Inquiry%20-%20Vsmartlock" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white transition shadow">
           <div class="min-w-0 pr-2">
             <div class="text-[11px] font-bold uppercase tracking-wide text-amber-400">Email After-Sales</div>
@@ -399,7 +392,7 @@
     </div>
   </div>
 
-  <!-- After-Installation Payment Modal (GCash & BDO Bank Transfer Only) -->
+  <!-- After-Installation Payment Modal (GCash & BDO Bank Transfer Only + Receipt Screenshot Upload) -->
   <div id="paymentModal" onclick="closePaymentModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col">
       <div class="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between shrink-0">
@@ -448,7 +441,7 @@
               <div><strong>Account Name:</strong> MI**E M** M.</div>
               <div><strong>Mobile No.:</strong> +63 976 424 ....</div>
               <div><strong>User ID:</strong> ••••••••••2TYY13</div>
-              <p class="text-[11px] text-slate-600 pt-1">I-scan ang GCash QR code sa kaliwa pagkatapos makumpleto ang installation, tapos ilagay ang reference number sa ibaba.</p>
+              <p class="text-[11px] text-slate-600 pt-1">I-scan ang GCash QR code sa kaliwa pagkatapos makumpleto ang installation, tapos ilagay ang reference number at screenshot ng resibo sa ibaba.</p>
             </div>
           </div>
         </div>
@@ -467,7 +460,7 @@
               <div><strong>Bank:</strong> Banco de Oro (BDO)</div>
               <div><strong>Account Name:</strong> mikee</div>
               <div><strong>Account No.:</strong> ••••••••3224</div>
-              <p class="text-[11px] text-slate-600 pt-1">BDO to BDO transfers are free; fees may apply for non-BDO transfers. I-scan ang QR code pagkatapos ng installation at ilagay ang reference number.</p>
+              <p class="text-[11px] text-slate-600 pt-1">BDO to BDO transfers are free; fees may apply for non-BDO transfers. I-scan ang QR code pagkatapos ng installation at i-upload ang screenshot ng resibo.</p>
             </div>
           </div>
         </div>
@@ -477,6 +470,27 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">Reference / Transaction No. *</label>
             <input id="paymentRefInput" type="text" required placeholder="e.g., GCash Ref No. o BDO InstaPay Ref No." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
           </div>
+
+          <!-- Upload Receipt Screenshot -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Upload Screenshot ng Resibo (GCash / BDO Receipt) *</label>
+            <input id="paymentReceiptFile" type="file" accept="image/*" onchange="handleReceiptFileChange(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-slate-900 file:text-amber-400 hover:file:bg-slate-800 border border-slate-300 rounded-lg p-1.5 bg-slate-50" />
+            <p class="text-[10px] text-slate-500 mt-1">Pumili ng screenshot mula sa phone gallery (auto-compressed para mabilis ma-save).</p>
+
+            <div id="receiptPreviewBox" class="hidden mt-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img id="receiptPreviewImg" src="" alt="Receipt Preview" onclick="zoomCurrentReceipt()" class="w-16 h-20 object-cover rounded-lg border border-slate-300 bg-white cursor-pointer shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-800 truncate" id="receiptFileName">Receipt Screenshot</div>
+                  <div class="text-[10px] text-emerald-700 font-bold">Ready to submit (Tap image to zoom)</div>
+                </div>
+              </div>
+              <button type="button" onclick="clearReceiptSelection()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold shrink-0">
+                Remove
+              </button>
+            </div>
+          </div>
+
           <p id="paymentStatusNote" class="text-[11px] text-slate-600"></p>
           <p id="paymentError" class="hidden text-xs text-rose-600 font-semibold"></p>
           <div class="flex items-center justify-end gap-2">
@@ -484,7 +498,7 @@
               Cancel
             </button>
             <button id="submitPaymentBtn" type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">
-              Confirm Payment Reference
+              Submit Payment &amp; Receipt
             </button>
           </div>
         </form>
@@ -701,9 +715,86 @@
     let activeChatBooking = null;
     let activePaymentBooking = null;
     let selectedPaymentMethod = "GCASH";
+    let pendingReceiptDataUrl = "";
     window.activeConfirmationBooking = null;
 
     document.getElementById("jobDate").valueAsDate = new Date();
+
+    // --- Compress Receipt Screenshot to Data URL ---
+    function compressReceiptImage(file, maxDim = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Hindi mabasa ang napiling image file."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleReceiptFileChange = async function (e) {
+      const file = e.target.files && e.target.files[0];
+      const errEl = document.getElementById("paymentError");
+      errEl.classList.add("hidden");
+      if (!file) return;
+
+      try {
+        const compressedUrl = await compressReceiptImage(file);
+        pendingReceiptDataUrl = compressedUrl;
+        document.getElementById("receiptPreviewImg").src = compressedUrl;
+        document.getElementById("receiptFileName").textContent = file.name;
+        document.getElementById("receiptPreviewBox").classList.remove("hidden");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    };
+
+    window.clearReceiptSelection = function () {
+      pendingReceiptDataUrl = "";
+      document.getElementById("paymentReceiptFile").value = "";
+      document.getElementById("receiptPreviewImg").src = "";
+      document.getElementById("receiptPreviewBox").classList.add("hidden");
+    };
+
+    window.zoomCurrentReceipt = function () {
+      if (!pendingReceiptDataUrl) return;
+      zoomStaticImage(
+        pendingReceiptDataUrl,
+        "Payment Receipt Screenshot",
+        activePaymentBooking ? `${activePaymentBooking.bookingId} • ${selectedPaymentMethod}` : "Receipt Preview"
+      );
+    };
+
+    window.viewSavedReceiptById = function (bookingId) {
+      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
+      if (!booking || !booking.paymentReceiptUrl) return;
+      zoomStaticImage(
+        booking.paymentReceiptUrl,
+        `Receipt • ${booking.bookingId}`,
+        `${booking.paymentMethod || ""} • Ref: ${booking.paymentRef || ""}`
+      );
+    };
 
     // --- Customer <-> Technician Chat Logic ---
     window.openChatModalById = function (bookingId) {
@@ -797,7 +888,7 @@
       }
     };
 
-    // --- After-Installation Payment Logic (GCash & BDO Bank Transfer Only) ---
+    // --- After-Installation Payment Logic (GCash & BDO Bank Transfer Only + Receipt Upload) ---
     window.openPaymentModalById = function (bookingId) {
       const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
       if (booking) openPaymentModal(booking);
@@ -810,13 +901,23 @@
       document.getElementById("paymentBookingLabel").textContent = `${booking.serviceLabel || booking.modelName || ""} (${booking.qty || 1}x)`;
       document.getElementById("paymentAmountDue").textContent = "₱" + Math.round(booking.estTotal || 0).toLocaleString("en-PH");
       document.getElementById("paymentRefInput").value = booking.paymentRef || "";
+      document.getElementById("paymentReceiptFile").value = "";
       document.getElementById("paymentError").classList.add("hidden");
+
+      if (booking.paymentReceiptUrl) {
+        pendingReceiptDataUrl = booking.paymentReceiptUrl;
+        document.getElementById("receiptPreviewImg").src = booking.paymentReceiptUrl;
+        document.getElementById("receiptFileName").textContent = "Uploaded Receipt Screenshot";
+        document.getElementById("receiptPreviewBox").classList.remove("hidden");
+      } else {
+        clearReceiptSelection();
+      }
 
       const statusNote = document.getElementById("paymentStatusNote");
       if (booking.paymentStatus) {
         statusNote.textContent = `Current Payment Status: ${booking.paymentStatus} (${booking.paymentMethod || ""} • Ref: ${booking.paymentRef || ""})`;
       } else {
-        statusNote.textContent = "Magbayad via GCash o BDO Bank Transfer pagkatapos ng installation, ilagay ang reference number, at i-confirm.";
+        statusNote.textContent = "Magbayad via GCash o BDO Bank Transfer pagkatapos ng installation, ilagay ang reference number, at i-upload ang screenshot ng resibo.";
       }
 
       selectPaymentMethod(booking.paymentMethod === "BDO_BANK_TRANSFER" ? "BDO_BANK_TRANSFER" : "GCASH");
@@ -857,24 +958,31 @@
       const paymentRef = refInput.value.trim();
 
       if (!paymentRef) return;
+      if (!pendingReceiptDataUrl) {
+        errEl.textContent = "Paki-upload muna ang screenshot ng iyong GCash o BDO payment receipt.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
       errEl.classList.add("hidden");
       btn.disabled = true;
-      btn.textContent = "Saving...";
+      btn.textContent = "Uploading & Saving...";
 
       try {
         await updateDoc(doc(db, "bookings", activePaymentBooking.bookingId), {
           paymentMethod: selectedPaymentMethod,
           paymentRef,
+          paymentReceiptUrl: pendingReceiptDataUrl,
           paymentStatus: "Submitted - Pending Verification",
           paymentPaidAt: serverTimestamp()
         });
         closePaymentModal();
       } catch (err) {
-        errEl.textContent = "Hindi na-save ang payment reference: " + err.message;
+        errEl.textContent = "Hindi na-save ang payment receipt: " + err.message;
         errEl.classList.remove("hidden");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Confirm Payment Reference";
+        btn.textContent = "Submit Payment & Receipt";
       }
     };
 
@@ -1204,6 +1312,12 @@
             ? `<div class="text-[10px] font-extrabold text-emerald-700 mt-0.5">Payment: ${escapeHtml(b.paymentMethod || "")} • ${escapeHtml(b.paymentStatus)}</div>`
             : `<div class="text-[10px] text-slate-400 mt-0.5">Payment: After Installation (GCash / BDO)</div>`;
 
+          const viewReceiptBtnHtml = b.paymentReceiptUrl
+            ? `<button type="button" onclick="viewSavedReceiptById('${b.bookingId}')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-amber-400 text-[11px] font-extrabold transition">
+                View Receipt
+               </button>`
+            : "";
+
           const chatBtnHtml = !isCancelled
             ? `<button type="button" onclick="openChatModalById('${b.bookingId}')" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold transition">
                 Chat Tech
@@ -1242,6 +1356,7 @@
                 <div class="flex flex-wrap sm:justify-end gap-1.5">
                   ${chatBtnHtml}
                   ${payBtnHtml}
+                  ${viewReceiptBtnHtml}
                   ${cancelActionHtml}
                 </div>
               </div>
