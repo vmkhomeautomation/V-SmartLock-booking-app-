@@ -268,9 +268,10 @@
           <input id="jobNotes" type="text" placeholder="e.g., May existing lock, gate mount, o CCTV placement" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
         </div>
 
-        <!-- Cancellation Policy Reminder -->
-        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600">
-          <strong>Cancellation Policy:</strong> Libre ang pag-cancel kapag wala pang technician na nag-a-accept <strong>AT</strong> higit sa <strong>4 hours</strong> pa bago ang iyong preferred schedule. Kapag accepted na o mas mababa sa 4 hours bago ang schedule, may <strong>₱300</strong> cancellation fee.
+        <!-- Cancellation & Payment Policy Reminder -->
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600 space-y-1">
+          <div><strong>Cancellation Policy:</strong> Libre ang pag-cancel kapag wala pang technician na nag-a-accept <strong>AT</strong> higit sa <strong>4 hours</strong> pa bago ang iyong preferred schedule. Kapag accepted na o mas mababa sa 4 hours bago ang schedule, may <strong>₱300</strong> cancellation fee.</div>
+          <div><strong>Payment After Installation:</strong> <strong>GCash</strong> at <strong>BDO Bank Transfer</strong> lamang ang tinatanggap pagkatapos ng installation.</div>
         </div>
 
         <!-- Total Estimate Box -->
@@ -312,6 +313,12 @@
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="resetForNewBooking()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">
           Mag-book Ulit
+        </button>
+        <button id="confChatBtn" type="button" onclick="openChatModal(activeConfirmationBooking)" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">
+          Chat with Technician
+        </button>
+        <button id="confPayBtn" type="button" onclick="openPaymentModal(activeConfirmationBooking)" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+          Pay After Installation
         </button>
         <button id="confViewHistoryBtn" type="button" onclick="toggleMyBookings(true)" class="hidden px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">
           View My Bookings
@@ -365,6 +372,125 @@
       </div>
     </section>
   </main>
+
+  <!-- Customer <-> Technician Installer Chat Modal -->
+  <div id="chatModal" onclick="closeChatModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
+      <div class="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h3 class="text-sm font-extrabold text-sky-400">Chat with Technician Installer</h3>
+          <p id="chatSubtitle" class="text-[11px] text-slate-300 font-semibold"></p>
+        </div>
+        <button type="button" onclick="closeChatModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
+      </div>
+
+      <div id="chatMessagesBox" class="p-4 space-y-2.5 overflow-y-auto flex-1 bg-slate-50 text-xs">
+        <p class="text-slate-400 text-center py-6">Loading messages...</p>
+      </div>
+
+      <p id="chatError" class="hidden px-4 py-1.5 text-[11px] text-rose-600 bg-rose-50 font-semibold"></p>
+
+      <form id="chatSendForm" onsubmit="sendChatMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+        <input id="chatMessageInput" type="text" required placeholder="Sumulat ng mensahe para sa technician installer..." class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+        <button id="chatSendBtn" type="submit" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow">
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- After-Installation Payment Modal (GCash & BDO Bank Transfer Only) -->
+  <div id="paymentModal" onclick="closePaymentModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col">
+      <div class="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-extrabold text-emerald-400">Payment After Installation</h3>
+          <p id="paymentSubtitle" class="text-[11px] text-slate-300 font-semibold"></p>
+        </div>
+        <button type="button" onclick="closePaymentModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-900 text-white flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-slate-400">Amount Due After Installation</div>
+            <div id="paymentBookingLabel" class="text-xs font-bold text-slate-200"></div>
+          </div>
+          <div id="paymentAmountDue" class="text-lg font-extrabold text-amber-400">₱0</div>
+        </div>
+
+        <!-- Strictly GCash and BDO Bank Transfer Only -->
+        <div>
+          <label class="block text-xs font-extrabold text-slate-800 mb-2">Piliin ang Payment Method (GCash o BDO Bank Transfer lang) *</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="payTabGcash" type="button" onclick="selectPaymentMethod('GCASH')" class="p-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-left transition">
+              <div class="text-xs font-extrabold text-sky-900">GCash</div>
+              <div class="text-[10px] text-sky-700 font-semibold">QR / Mobile Transfer</div>
+            </button>
+            <button id="payTabBdo" type="button" onclick="selectPaymentMethod('BDO_BANK_TRANSFER')" class="p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition">
+              <div class="text-xs font-extrabold text-slate-900">BDO Bank Transfer</div>
+              <div class="text-[10px] text-slate-500 font-semibold">BDO / InstaPay QR</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- GCash Details & QR -->
+        <div id="gcashPaymentPanel" class="p-4 rounded-xl border border-sky-200 bg-sky-50/50 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <img
+              src="1000067045.jpg"
+              alt="GCash QR Code"
+              onclick="zoomStaticImage('1000067045.jpg', 'GCash QR Code', 'MI**E M** M. • +63 976 424 ....')"
+              class="w-40 h-56 object-contain rounded-xl border border-sky-200 bg-white cursor-pointer shadow-sm shrink-0"
+            />
+            <div class="space-y-1.5 text-center sm:text-left">
+              <div class="text-sm font-extrabold text-sky-950">GCash Payment Details</div>
+              <div><strong>Account Name:</strong> MI**E M** M.</div>
+              <div><strong>Mobile No.:</strong> +63 976 424 ....</div>
+              <div><strong>User ID:</strong> ••••••••••2TYY13</div>
+              <p class="text-[11px] text-slate-600 pt-1">I-scan ang GCash QR code sa kaliwa pagkatapos makumpleto ang installation, tapos ilagay ang reference number sa ibaba.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BDO Bank Transfer Details & QR -->
+        <div id="bdoPaymentPanel" class="hidden p-4 rounded-xl border border-blue-200 bg-blue-50/50 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <img
+              src="1000067046.jpg"
+              alt="BDO Bank Transfer QR Code"
+              onclick="zoomStaticImage('1000067046.jpg', 'BDO Bank Transfer QR Code', 'mikee • Account ending in 3224')"
+              class="w-40 h-56 object-contain rounded-xl border border-blue-200 bg-white cursor-pointer shadow-sm shrink-0"
+            />
+            <div class="space-y-1.5 text-center sm:text-left">
+              <div class="text-sm font-extrabold text-blue-950">BDO Bank Transfer Details</div>
+              <div><strong>Bank:</strong> Banco de Oro (BDO)</div>
+              <div><strong>Account Name:</strong> mikee</div>
+              <div><strong>Account No.:</strong> ••••••••3224</div>
+              <p class="text-[11px] text-slate-600 pt-1">BDO to BDO transfers are free; fees may apply for non-BDO transfers. I-scan ang QR code pagkatapos ng installation at ilagay ang reference number.</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="paymentProofForm" onsubmit="submitPaymentProof(event)" class="space-y-3 border-t border-slate-100 pt-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Reference / Transaction No. *</label>
+            <input id="paymentRefInput" type="text" required placeholder="e.g., GCash Ref No. o BDO InstaPay Ref No." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <p id="paymentStatusNote" class="text-[11px] text-slate-600"></p>
+          <p id="paymentError" class="hidden text-xs text-rose-600 font-semibold"></p>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" onclick="closePaymentModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              Cancel
+            </button>
+            <button id="submitPaymentBtn" type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">
+              Confirm Payment Reference
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Cancel Booking Confirmation Modal -->
   <div id="cancelModal" onclick="closeCancelModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -505,6 +631,7 @@
       getDoc,
       setDoc,
       updateDoc,
+      addDoc,
       collection,
       query,
       where,
@@ -568,11 +695,204 @@
     let pendingBookingSubmit = false;
     let unsubBookingStatus = null;
     let unsubCustomerBookings = null;
+    let unsubChatMessages = null;
     let customerBookingsMap = {};
     let bookingPendingCancel = null;
+    let activeChatBooking = null;
+    let activePaymentBooking = null;
+    let selectedPaymentMethod = "GCASH";
     window.activeConfirmationBooking = null;
 
     document.getElementById("jobDate").valueAsDate = new Date();
+
+    // --- Customer <-> Technician Chat Logic ---
+    window.openChatModalById = function (bookingId) {
+      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
+      if (booking) openChatModal(booking);
+    };
+
+    window.openChatModal = function (booking) {
+      if (!auth.currentUser) {
+        openAuthModal("login", false);
+        return;
+      }
+      if (!booking || !booking.bookingId) return;
+      activeChatBooking = booking;
+      const techLabel = booking.assignedTechName
+        ? `Technician Installer: ${booking.assignedTechName}`
+        : "Technician Installer (Waiting / Dispatch)";
+      document.getElementById("chatSubtitle").textContent = `${booking.bookingId} • ${techLabel}`;
+      document.getElementById("chatError").classList.add("hidden");
+      document.getElementById("chatMessageInput").value = "";
+      document.getElementById("chatModal").classList.remove("hidden");
+
+      if (unsubChatMessages) unsubChatMessages();
+      const q = query(collection(db, "bookings", booking.bookingId, "messages"));
+      unsubChatMessages = onSnapshot(q, (snap) => {
+        const msgs = [];
+        snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+        msgs.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+          const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+          return ta - tb;
+        });
+
+        const box = document.getElementById("chatMessagesBox");
+        if (msgs.length === 0) {
+          box.innerHTML = `<div class="text-center text-slate-400 py-8">Wala pang mensahe sa booking na ito. Mag-message sa iyong technician installer sa ibaba.</div>`;
+          return;
+        }
+
+        box.innerHTML = msgs.map(m => {
+          const isMine = m.senderRole === "customer" || m.senderUid === auth.currentUser.uid;
+          const senderTag = isMine ? "You (Customer)" : (m.senderName || "Technician Installer");
+          return `
+            <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
+              <div class="text-[10px] font-bold text-slate-400 mb-0.5">${escapeHtml(senderTag)}</div>
+              <div class="max-w-[80%] px-3.5 py-2 rounded-2xl ${isMine ? 'bg-sky-600 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-sm'}">
+                ${escapeHtml(m.text || "")}
+              </div>
+            </div>
+          `;
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      });
+    };
+
+    window.closeChatModal = function () {
+      if (unsubChatMessages) {
+        unsubChatMessages();
+        unsubChatMessages = null;
+      }
+      activeChatBooking = null;
+      document.getElementById("chatModal").classList.add("hidden");
+    };
+
+    window.sendChatMessage = async function (e) {
+      e.preventDefault();
+      if (!auth.currentUser || !activeChatBooking) return;
+      const input = document.getElementById("chatMessageInput");
+      const btn = document.getElementById("chatSendBtn");
+      const errEl = document.getElementById("chatError");
+      const text = input.value.trim();
+      if (!text) return;
+
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      try {
+        const senderName = (currentUserProfile && currentUserProfile.fullName) || auth.currentUser.displayName || auth.currentUser.email || "Customer";
+        await addDoc(collection(db, "bookings", activeChatBooking.bookingId, "messages"), {
+          text,
+          senderUid: auth.currentUser.uid,
+          senderName,
+          senderRole: "customer",
+          createdAt: serverTimestamp()
+        });
+        input.value = "";
+      } catch (err) {
+        errEl.textContent = "Hindi naipadala ang mensahe: " + err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    // --- After-Installation Payment Logic (GCash & BDO Bank Transfer Only) ---
+    window.openPaymentModalById = function (bookingId) {
+      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
+      if (booking) openPaymentModal(booking);
+    };
+
+    window.openPaymentModal = function (booking) {
+      if (!booking || !booking.bookingId) return;
+      activePaymentBooking = booking;
+      document.getElementById("paymentSubtitle").textContent = `${booking.bookingId} • GCash or BDO Bank Transfer Only`;
+      document.getElementById("paymentBookingLabel").textContent = `${booking.serviceLabel || booking.modelName || ""} (${booking.qty || 1}x)`;
+      document.getElementById("paymentAmountDue").textContent = "₱" + Math.round(booking.estTotal || 0).toLocaleString("en-PH");
+      document.getElementById("paymentRefInput").value = booking.paymentRef || "";
+      document.getElementById("paymentError").classList.add("hidden");
+
+      const statusNote = document.getElementById("paymentStatusNote");
+      if (booking.paymentStatus) {
+        statusNote.textContent = `Current Payment Status: ${booking.paymentStatus} (${booking.paymentMethod || ""} • Ref: ${booking.paymentRef || ""})`;
+      } else {
+        statusNote.textContent = "Magbayad via GCash o BDO Bank Transfer pagkatapos ng installation, ilagay ang reference number, at i-confirm.";
+      }
+
+      selectPaymentMethod(booking.paymentMethod === "BDO_BANK_TRANSFER" ? "BDO_BANK_TRANSFER" : "GCASH");
+      document.getElementById("paymentModal").classList.remove("hidden");
+    };
+
+    window.closePaymentModal = function () {
+      activePaymentBooking = null;
+      document.getElementById("paymentModal").classList.add("hidden");
+    };
+
+    window.selectPaymentMethod = function (method) {
+      selectedPaymentMethod = method === "BDO_BANK_TRANSFER" ? "BDO_BANK_TRANSFER" : "GCASH";
+      const gcashTab = document.getElementById("payTabGcash");
+      const bdoTab = document.getElementById("payTabBdo");
+      const gcashPanel = document.getElementById("gcashPaymentPanel");
+      const bdoPanel = document.getElementById("bdoPaymentPanel");
+
+      if (selectedPaymentMethod === "BDO_BANK_TRANSFER") {
+        bdoTab.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition";
+        gcashTab.className = "p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition";
+        bdoPanel.classList.remove("hidden");
+        gcashPanel.classList.add("hidden");
+      } else {
+        gcashTab.className = "p-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-left transition";
+        bdoTab.className = "p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition";
+        gcashPanel.classList.remove("hidden");
+        bdoPanel.classList.add("hidden");
+      }
+    };
+
+    window.submitPaymentProof = async function (e) {
+      e.preventDefault();
+      if (!activePaymentBooking) return;
+      const refInput = document.getElementById("paymentRefInput");
+      const btn = document.getElementById("submitPaymentBtn");
+      const errEl = document.getElementById("paymentError");
+      const paymentRef = refInput.value.trim();
+
+      if (!paymentRef) return;
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        await updateDoc(doc(db, "bookings", activePaymentBooking.bookingId), {
+          paymentMethod: selectedPaymentMethod,
+          paymentRef,
+          paymentStatus: "Submitted - Pending Verification",
+          paymentPaidAt: serverTimestamp()
+        });
+        closePaymentModal();
+      } catch (err) {
+        errEl.textContent = "Hindi na-save ang payment reference: " + err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm Payment Reference";
+      }
+    };
+
+    window.zoomStaticImage = function (src, title, subtitle) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modalImg").alt = title;
+      document.getElementById("imageModal").classList.remove("hidden");
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     // --- Cancellation Fee & Schedule Evaluation Helper ---
     function parseScheduledDateTime(jobDate, jobTime) {
@@ -880,8 +1200,24 @@
             statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">Cancelled${feeTxt}</span>`;
           }
 
+          const payBadge = b.paymentStatus
+            ? `<div class="text-[10px] font-extrabold text-emerald-700 mt-0.5">Payment: ${escapeHtml(b.paymentMethod || "")} • ${escapeHtml(b.paymentStatus)}</div>`
+            : `<div class="text-[10px] text-slate-400 mt-0.5">Payment: After Installation (GCash / BDO)</div>`;
+
+          const chatBtnHtml = !isCancelled
+            ? `<button type="button" onclick="openChatModalById('${b.bookingId}')" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold transition">
+                Chat Tech
+               </button>`
+            : "";
+
+          const payBtnHtml = !isCancelled
+            ? `<button type="button" onclick="openPaymentModalById('${b.bookingId}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition">
+                Pay (GCash/BDO)
+               </button>`
+            : "";
+
           const cancelActionHtml = (!isCompleted && !isCancelled)
-            ? `<button type="button" onclick="openCancelModalById('${b.bookingId}')" class="mt-1.5 px-3 py-1 rounded-lg ${evalCancel.isFree ? 'bg-slate-200 hover:bg-rose-600 text-slate-800 hover:text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'} text-[11px] font-extrabold transition">
+            ? `<button type="button" onclick="openCancelModalById('${b.bookingId}')" class="px-3 py-1 rounded-lg ${evalCancel.isFree ? 'bg-slate-200 hover:bg-rose-600 text-slate-800 hover:text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'} text-[11px] font-extrabold transition">
                 ${evalCancel.isFree ? 'Cancel (Free)' : 'Cancel (₱300 Fee)'}
                </button>`
             : "";
@@ -896,11 +1232,18 @@
                 <div class="font-bold text-slate-800">${b.serviceLabel || b.modelName || ""} (${b.qty || 1}x)</div>
                 <div class="text-slate-600">Schedule: <strong>${b.jobDate || ""} ${b.jobTime ? "@ " + b.jobTime : ""}</strong> &bull; ${b.siteAddress || ""}</div>
                 <div class="text-slate-600">Technician: <strong>${b.assignedTechName || (isCancelled ? "Cancelled" : "Naghahanap ng available technician...")}</strong></div>
+                ${payBadge}
               </div>
-              <div class="text-left sm:text-right shrink-0">
-                <div class="text-[11px] text-slate-500">Estimated Total</div>
-                <div class="text-base font-extrabold text-slate-950">₱${Math.round(b.estTotal || 0).toLocaleString("en-PH")}</div>
-                ${cancelActionHtml}
+              <div class="text-left sm:text-right shrink-0 space-y-1.5">
+                <div>
+                  <div class="text-[11px] text-slate-500">Estimated Total</div>
+                  <div class="text-base font-extrabold text-slate-950">₱${Math.round(b.estTotal || 0).toLocaleString("en-PH")}</div>
+                </div>
+                <div class="flex flex-wrap sm:justify-end gap-1.5">
+                  ${chatBtnHtml}
+                  ${payBtnHtml}
+                  ${cancelActionHtml}
+                </div>
               </div>
             </div>
           `;
@@ -936,7 +1279,6 @@
         const displayName = (currentUserProfile && currentUserProfile.fullName) || user.displayName || user.email;
         document.getElementById("bannerUserName").textContent = displayName;
 
-        // Auto-fill customer full name if currently blank
         const nameInput = document.getElementById("custName");
         if (!nameInput.value && displayName && !displayName.includes("@")) {
           nameInput.value = displayName;
@@ -1259,6 +1601,8 @@
           const techEl = document.getElementById("liveTech");
           const policyNoteEl = document.getElementById("confCancelPolicyNote");
           const cancelBtn = document.getElementById("confCancelBtn");
+          const chatBtn = document.getElementById("confChatBtn");
+          const payBtn = document.getElementById("confPayBtn");
 
           if (data.status === "Cancelled") {
             const feeApplied = data.cancellationFee || 0;
@@ -1273,14 +1617,18 @@
             techEl.textContent = "Cancelled by customer";
             policyNoteEl.textContent = data.cancellationReason ? `Reason: ${data.cancellationReason}` : "";
             cancelBtn.classList.add("hidden");
+            chatBtn.classList.add("hidden");
+            payBtn.classList.add("hidden");
           } else if (data.status === "Completed") {
             badgeEl.textContent = "Job Completed";
             badgeEl.className = "px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold";
             statusEl.textContent = "Completed";
             statusEl.className = "font-extrabold text-blue-600";
             techEl.textContent = data.assignedTechName || "Assigned Technician";
-            policyNoteEl.textContent = "";
+            policyNoteEl.textContent = data.paymentStatus ? `Payment: ${data.paymentMethod || ""} • ${data.paymentStatus}` : "Ready for GCash / BDO Bank Transfer payment.";
             cancelBtn.classList.add("hidden");
+            chatBtn.classList.remove("hidden");
+            payBtn.classList.remove("hidden");
           } else if (data.status === "Accepted") {
             const evalC = evaluateCancellationPolicy(data);
             badgeEl.textContent = "Booking Accepted";
@@ -1291,6 +1639,8 @@
             statusEl.className = "font-extrabold text-emerald-600";
             techEl.textContent = data.assignedTechName || "Assigned Technician";
             policyNoteEl.textContent = evalC.reason;
+            chatBtn.classList.remove("hidden");
+            payBtn.classList.remove("hidden");
             cancelBtn.classList.remove("hidden");
             cancelBtn.textContent = "Cancel Booking (₱300 Fee)";
           } else {
@@ -1303,6 +1653,8 @@
             statusEl.className = "font-extrabold text-amber-600";
             techEl.textContent = "Naghahanap ng available technician...";
             policyNoteEl.textContent = evalC.reason;
+            chatBtn.classList.remove("hidden");
+            payBtn.classList.remove("hidden");
             cancelBtn.classList.remove("hidden");
             cancelBtn.textContent = evalC.isFree ? "Cancel Booking (Free)" : "Cancel Booking (₱300 Fee)";
           }
