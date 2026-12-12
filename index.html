@@ -75,12 +75,12 @@
 
     <!-- My Bookings Panel (Collapsible for Logged-In Users) -->
     <section id="myBookingsSection" class="hidden bg-white rounded-2xl border-2 border-amber-500/50 shadow-sm p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-slate-900">My Bookings &amp; Live Dispatch Status</h2>
-          <p class="text-xs text-slate-500">Real-time status ng lahat ng smart lock at service bookings mo.</p>
+          <p class="text-xs text-slate-500">Free cancellation habang <strong>Open</strong> (wala pang technician) at <strong>&ge; 4 hours</strong> bago ang schedule; <strong>₱300</strong> charge kapag accepted na o &lt; 4 hours bago ang schedule.</p>
         </div>
-        <button type="button" onclick="toggleMyBookings(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+        <button type="button" onclick="toggleMyBookings(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold self-start sm:self-auto">
           Close
         </button>
       </div>
@@ -268,6 +268,11 @@
           <input id="jobNotes" type="text" placeholder="e.g., May existing lock, gate mount, o CCTV placement" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
         </div>
 
+        <!-- Cancellation Policy Reminder -->
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600">
+          <strong>Cancellation Policy:</strong> Libre ang pag-cancel kapag wala pang technician na nag-a-accept <strong>AT</strong> higit sa <strong>4 hours</strong> pa bago ang iyong preferred schedule. Kapag accepted na o mas mababa sa 4 hours bago ang schedule, may <strong>₱300</strong> cancellation fee.
+        </div>
+
         <!-- Total Estimate Box -->
         <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between gap-3">
           <div>
@@ -288,11 +293,11 @@
     <!-- Live Status Tracker After Booking -->
     <div id="confirmationCard" class="hidden bg-white rounded-2xl border-2 border-emerald-500/60 shadow-sm p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Booking Submitted</span>
+        <span id="confHeaderBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Booking Submitted</span>
         <span id="confBookingId" class="text-xs font-extrabold text-slate-500"></span>
       </div>
-      <h2 class="text-lg font-extrabold text-slate-900">Nakatanggap na ang aming Technician Dispatch!</h2>
-      <p class="text-xs text-slate-600">Live status ng booking mo:</p>
+      <h2 id="confHeading" class="text-lg font-extrabold text-slate-900">Nakatanggap na ang aming Technician Dispatch!</h2>
+      <p id="confSubheading" class="text-xs text-slate-600">Live status ng booking mo:</p>
 
       <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
         <div><strong>Status:</strong> <span id="liveStatus" class="font-extrabold text-amber-600">Waiting for Technician (Open)</span></div>
@@ -301,14 +306,18 @@
         <div><strong>Door, Add-ons &amp; Tip:</strong> <span id="confExtras"></span></div>
         <div><strong>Schedule &amp; Location:</strong> <span id="confSchedule"></span></div>
         <div><strong>Estimated Total:</strong> <span id="confTotal" class="font-bold text-slate-900"></span></div>
+        <div id="confCancelPolicyNote" class="pt-1.5 text-[11px] text-slate-600"></div>
       </div>
 
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="resetForNewBooking()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">
           Mag-book Ulit
         </button>
         <button id="confViewHistoryBtn" type="button" onclick="toggleMyBookings(true)" class="hidden px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">
           View My Bookings
+        </button>
+        <button id="confCancelBtn" type="button" onclick="openCancelModal(activeConfirmationBooking)" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+          Cancel Booking
         </button>
       </div>
     </div>
@@ -356,6 +365,41 @@
       </div>
     </section>
   </main>
+
+  <!-- Cancel Booking Confirmation Modal -->
+  <div id="cancelModal" onclick="closeCancelModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 bg-slate-950 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-rose-400">Cancel Booking</h3>
+          <p id="cancelModalBookingId" class="text-[11px] text-slate-400 font-bold"></p>
+        </div>
+        <button type="button" onclick="closeCancelModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="cancelFeeBanner" class="p-3.5 rounded-xl border text-xs space-y-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Dahilan ng pag-cancel (Optional)</label>
+          <input id="cancelReasonInput" type="text" placeholder="e.g., Reschedule ng date, nagbago ng plano" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+        </div>
+
+        <p id="cancelError" class="hidden text-xs text-rose-600 font-semibold"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeCancelModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            Huwag I-cancel
+          </button>
+          <button id="confirmCancelBtn" type="button" onclick="confirmBookingCancellation()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow">
+            Confirm Cancellation
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Customer Login / Registration Modal -->
   <div id="authModal" onclick="closeAuthModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -460,6 +504,7 @@
       doc,
       getDoc,
       setDoc,
+      updateDoc,
       collection,
       query,
       where,
@@ -523,8 +568,124 @@
     let pendingBookingSubmit = false;
     let unsubBookingStatus = null;
     let unsubCustomerBookings = null;
+    let customerBookingsMap = {};
+    let bookingPendingCancel = null;
+    window.activeConfirmationBooking = null;
 
     document.getElementById("jobDate").valueAsDate = new Date();
+
+    // --- Cancellation Fee & Schedule Evaluation Helper ---
+    function parseScheduledDateTime(jobDate, jobTime) {
+      if (!jobDate) return null;
+      const [y, m, d] = jobDate.split("-").map(Number);
+      if (!y || !m || !d) return null;
+      let hours = 9;
+      let minutes = 0;
+      if (jobTime) {
+        const match = jobTime.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+        if (match) {
+          hours = parseInt(match[1], 10);
+          minutes = parseInt(match[2], 10);
+          const mer = match[3].toUpperCase();
+          if (mer === "PM" && hours !== 12) hours += 12;
+          if (mer === "AM" && hours === 12) hours = 0;
+        }
+      }
+      return new Date(y, m - 1, d, hours, minutes, 0, 0);
+    }
+
+    function evaluateCancellationPolicy(booking) {
+      if (!booking) return { fee: 0, isFree: true, reason: "" };
+      const status = booking.status || "Open";
+      const isAccepted = status === "Accepted";
+      const schedDt = parseScheduledDateTime(booking.jobDate, booking.jobTime);
+      const fourHoursMs = 4 * 60 * 60 * 1000;
+      const withinFourHours = schedDt ? (schedDt.getTime() - Date.now() < fourHoursMs) : false;
+
+      if (!isAccepted && !withinFourHours) {
+        return {
+          fee: 0,
+          isFree: true,
+          reason: "Libre ang cancellation (₱0) dahil wala pang technician na nag-accept at mahigit 4 hours pa bago ang iyong schedule."
+        };
+      }
+
+      const reasons = [];
+      if (isAccepted) reasons.push("may technician nang nag-accept ng booking");
+      if (withinFourHours) reasons.push("mas mababa na sa 4 hours bago ang nakatakdang schedule");
+      return {
+        fee: 300,
+        isFree: false,
+        reason: `May ₱300 cancellation charge dahil ${reasons.join(" at ")}.`
+      };
+    }
+
+    window.openCancelModalById = function (bookingId) {
+      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
+      if (booking) openCancelModal(booking);
+    };
+
+    window.openCancelModal = function (booking) {
+      if (!booking || booking.status === "Completed" || booking.status === "Cancelled") return;
+      bookingPendingCancel = booking;
+      const evalResult = evaluateCancellationPolicy(booking);
+
+      document.getElementById("cancelModalBookingId").textContent = `${booking.bookingId} • ${booking.serviceLabel || booking.modelName || ""}`;
+      document.getElementById("cancelReasonInput").value = "";
+      document.getElementById("cancelError").classList.add("hidden");
+
+      const banner = document.getElementById("cancelFeeBanner");
+      if (evalResult.isFree) {
+        banner.className = "p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs space-y-1";
+        banner.innerHTML = `
+          <div class="font-extrabold text-sm">Cancellation Fee: ₱0 (FREE Cancellation)</div>
+          <div>${evalResult.reason}</div>
+        `;
+      } else {
+        banner.className = "p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs space-y-1";
+        banner.innerHTML = `
+          <div class="font-extrabold text-sm">Cancellation Fee: ₱300</div>
+          <div>${evalResult.reason}</div>
+        `;
+      }
+
+      document.getElementById("cancelModal").classList.remove("hidden");
+    };
+
+    window.closeCancelModal = function () {
+      bookingPendingCancel = null;
+      document.getElementById("cancelModal").classList.add("hidden");
+    };
+
+    window.confirmBookingCancellation = async function () {
+      if (!bookingPendingCancel) return;
+      const btn = document.getElementById("confirmCancelBtn");
+      const errEl = document.getElementById("cancelError");
+      errEl.classList.add("hidden");
+
+      const evalResult = evaluateCancellationPolicy(bookingPendingCancel);
+      const cancelReason = document.getElementById("cancelReasonInput").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "Cancelling...";
+
+      try {
+        await updateDoc(doc(db, "bookings", bookingPendingCancel.bookingId), {
+          status: "Cancelled",
+          cancellationFee: evalResult.fee,
+          cancellationReason: cancelReason,
+          cancelledBy: "customer",
+          cancelledAt: serverTimestamp()
+        });
+        closeCancelModal();
+      } catch (err) {
+        errEl.textContent = "Hindi ma-cancel ang booking: " + err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm Cancellation";
+      }
+    };
 
     // --- Auth Modal & Tab Helpers ---
     window.openAuthModal = function (tab = "login", fromSubmit = false) {
@@ -687,7 +848,12 @@
       const q = query(collection(db, "bookings"), where("customerUid", "==", uid));
       unsubCustomerBookings = onSnapshot(q, (snapshot) => {
         const items = [];
-        snapshot.forEach(d => items.push(d.data()));
+        customerBookingsMap = {};
+        snapshot.forEach(d => {
+          const data = d.data();
+          items.push(data);
+          if (data.bookingId) customerBookingsMap[data.bookingId] = data;
+        });
         items.sort((a, b) => (b.bookingId || "").localeCompare(a.bookingId || ""));
 
         document.getElementById("myBookingsCount").textContent = items.length;
@@ -699,12 +865,26 @@
         }
 
         listEl.innerHTML = items.map(b => {
-          const isAccepted = b.status === "Accepted" || b.status === "Completed";
-          const statusBadge = b.status === "Completed"
-            ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold">Completed</span>`
-            : isAccepted
-              ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Accepted by Technician</span>`
-              : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">Open • Waiting for Tech</span>`;
+          const isAccepted = b.status === "Accepted";
+          const isCompleted = b.status === "Completed";
+          const isCancelled = b.status === "Cancelled";
+          const evalCancel = evaluateCancellationPolicy(b);
+
+          let statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">Open • Waiting for Tech</span>`;
+          if (isCompleted) {
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold">Completed</span>`;
+          } else if (isAccepted) {
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Accepted by Technician</span>`;
+          } else if (isCancelled) {
+            const feeTxt = (b.cancellationFee || 0) > 0 ? ` • Fee: ₱${b.cancellationFee}` : " • Free Cancel";
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">Cancelled${feeTxt}</span>`;
+          }
+
+          const cancelActionHtml = (!isCompleted && !isCancelled)
+            ? `<button type="button" onclick="openCancelModalById('${b.bookingId}')" class="mt-1.5 px-3 py-1 rounded-lg ${evalCancel.isFree ? 'bg-slate-200 hover:bg-rose-600 text-slate-800 hover:text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'} text-[11px] font-extrabold transition">
+                ${evalCancel.isFree ? 'Cancel (Free)' : 'Cancel (₱300 Fee)'}
+               </button>`
+            : "";
 
           return `
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -715,11 +895,12 @@
                 </div>
                 <div class="font-bold text-slate-800">${b.serviceLabel || b.modelName || ""} (${b.qty || 1}x)</div>
                 <div class="text-slate-600">Schedule: <strong>${b.jobDate || ""} ${b.jobTime ? "@ " + b.jobTime : ""}</strong> &bull; ${b.siteAddress || ""}</div>
-                <div class="text-slate-600">Technician: <strong>${b.assignedTechName || "Naghahanap ng available technician..."}</strong></div>
+                <div class="text-slate-600">Technician: <strong>${b.assignedTechName || (isCancelled ? "Cancelled" : "Naghahanap ng available technician...")}</strong></div>
               </div>
               <div class="text-left sm:text-right shrink-0">
                 <div class="text-[11px] text-slate-500">Estimated Total</div>
                 <div class="text-base font-extrabold text-slate-950">₱${Math.round(b.estTotal || 0).toLocaleString("en-PH")}</div>
+                ${cancelActionHtml}
               </div>
             </div>
           `;
@@ -764,6 +945,7 @@
         subscribeCustomerBookings(user.uid);
       } else {
         currentUserProfile = null;
+        customerBookingsMap = {};
         if (unsubCustomerBookings) unsubCustomerBookings();
         guestControls.classList.remove("hidden");
         userControls.classList.add("hidden");
@@ -936,7 +1118,6 @@
       const errEl = document.getElementById("bookingError");
       errEl.classList.add("hidden");
 
-      // Require customer to be signed in or registered before confirming booking
       if (!auth.currentUser) {
         pendingBookingSubmit = true;
         const enteredName = document.getElementById("custName").value.trim();
@@ -1033,7 +1214,7 @@
       btn.textContent = "Sending Booking...";
 
       try {
-        await setDoc(doc(db, "bookings", bookingId), {
+        const bookingRecord = {
           bookingId,
           ...payloadData,
           qty,
@@ -1052,7 +1233,10 @@
           assignedTechUid: null,
           assignedTechName: "",
           createdAt: serverTimestamp()
-        });
+        };
+
+        await setDoc(doc(db, "bookings", bookingId), bookingRecord);
+        window.activeConfirmationBooking = bookingRecord;
 
         document.getElementById("bookingCard").classList.add("hidden");
         document.getElementById("confirmationCard").classList.remove("hidden");
@@ -1066,16 +1250,61 @@
         unsubBookingStatus = onSnapshot(doc(db, "bookings", bookingId), (snap) => {
           if (!snap.exists()) return;
           const data = snap.data();
+          window.activeConfirmationBooking = data;
+
+          const badgeEl = document.getElementById("confHeaderBadge");
+          const headingEl = document.getElementById("confHeading");
+          const subheadingEl = document.getElementById("confSubheading");
           const statusEl = document.getElementById("liveStatus");
           const techEl = document.getElementById("liveTech");
-          if (data.status === "Accepted") {
+          const policyNoteEl = document.getElementById("confCancelPolicyNote");
+          const cancelBtn = document.getElementById("confCancelBtn");
+
+          if (data.status === "Cancelled") {
+            const feeApplied = data.cancellationFee || 0;
+            badgeEl.textContent = "Booking Cancelled";
+            badgeEl.className = "px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold";
+            headingEl.textContent = "Na-cancel na ang Booking na ito.";
+            subheadingEl.textContent = feeApplied > 0
+              ? `Cancellation Charge Applied: ₱${feeApplied}`
+              : "Cancelled nang walang charge (Free Cancellation).";
+            statusEl.textContent = feeApplied > 0 ? `Cancelled (₱${feeApplied} Fee)` : "Cancelled (Free)";
+            statusEl.className = "font-extrabold text-rose-600";
+            techEl.textContent = "Cancelled by customer";
+            policyNoteEl.textContent = data.cancellationReason ? `Reason: ${data.cancellationReason}` : "";
+            cancelBtn.classList.add("hidden");
+          } else if (data.status === "Completed") {
+            badgeEl.textContent = "Job Completed";
+            badgeEl.className = "px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold";
+            statusEl.textContent = "Completed";
+            statusEl.className = "font-extrabold text-blue-600";
+            techEl.textContent = data.assignedTechName || "Assigned Technician";
+            policyNoteEl.textContent = "";
+            cancelBtn.classList.add("hidden");
+          } else if (data.status === "Accepted") {
+            const evalC = evaluateCancellationPolicy(data);
+            badgeEl.textContent = "Booking Accepted";
+            badgeEl.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold";
+            headingEl.textContent = "May Technician nang naka-assign sa Booking mo!";
+            subheadingEl.textContent = "Live status ng booking mo:";
             statusEl.textContent = "Accepted by Technician";
             statusEl.className = "font-extrabold text-emerald-600";
             techEl.textContent = data.assignedTechName || "Assigned Technician";
+            policyNoteEl.textContent = evalC.reason;
+            cancelBtn.classList.remove("hidden");
+            cancelBtn.textContent = "Cancel Booking (₱300 Fee)";
           } else {
+            const evalC = evaluateCancellationPolicy(data);
+            badgeEl.textContent = "Booking Submitted";
+            badgeEl.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold";
+            headingEl.textContent = "Nakatanggap na ang aming Technician Dispatch!";
+            subheadingEl.textContent = "Live status ng booking mo:";
             statusEl.textContent = "Waiting for Technician (Open)";
             statusEl.className = "font-extrabold text-amber-600";
             techEl.textContent = "Naghahanap ng available technician...";
+            policyNoteEl.textContent = evalC.reason;
+            cancelBtn.classList.remove("hidden");
+            cancelBtn.textContent = evalC.isFree ? "Cancel Booking (Free)" : "Cancel Booking (₱300 Fee)";
           }
         });
       } catch (err) {
@@ -1089,6 +1318,7 @@
 
     window.resetForNewBooking = function () {
       if (unsubBookingStatus) unsubBookingStatus();
+      window.activeConfirmationBooking = null;
       document.getElementById("customerBookingForm").reset();
       document.getElementById("jobDate").valueAsDate = new Date();
       if (currentUser) {
