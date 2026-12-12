@@ -28,32 +28,26 @@
     <div id="bookingCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
       <div class="border-b border-slate-100 pb-3">
         <h2 class="text-lg font-extrabold text-slate-900">Book a SmartLock or Installation Service</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Kasama na ang <strong>FREE Installation</strong> sa bawat unit na bibilhin. Agad itong papasok sa VSMARTLOCK INSTALLER dispatch queue.</p>
+        <p class="text-xs text-slate-500 mt-0.5">Kasama na ang <strong>FREE Installation</strong> sa standard wooden door kapag bumili ng unit. Agad itong papasok sa VSMARTLOCK INSTALLER dispatch queue.</p>
       </div>
 
       <form id="customerBookingForm" onsubmit="submitBooking(event)" class="space-y-5">
-        <!-- 1. Service Mode -->
+        <!-- 1. Kind of Services -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-2">1. Uri ng Serbisyo *</label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3.5 flex items-start gap-3 hover:border-amber-500 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
-              <input type="radio" name="packageMode" value="BUY_UNIT_FREE_INSTALL" checked onchange="toggleServiceMode(); updateEstimate();" class="mt-1 accent-amber-500" />
-              <div>
-                <div class="text-sm font-extrabold text-slate-900">Buy Unit (FREE Installation)</div>
-                <div class="text-[11px] text-slate-500">Bibili ng SmartLock / Device sa Vsmartlock — kasama na ang installation.</div>
-              </div>
-            </label>
-            <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3.5 flex items-start gap-3 hover:border-amber-500 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
-              <input type="radio" name="packageMode" value="INSTALL_ONLY" onchange="toggleServiceMode(); updateEstimate();" class="mt-1 accent-amber-500" />
-              <div>
-                <div class="text-sm font-extrabold text-slate-900">Installation Service Only</div>
-                <div class="text-[11px] text-slate-500">May sarili nang unit at magpapa-install o re-align lang.</div>
-              </div>
-            </label>
-          </div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Kind of Services *</label>
+          <select id="kindOfService" onchange="toggleServiceMode(); updateEstimate();" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <option value="BUY_UNIT_FREE_INSTALL" data-price="0" data-rate="0" data-label="Buy Unit (FREE Installation on Standard Wood Door)">Buy Unit (FREE Installation)</option>
+            <option value="ALKALINE_BATTERY_REPLACEMENT" data-price="1200" data-rate="1200" data-label="Alkaline battery 4pcs including replacement">Alkaline battery 4pcs including replacement — ₱1,200</option>
+            <option value="OWNER_BATTERY_REPLACEMENT" data-price="700" data-rate="700" data-label="Battery replacement sa owner ang battery">Battery replacement sa owner ang battery — ₱700</option>
+            <option value="GATEWAY_SETUP" data-price="500" data-rate="500" data-label="Gateway device set up">Gateway device set up — ₱500</option>
+            <option value="REPAIR_NO_PARTS" data-price="1000" data-rate="1000" data-label="Repair services without parts Replacement">Repair services without parts Replacement — ₱1,000</option>
+            <option value="REPLACE_MORTISE" data-price="2500" data-rate="2500" data-label="Replaced mortise">Replaced mortise — ₱2,500</option>
+            <option value="REPLACE_BATTERY_CASSETTE" data-price="1500" data-rate="1500" data-label="Replaced battery cassette">Replaced battery cassette — ₱1,500</option>
+            <option value="REPLACE_PCB_MOTHERBOARD" data-price="2500" data-rate="2500" data-label="Replacement PCB mother board">Replacement PCB mother board — ₱2,500</option>
+          </select>
         </div>
 
-        <!-- 2A. SmartLock & Smart Home Model Selector (Buy Unit w/ Free Install) -->
+        <!-- 2. SmartLock & Smart Home Model Selector (Shown when Buy Unit is selected) -->
         <div id="catalogSection">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <label class="block text-xs font-bold text-slate-700">2. Piliin ang Unit (All Prices Include FREE Installation) *</label>
@@ -64,59 +58,74 @@
           </div>
         </div>
 
-        <!-- 2B. Installation Only Category Selector -->
-        <div id="installOnlySection" class="hidden">
-          <label class="block text-xs font-bold text-slate-700 mb-1">2. Lock / Device Installation Type *</label>
-          <select id="installCategory" onchange="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
-            <option value="1500" data-label="Standard Lever / Deadbolt Lock Install (₱1,500)">Standard Lever / Deadbolt Lock Install (₱1,500)</option>
-            <option value="2000" data-label="Push-Pull / Face ID / Glass / Sliding Lock Install (₱2,000)">Push-Pull / Face ID / Glass / Sliding Lock Install (₱2,000)</option>
-            <option value="2500" data-label="Magnetic Lock / Outgate System Install (₱2,500)">Magnetic Lock / Outgate System Install (₱2,500)</option>
-            <option value="800" data-label="Smart Camera / Video Doorbell Install (₱800)">Smart Camera / Video Doorbell Install (₱800)</option>
-            <option value="1200" data-label="Service Call / Re-alignment (₱1,200)">Service Call / Re-alignment (₱1,200)</option>
+        <!-- 3. Kind of Door -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Kind of Door *</label>
+          <select id="kindOfDoor" onchange="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <option value="0" data-label="Standard wooden door (Free installation)">Standard wooden door — Free installation</option>
+            <option value="500" data-label="Metal door (+₱500)">Metal door — ₱500</option>
+            <option value="500" data-label="Aluminum glass (+₱500)">Aluminum glass — ₱500</option>
+            <option value="3000" data-label="Glass door for magnetic lock (+₱3,000)">Glass door for magnetic lock — ₱3,000</option>
           </select>
+          <p id="doorNoteHint" class="text-[11px] text-slate-500 mt-1">Kapag Buy Unit ang napili, ang Kind of Door fee ay para sa special door prep/mounting (Free installation sa standard wooden door).</p>
         </div>
 
-        <!-- 3. Add-ons (Door Type & Parts / Services) -->
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-4">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-extrabold text-slate-800 uppercase tracking-wide">3. Add-Ons (Optional)</label>
-            <span id="addonSubtotalBadge" class="text-xs font-extrabold text-amber-700">+₱0</span>
+        <!-- 4. Add-ons -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800">4. Add-ons (Optional)</label>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              <strong>Para saan ang Gateway Device?</strong> Ikonekta nito ang smart lock mo sa Wi-Fi at app para makapag-unlock remotely, makagawa/mag-delete ng passcode kahit wala ka sa bahay, at makatanggap ng real-time activity alerts.
+            </p>
           </div>
 
-          <!-- Door Material Add-ons -->
-          <div>
-            <div class="text-[11px] font-bold text-slate-600 mb-2">Door Material Add-on</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label class="cursor-pointer bg-white border border-slate-200 hover:border-amber-500 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
-                <span class="flex items-center gap-2 font-semibold text-slate-800">
-                  <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4" data-name="Metal door" data-price="500" onchange="updateEstimate()" />
-                  Metal door
-                </span>
-                <span class="font-extrabold text-slate-900">+₱500</span>
-              </label>
-              <label class="cursor-pointer bg-white border border-slate-200 hover:border-amber-500 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
-                <span class="flex items-center gap-2 font-semibold text-slate-800">
-                  <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4" data-name="Aluminum door" data-price="500" onchange="updateEstimate()" />
-                  Aluminum door
-                </span>
-                <span class="font-extrabold text-slate-900">+₱500</span>
-              </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Add-on 1: Gateway device -->
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">Gateway device</div>
+                <div class="text-[11px] text-amber-700 font-bold">₱500 / unit</div>
+                <div class="text-[10px] text-slate-500">Para sa remote app unlock, remote passcode &amp; Wi-Fi sync</div>
+              </div>
+              <input id="addonGatewayQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
             </div>
-          </div>
 
-          <!-- Service & Parts Add-ons -->
-          <div>
-            <div class="text-[11px] font-bold text-slate-600 mb-2">Service, Battery &amp; Parts Add-ons</div>
-            <div id="serviceAddonList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- Rendered by JS -->
+            <!-- Add-on 2: 4pcs alkaline battery -->
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">4pcs alkaline battery</div>
+                <div class="text-[11px] text-amber-700 font-bold">₱500 / pack</div>
+                <div class="text-[10px] text-slate-500">Extra 4pcs alkaline battery pack</div>
+              </div>
+              <input id="addonBatteryQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+
+            <!-- Add-on 3: RFID key card -->
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">RFID key card</div>
+                <div class="text-[11px] text-amber-700 font-bold">₱100 / pc</div>
+                <div class="text-[10px] text-slate-500">Printed / standard RFID access card</div>
+              </div>
+              <input id="addonRfidCardQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+
+            <!-- Add-on 4: RFID key plain white -->
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">RFID key plain white</div>
+                <div class="text-[11px] text-amber-700 font-bold">₱50 / pc</div>
+                <div class="text-[10px] text-slate-500">Plain white RFID key / tag</div>
+              </div>
+              <input id="addonRfidPlainQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
             </div>
           </div>
         </div>
 
-        <!-- 4. Quantity & Location Zone -->
+        <!-- 5. Quantity & Location Zone -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">4. Bilang ng Units / Doors *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">5. Bilang ng Units / Doors *</label>
             <input id="unitQty" type="number" min="1" value="1" required oninput="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
           <div>
@@ -130,10 +139,10 @@
           </div>
         </div>
 
-        <!-- 5. Customer Details -->
+        <!-- 6. Customer Details -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">5. Buong Pangalan (Full Name) *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">6. Buong Pangalan (Full Name) *</label>
             <input id="custName" type="text" required placeholder="e.g., Maria Santos" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
           <div>
@@ -142,10 +151,10 @@
           </div>
         </div>
 
-        <!-- 6. Address & Schedule -->
+        <!-- 7. Address & Schedule -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">6. Complete Address / Condo &amp; Unit *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">7. Complete Address / Condo &amp; Unit *</label>
             <input id="siteAddress" type="text" required placeholder="e.g., SMDC Grace Residences, Taguig" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
           <div>
@@ -154,19 +163,19 @@
           </div>
         </div>
 
-        <!-- 7. Door / Notes -->
+        <!-- 8. Notes -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">7. Door / Wall / Mount Notes</label>
-          <input id="jobNotes" type="text" placeholder="e.g., Wood / Glass / Sliding door, gate mount, o CCTV placement" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">8. Additional Notes</label>
+          <input id="jobNotes" type="text" placeholder="e.g., May existing lock, gate mount, o CCTV placement" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
         </div>
 
         <!-- Total Estimate Box -->
         <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="text-xs text-slate-400">Estimated Total (FREE Installation Included)</div>
+            <div class="text-xs text-slate-400">Estimated Total</div>
             <div id="estBreakdown" class="text-[11px] text-slate-400">LOOCK S-12 (FREE Installation)</div>
           </div>
-          <div id="estTotal" class="text-xl font-extrabold text-amber-400 whitespace-nowrap">₱5,999</div>
+          <div id="estTotal" class="text-xl font-extrabold text-amber-400">₱5,999</div>
         </div>
 
         <p id="bookingError" class="text-xs text-rose-600 font-semibold hidden"></p>
@@ -190,7 +199,7 @@
         <div><strong>Status:</strong> <span id="liveStatus" class="font-extrabold text-amber-600">Waiting for Technician (Open)</span></div>
         <div><strong>Assigned Technician:</strong> <span id="liveTech" class="font-bold text-slate-800">Naghahanap ng available technician...</span></div>
         <div><strong>Selected Service / Model:</strong> <span id="confService"></span></div>
-        <div><strong>Add-Ons:</strong> <span id="confAddons" class="font-bold text-slate-800"></span></div>
+        <div><strong>Door &amp; Add-ons:</strong> <span id="confExtras"></span></div>
         <div><strong>Schedule &amp; Location:</strong> <span id="confSchedule"></span></div>
         <div><strong>Estimated Total:</strong> <span id="confTotal" class="font-bold text-slate-900"></span></div>
       </div>
@@ -238,314 +247,39 @@
     };
 
     const SMARTLOCK_MODELS = [
-      {
-        id: "loock-s12",
-        name: "LOOCK S-12",
-        subtitle: "SMDC Approved Series",
-        image: "Loock-s12.png",
-        installPrice: 5999,
-        installRate: 2000,
-        features: "Password, RFID, Fingerprint, TTLock App, Doorbell, Moisture-Proof"
-      },
-      {
-        id: "loock-b11",
-        name: "LOOCK B-11",
-        subtitle: "Lever Smart Lock",
-        image: "Loock-b11.png",
-        installPrice: 4499,
-        installRate: 1500,
-        features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
-      },
-      {
-        id: "loock-s10",
-        name: "LOOCK S-10",
-        subtitle: "Hotel Smart Lock",
-        image: "Loock-s10.png",
-        installPrice: 5999,
-        installRate: 2000,
-        features: "RFID Card, TTLock / TTHotel App, Moisture-Proof, Key"
-      },
-      {
-        id: "loock-s11",
-        name: "LOOCK S-11",
-        subtitle: "Smart Door Lock",
-        image: "Loock-s11.png",
-        installPrice: 5999,
-        installRate: 2000,
-        features: "Smart Access, App Control, Passcode, Key"
-      },
-      {
-        id: "loock-b02",
-        name: "LOOCK B-02",
-        subtitle: "Standard Lever Series",
-        image: "Loock-b02.png",
-        installPrice: 4999,
-        installRate: 1500,
-        features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
-      },
-      {
-        id: "loock-b03",
-        name: "LOOCK B-03",
-        subtitle: "Keypad / Fingerprint Lever",
-        image: "Loock-b03.png",
-        installPrice: 4499,
-        installRate: 1500,
-        features: "Password, Fingerprint, Temp Passcode, Tuya App, Key"
-      },
-      {
-        id: "loock-b02-frosted",
-        name: "LOOCK B-02 (Frosted Series)",
-        subtitle: "Frosted Finish • TTLock",
-        image: "Loock-b02-frosted.png",
-        installPrice: 4999,
-        installRate: 1500,
-        features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key"
-      },
-      {
-        id: "loock-a01-silver",
-        name: "LOOCK A-01 (Deadbot - Silver)",
-        subtitle: "Deadbolt Type",
-        image: "Loock-a01-silver.png",
-        installPrice: 5499,
-        installRate: 1500,
-        features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
-      },
-      {
-        id: "loock-a04",
-        name: "LOOCK A-04",
-        subtitle: "Smart Lock Series",
-        image: "Loock-a04.png",
-        installPrice: 5499,
-        installRate: 1500,
-        features: "Smart Access, App Control, Passcode, Key"
-      },
-      {
-        id: "loock-a05",
-        name: "LOOCK A-05",
-        subtitle: "Smart Lock Series",
-        image: "Loock-a05.png",
-        installPrice: 5499,
-        installRate: 1500,
-        features: "Smart Access, App Control, Passcode, Key"
-      },
-      {
-        id: "loock-a10",
-        name: "LOOCK A-10",
-        subtitle: "Smart Lock Series",
-        image: "Loock-a10.png",
-        installPrice: 5999,
-        installRate: 1500,
-        features: "Smart Access, App Control, Passcode, Key"
-      },
-      {
-        id: "loock-a11",
-        name: "LOOCK A-11",
-        subtitle: "Avida & Megaworld",
-        image: "Loock-a11.png",
-        installPrice: 5999,
-        installRate: 1500,
-        features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key"
-      },
-      {
-        id: "loock-a12",
-        name: "LOOCK A-12",
-        subtitle: "Smart Lock Series",
-        image: "Loock-a12.png",
-        installPrice: 5999,
-        installRate: 1500,
-        features: "Smart Access, App Control, Passcode, Key"
-      },
-      {
-        id: "loock-g02",
-        name: "LOOCK G-02",
-        subtitle: "Glass Door Lock • Facial Recognition",
-        image: "Loock-g02.png",
-        installPrice: 6499,
-        installRate: 2000,
-        features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Facial Recognition"
-      },
-      {
-        id: "loock-g11",
-        name: "LOOCK G-11",
-        subtitle: "CNC Glass Door Lock",
-        image: "Loock-g11.png",
-        installPrice: 5999,
-        installRate: 2000,
-        features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Doorbell"
-      },
-      {
-        id: "loock-g01a",
-        name: "LOOCK G-01A",
-        subtitle: "Magnetic Lock • TTLock",
-        image: "Loock-g01a.png",
-        installPrice: 11999,
-        installRate: 2500,
-        features: "Password, RFID, Fingerprint, Key, Temp Passcode, TTLock App, Doorbell"
-      },
-      {
-        id: "loock-g01b-silver",
-        name: "LOOCK G-01B (Silver/Black)",
-        subtitle: "Magnetic Lock • Facial Recognition",
-        image: "Loock-g01b-silver.png",
-        installPrice: 11999,
-        installRate: 2500,
-        features: "Password, RFID, Fingerprint, Key, Facial Recognition, TTLock App, Doorbell"
-      },
-      {
-        id: "loock-g01b-black",
-        name: "LOOCK G-01B (Matte Black)",
-        subtitle: "Magnetic Lock • Facial Recognition",
-        image: "Loock-g01b-black.png",
-        installPrice: 12999,
-        installRate: 2500,
-        features: "Password, RFID, Fingerprint, Temp Passcode, Facial Recognition, TTLock App, Doorbell"
-      },
-      {
-        id: "loock-sc01",
-        name: "LOOCK SC-01",
-        subtitle: "Cabinet Smart Lock",
-        image: "Loock-sc01.png",
-        installPrice: 2999,
-        installRate: 1000,
-        features: "Password, RFID Card, Temp Passcode, TTLock App Control"
-      },
-      {
-        id: "loock-g29",
-        name: "LOOCK G-29",
-        subtitle: "Premium Ball Lock",
-        image: "Loock-g29.png",
-        installPrice: 4999,
-        installRate: 1500,
-        features: "Password, Fingerprint, Mechanical Key, Tuya App, Temp Passcode"
-      },
-      {
-        id: "loock-g06a",
-        name: "LOOCK G-06A",
-        subtitle: "Sliding / Swing • Waterproof & Sunproof",
-        image: "Loock-g06a.png",
-        installPrice: 7499,
-        installRate: 2000,
-        features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof"
-      },
-      {
-        id: "loock-g06b",
-        name: "LOOCK G-06B",
-        subtitle: "Sliding / Swing • Waterproof & Sunproof",
-        image: "Loock-g06b.png",
-        installPrice: 7499,
-        installRate: 2000,
-        features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof"
-      },
-      {
-        id: "loock-g07a",
-        name: "LOOCK G-07A",
-        subtitle: "Sliding / Swing • Waterproof & Sunproof",
-        image: "Loock-g07a.png",
-        installPrice: 6999,
-        installRate: 2000,
-        features: "Password, RFID, Fingerprint, Key, Tuya App, Doorbell, Waterproof, Sunproof, Moisture-Proof"
-      },
-      {
-        id: "ezviz-dl50fvs",
-        name: "EZVIZ DL50FVS",
-        subtitle: "Face Recognition Lock",
-        image: "Ezviz-dl50fvs.png",
-        installPrice: 19999,
-        installRate: 2000,
-        features: "Password, IR Night Vision (2m), Fingerprint, Key, Face Recognition, App, Doorbell, Intercom"
-      },
-      {
-        id: "ezviz-dl50fvx",
-        name: "EZVIZ DL50FVX",
-        subtitle: "Dual-Cam Face Recognition Lock",
-        image: "Ezviz-dl50fvx.png",
-        installPrice: 29999,
-        installRate: 2000,
-        features: "Password, Memory Card, Fingerprint, Key, Palm Vein, Face ID, App, Doorbell, Bottom Cam, Intercom"
-      },
-      {
-        id: "ezviz-hp5",
-        name: "EZVIZ HP5",
-        subtitle: "Video Doorphone • 7-Inch Touch Screen",
-        image: "Ezviz-hp5.png",
-        installPrice: 10999,
-        installRate: 2000,
-        features: "2-Wire Install, App Control, Gate/Door Control, RFID, 2-Way Intercom, Live View, Waterproof, 5m IR"
-      },
-      {
-        id: "ezviz-cp3-pro-solar",
-        name: "EZVIZ CP3 PRO CH KIT",
-        subtitle: "2K Video Doorbell w/ Solar Panel",
-        image: "Ezviz-cp3-pro-solar.png",
-        installPrice: 6399,
-        installRate: 1000,
-        features: "2K Resolution, Solar Panel, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, Waterproof"
-      },
-      {
-        id: "ezviz-h6c-g1",
-        name: "EZVIZ H6C G1",
-        subtitle: "2K Pan & Tilt Wi-Fi Camera",
-        image: "Ezviz-h6c-g1.png",
-        installPrice: 1999,
-        installRate: 700,
-        features: "2K Resolution, Pre-Set Directions, AI Human Detection, Smart Tracking, 350° Pan, Color Night Vision, 2-Way Call"
-      },
-      {
-        id: "ezviz-h3c-2k",
-        name: "EZVIZ H3C 2K",
-        subtitle: "WiFi Smart Home Camera • IP67",
-        image: "Ezviz-h3c-2k.png",
-        installPrice: 1999,
-        installRate: 700,
-        features: "2K Resolution, H.265, AI Human Detection, 2-Way Intercom, Voice Alert, MicroSD up to 512GB, Color Night Vision, IP67"
-      },
-      {
-        id: "ezviz-h9c-dual",
-        name: "EZVIZ H9C DUAL",
-        subtitle: "2K+2K Dual-Lens Pan & Tilt Camera",
-        image: "Ezviz-h9c-dual.png",
-        installPrice: 4499,
-        installRate: 800,
-        features: "2K & 2K Dual Lenses, One-Tap Control, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 360°"
-      },
-      {
-        id: "ezviz-cp3",
-        name: "EZVIZ CP3",
-        subtitle: "2K Video Doorbell Kit",
-        image: "Ezviz-cp3.png",
-        installPrice: 4499,
-        installRate: 800,
-        features: "2K Resolution, Privacy Zones, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, 162° View"
-      },
-      {
-        id: "ezviz-h7c-dual",
-        name: "EZVIZ H7C DUAL",
-        subtitle: "2K+2K Dual-Lens Pan & Tilt Camera",
-        image: "Ezviz-h7c-dual.png",
-        installPrice: 4499,
-        installRate: 800,
-        features: "2K & 2K Dual Lenses, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Calling, 360°, Sleep Mode, Loud Noise Alert"
-      },
-      {
-        id: "ezviz-h8c-pro",
-        name: "EZVIZ H8C PRO",
-        subtitle: "2K Pan & Tilt Wi-Fi Camera",
-        image: "Ezviz-h8c-pro.png",
-        installPrice: 2999,
-        installRate: 800,
-        features: "2K Resolution, Pre-Set Directions, AI Human Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 350/50° Pan/Tilt"
-      }
-    ];
-
-    const SERVICE_ADDONS = [
-      { id: "addon-1", name: "1) Alkaline battery 4pcs including replacement", price: 1200 },
-      { id: "addon-2", name: "2) Battery replacement sa owner ang battery", price: 700 },
-      { id: "addon-3", name: "3) Gateway device", price: 1000 },
-      { id: "addon-4", name: "4) Gateway device set up", price: 500 },
-      { id: "addon-5", name: "5) Repair services without parts replacement", price: 1000 },
-      { id: "addon-6", name: "6) Replaced mortise", price: 2500 },
-      { id: "addon-7", name: "7) Replaced battery cassette", price: 1500 },
-      { id: "addon-8", name: "8) Replacement PCB motherboard", price: 2500 }
+      { id: "loock-s12", name: "LOOCK S-12", subtitle: "SMDC Approved Series", image: "Loock-s12.png", installPrice: 5999, installRate: 2000, features: "Password, RFID, Fingerprint, TTLock App, Doorbell, Moisture-Proof" },
+      { id: "loock-b11", name: "LOOCK B-11", subtitle: "Lever Smart Lock", image: "Loock-b11.png", installPrice: 4499, installRate: 1500, features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key" },
+      { id: "loock-s10", name: "LOOCK S-10", subtitle: "Hotel Smart Lock", image: "Loock-s10.png", installPrice: 5999, installRate: 2000, features: "RFID Card, TTLock / TTHotel App, Moisture-Proof, Key" },
+      { id: "loock-s11", name: "LOOCK S-11", subtitle: "Smart Door Lock", image: "Loock-s11.png", installPrice: 5999, installRate: 2000, features: "Smart Access, App Control, Passcode, Key" },
+      { id: "loock-b02", name: "LOOCK B-02", subtitle: "Standard Lever Series", image: "Loock-b02.png", installPrice: 4999, installRate: 1500, features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key" },
+      { id: "loock-b03", name: "LOOCK B-03", subtitle: "Keypad / Fingerprint Lever", image: "Loock-b03.png", installPrice: 4499, installRate: 1500, features: "Password, Fingerprint, Temp Passcode, Tuya App, Key" },
+      { id: "loock-b02-frosted", name: "LOOCK B-02 (Frosted Series)", subtitle: "Frosted Finish • TTLock", image: "Loock-b02-frosted.png", installPrice: 4999, installRate: 1500, features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key" },
+      { id: "loock-a01-silver", name: "LOOCK A-01 (Deadbot - Silver)", subtitle: "Deadbolt Type", image: "Loock-a01-silver.png", installPrice: 5499, installRate: 1500, features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key" },
+      { id: "loock-a04", name: "LOOCK A-04", subtitle: "Smart Lock Series", image: "Loock-a04.png", installPrice: 5499, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
+      { id: "loock-a05", name: "LOOCK A-05", subtitle: "Smart Lock Series", image: "Loock-a05.png", installPrice: 5499, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
+      { id: "loock-a10", name: "LOOCK A-10", subtitle: "Smart Lock Series", image: "Loock-a10.png", installPrice: 5999, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
+      { id: "loock-a11", name: "LOOCK A-11", subtitle: "Avida & Megaworld", image: "Loock-a11.png", installPrice: 5999, installRate: 1500, features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key" },
+      { id: "loock-a12", name: "LOOCK A-12", subtitle: "Smart Lock Series", image: "Loock-a12.png", installPrice: 5999, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
+      { id: "loock-g02", name: "LOOCK G-02", subtitle: "Glass Door Lock • Facial Recognition", image: "Loock-g02.png", installPrice: 6499, installRate: 2000, features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Facial Recognition" },
+      { id: "loock-g11", name: "LOOCK G-11", subtitle: "CNC Glass Door Lock", image: "Loock-g11.png", installPrice: 5999, installRate: 2000, features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Doorbell" },
+      { id: "loock-g01a", name: "LOOCK G-01A", subtitle: "Magnetic Lock • TTLock", image: "Loock-g01a.png", installPrice: 11999, installRate: 2500, features: "Password, RFID, Fingerprint, Key, Temp Passcode, TTLock App, Doorbell" },
+      { id: "loock-g01b-silver", name: "LOOCK G-01B (Silver/Black)", subtitle: "Magnetic Lock • Facial Recognition", image: "Loock-g01b-silver.png", installPrice: 11999, installRate: 2500, features: "Password, RFID, Fingerprint, Key, Facial Recognition, TTLock App, Doorbell" },
+      { id: "loock-g01b-black", name: "LOOCK G-01B (Matte Black)", subtitle: "Magnetic Lock • Facial Recognition", image: "Loock-g01b-black.png", installPrice: 12999, installRate: 2500, features: "Password, RFID, Fingerprint, Temp Passcode, Facial Recognition, TTLock App, Doorbell" },
+      { id: "loock-sc01", name: "LOOCK SC-01", subtitle: "Cabinet Smart Lock", image: "Loock-sc01.png", installPrice: 2999, installRate: 1000, features: "Password, RFID Card, Temp Passcode, TTLock App Control" },
+      { id: "loock-g29", name: "LOOCK G-29", subtitle: "Premium Ball Lock", image: "Loock-g29.png", installPrice: 4999, installRate: 1500, features: "Password, Fingerprint, Mechanical Key, Tuya App, Temp Passcode" },
+      { id: "loock-g06a", name: "LOOCK G-06A", subtitle: "Sliding / Swing • Waterproof & Sunproof", image: "Loock-g06a.png", installPrice: 7499, installRate: 2000, features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof" },
+      { id: "loock-g06b", name: "LOOCK G-06B", subtitle: "Sliding / Swing • Waterproof & Sunproof", image: "Loock-g06b.png", installPrice: 7499, installRate: 2000, features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof" },
+      { id: "loock-g07a", name: "LOOCK G-07A", subtitle: "Sliding / Swing • Waterproof & Sunproof", image: "Loock-g07a.png", installPrice: 6999, installRate: 2000, features: "Password, RFID, Fingerprint, Key, Tuya App, Doorbell, Waterproof, Sunproof, Moisture-Proof" },
+      { id: "ezviz-dl50fvs", name: "EZVIZ DL50FVS", subtitle: "Face Recognition Lock", image: "Ezviz-dl50fvs.png", installPrice: 19999, installRate: 2000, features: "Password, IR Night Vision (2m), Fingerprint, Key, Face Recognition, App, Doorbell, Intercom" },
+      { id: "ezviz-dl50fvx", name: "EZVIZ DL50FVX", subtitle: "Dual-Cam Face Recognition Lock", image: "Ezviz-dl50fvx.png", installPrice: 29999, installRate: 2000, features: "Password, Memory Card, Fingerprint, Key, Palm Vein, Face ID, App, Doorbell, Bottom Cam, Intercom" },
+      { id: "ezviz-hp5", name: "EZVIZ HP5", subtitle: "Video Doorphone • 7-Inch Touch Screen", image: "Ezviz-hp5.png", installPrice: 10999, installRate: 2000, features: "2-Wire Install, App Control, Gate/Door Control, RFID, 2-Way Intercom, Live View, Waterproof, 5m IR" },
+      { id: "ezviz-cp3-pro-solar", name: "EZVIZ CP3 PRO CH KIT", subtitle: "2K Video Doorbell w/ Solar Panel", image: "Ezviz-cp3-pro-solar.png", installPrice: 6399, installRate: 1000, features: "2K Resolution, Solar Panel, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, Waterproof" },
+      { id: "ezviz-h6c-g1", name: "EZVIZ H6C G1", subtitle: "2K Pan & Tilt Wi-Fi Camera", image: "Ezviz-h6c-g1.png", installPrice: 1999, installRate: 700, features: "2K Resolution, Pre-Set Directions, AI Human Detection, Smart Tracking, 350° Pan, Color Night Vision, 2-Way Call" },
+      { id: "ezviz-h3c-2k", name: "EZVIZ H3C 2K", subtitle: "WiFi Smart Home Camera • IP67", image: "Ezviz-h3c-2k.png", installPrice: 1999, installRate: 700, features: "2K Resolution, H.265, AI Human Detection, 2-Way Intercom, Voice Alert, MicroSD up to 512GB, Color Night Vision, IP67" },
+      { id: "ezviz-h9c-dual", name: "EZVIZ H9C DUAL", subtitle: "2K+2K Dual-Lens Pan & Tilt Camera", image: "Ezviz-h9c-dual.png", installPrice: 4499, installRate: 800, features: "2K & 2K Dual Lenses, One-Tap Control, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 360°" },
+      { id: "ezviz-cp3", name: "EZVIZ CP3", subtitle: "2K Video Doorbell Kit", image: "Ezviz-cp3.png", installPrice: 4499, installRate: 800, features: "2K Resolution, Privacy Zones, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, 162° View" },
+      { id: "ezviz-h7c-dual", name: "EZVIZ H7C DUAL", subtitle: "2K+2K Dual-Lens Pan & Tilt Camera", image: "Ezviz-h7c-dual.png", installPrice: 4499, installRate: 800, features: "2K & 2K Dual Lenses, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Calling, 360°, Sleep Mode, Loud Noise Alert" },
+      { id: "ezviz-h8c-pro", name: "EZVIZ H8C PRO", subtitle: "2K Pan & Tilt Wi-Fi Camera", image: "Ezviz-h8c-pro.png", installPrice: 2999, installRate: 800, features: "2K Resolution, Pre-Set Directions, AI Human Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 350/50° Pan/Tilt" }
     ];
 
     const app = initializeApp(FIREBASE_CONFIG);
@@ -555,52 +289,29 @@
 
     document.getElementById("jobDate").valueAsDate = new Date();
 
-    function renderServiceAddons() {
-      const container = document.getElementById("serviceAddonList");
-      container.innerHTML = SERVICE_ADDONS.map(a => `
-        <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
-          <label class="cursor-pointer flex items-center gap-2 font-semibold text-slate-800 flex-1">
-            <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4 shrink-0" data-id="${a.id}" data-name="${a.name}" data-price="${a.price}" onchange="updateEstimate()" />
-            <span class="leading-snug">${a.name}</span>
-          </label>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="font-extrabold text-slate-900">+₱${a.price.toLocaleString("en-PH")}</span>
-            <input type="number" min="1" value="1" aria-label="Qty for ${a.name}" oninput="updateEstimate()" class="addon-qty w-12 px-1.5 py-1 border border-slate-300 rounded text-center text-xs font-bold" />
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function getSelectedAddons() {
-      const selected = [];
-      let total = 0;
-
-      document.querySelectorAll(".addon-check:checked").forEach(cb => {
-        const name = cb.dataset.name;
-        const unitPrice = parseFloat(cb.dataset.price) || 0;
-        const row = cb.closest("div");
-        const qtyInput = row ? row.querySelector(".addon-qty") : null;
-        const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
-        const subtotal = unitPrice * qty;
-        total += subtotal;
-        selected.push({
-          name,
-          unitPrice,
-          qty,
-          subtotal,
-          label: qty > 1 ? `${name} (x${qty}) +₱${subtotal.toLocaleString("en-PH")}` : `${name} (+₱${subtotal.toLocaleString("en-PH")})`
-        });
-      });
-
-      return { items: selected, total };
-    }
-
-    function getPackageMode() {
-      return document.querySelector('input[name="packageMode"]:checked').value;
-    }
-
     function getSelectedModel() {
       return SMARTLOCK_MODELS.find(m => m.id === selectedModelId) || SMARTLOCK_MODELS[0];
+    }
+
+    function getAddonsSummary() {
+      const gwQty = Math.max(0, parseInt(document.getElementById("addonGatewayQty").value, 10) || 0);
+      const batQty = Math.max(0, parseInt(document.getElementById("addonBatteryQty").value, 10) || 0);
+      const cardQty = Math.max(0, parseInt(document.getElementById("addonRfidCardQty").value, 10) || 0);
+      const plainQty = Math.max(0, parseInt(document.getElementById("addonRfidPlainQty").value, 10) || 0);
+
+      const gwTotal = gwQty * 500;
+      const batTotal = batQty * 500;
+      const cardTotal = cardQty * 100;
+      const plainTotal = plainQty * 50;
+      const addonFee = gwTotal + batTotal + cardTotal + plainTotal;
+
+      const parts = [];
+      if (gwQty > 0) parts.push(`Gateway device x${gwQty} (₱${gwTotal.toLocaleString("en-PH")})`);
+      if (batQty > 0) parts.push(`4pcs alkaline battery x${batQty} (₱${batTotal.toLocaleString("en-PH")})`);
+      if (cardQty > 0) parts.push(`RFID key card x${cardQty} (₱${cardTotal.toLocaleString("en-PH")})`);
+      if (plainQty > 0) parts.push(`RFID key plain white x${plainQty} (₱${plainTotal.toLocaleString("en-PH")})`);
+
+      return { addonFee, text: parts.join(", ") || "None" };
     }
 
     window.openImageModal = function (e, id) {
@@ -619,15 +330,12 @@
     };
 
     window.toggleServiceMode = function () {
-      const mode = getPackageMode();
+      const svc = document.getElementById("kindOfService").value;
       const catalogSec = document.getElementById("catalogSection");
-      const installOnlySec = document.getElementById("installOnlySection");
-      if (mode === "INSTALL_ONLY") {
-        catalogSec.classList.add("hidden");
-        installOnlySec.classList.remove("hidden");
-      } else {
-        installOnlySec.classList.add("hidden");
+      if (svc === "BUY_UNIT_FREE_INSTALL") {
         catalogSec.classList.remove("hidden");
+      } else {
+        catalogSec.classList.add("hidden");
       }
     };
 
@@ -685,27 +393,33 @@
     };
 
     window.updateEstimate = function () {
-      const mode = getPackageMode();
+      const svcSelect = document.getElementById("kindOfService");
+      const svc = svcSelect.value;
+      const doorSelect = document.getElementById("kindOfDoor");
+      const doorFee = parseFloat(doorSelect.value) || 0;
+      const doorLabel = doorSelect.options[doorSelect.selectedIndex].dataset.label;
       const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
       const dist = parseFloat(document.getElementById("distanceFee").value) || 0;
-      const addons = getSelectedAddons();
+      const addons = getAddonsSummary();
 
-      document.getElementById("addonSubtotalBadge").textContent = `+₱${Math.round(addons.total).toLocaleString("en-PH")}`;
-      const addonPartText = addons.total > 0 ? ` + Add-ons ₱${Math.round(addons.total).toLocaleString("en-PH")}` : "";
+      let baseSubtotal = 0;
+      let summaryLabel = "";
 
-      if (mode === "INSTALL_ONLY") {
-        const catSelect = document.getElementById("installCategory");
-        const rate = parseFloat(catSelect.value) || 1500;
-        const label = catSelect.options[catSelect.selectedIndex].dataset.label || "Installation Only";
-        const total = (rate * qty) + addons.total + dist;
-        document.getElementById("estBreakdown").textContent = `${label} x${qty}${addonPartText} + Transport ₱${dist.toLocaleString("en-PH")}`;
-        document.getElementById("estTotal").textContent = "₱" + Math.round(total).toLocaleString("en-PH");
-      } else {
+      if (svc === "BUY_UNIT_FREE_INSTALL") {
         const model = getSelectedModel();
-        const total = (model.installPrice * qty) + addons.total + dist;
-        document.getElementById("estBreakdown").textContent = `${model.name} (FREE Installation) x${qty}${addonPartText} + Transport ₱${dist.toLocaleString("en-PH")}`;
-        document.getElementById("estTotal").textContent = "₱" + Math.round(total).toLocaleString("en-PH");
+        baseSubtotal = (model.installPrice + doorFee) * qty;
+        summaryLabel = `${model.name} (${doorLabel}) x${qty}`;
+      } else {
+        const svcPrice = parseFloat(svcSelect.options[svcSelect.selectedIndex].dataset.price) || 0;
+        const svcLabel = svcSelect.options[svcSelect.selectedIndex].dataset.label;
+        baseSubtotal = (svcPrice + doorFee) * qty;
+        summaryLabel = `${svcLabel} + ${doorLabel} x${qty}`;
       }
+
+      const total = baseSubtotal + addons.addonFee + dist;
+      const addonPart = addons.addonFee > 0 ? ` + Add-ons ₱${addons.addonFee.toLocaleString("en-PH")}` : "";
+      document.getElementById("estBreakdown").textContent = `${summaryLabel}${addonPart} + Transport ₱${dist.toLocaleString("en-PH")}`;
+      document.getElementById("estTotal").textContent = "₱" + Math.round(total).toLocaleString("en-PH");
     };
 
     window.submitBooking = async function (e) {
@@ -714,49 +428,62 @@
       const errEl = document.getElementById("bookingError");
       errEl.classList.add("hidden");
 
-      const mode = getPackageMode();
+      const svcSelect = document.getElementById("kindOfService");
+      const svc = svcSelect.value;
+      const svcPrice = parseFloat(svcSelect.options[svcSelect.selectedIndex].dataset.price) || 0;
+      const svcRate = parseFloat(svcSelect.options[svcSelect.selectedIndex].dataset.rate) || 0;
+      const svcLabel = svcSelect.options[svcSelect.selectedIndex].dataset.label;
+
+      const doorSelect = document.getElementById("kindOfDoor");
+      const doorFeePerUnit = parseFloat(doorSelect.value) || 0;
+      const doorLabel = doorSelect.options[doorSelect.selectedIndex].dataset.label;
+
       const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
       const distanceFee = parseFloat(document.getElementById("distanceFee").value) || 0;
-      const addons = getSelectedAddons();
+      const addons = getAddonsSummary();
+      const totalDoorFee = doorFeePerUnit * qty;
+
       const custName = document.getElementById("custName").value.trim();
       const custPhone = document.getElementById("custPhone").value.trim();
       const siteAddress = document.getElementById("siteAddress").value.trim();
       const jobDate = document.getElementById("jobDate").value;
       const jobNotes = document.getElementById("jobNotes").value.trim();
 
-      const addonSummary = addons.items.map(i => i.label).join(", ");
       let payloadData = {};
       let estTotal = 0;
 
-      if (mode === "INSTALL_ONLY") {
-        const catSelect = document.getElementById("installCategory");
-        const rate = parseFloat(catSelect.value) || 1500;
-        const serviceLabel = catSelect.options[catSelect.selectedIndex].dataset.label || "Installation Only";
-        estTotal = (rate * qty) + addons.total + distanceFee;
-        payloadData = {
-          modelId: "install-only",
-          modelName: "Customer Own Unit",
-          packageMode: mode,
-          serviceType: "Installation Only",
-          serviceLabel,
-          unitPrice: rate,
-          rate,
-          estTotal,
-          jobNotes: [jobNotes, addonSummary ? `Add-ons: ${addonSummary}` : ""].filter(Boolean).join(" | ")
-        };
-      } else {
+      if (svc === "BUY_UNIT_FREE_INSTALL") {
         const model = getSelectedModel();
-        estTotal = (model.installPrice * qty) + addons.total + distanceFee;
+        estTotal = ((model.installPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee;
         payloadData = {
           modelId: model.id,
           modelName: model.name,
-          packageMode: mode,
+          kindOfService: svcLabel,
+          kindOfDoor: doorLabel,
+          doorFee: totalDoorFee,
+          packageMode: "BUY_UNIT_FREE_INSTALL",
           serviceType: "SmartLock + FREE Installation",
-          serviceLabel: `${model.name} (FREE Installation)`,
+          serviceLabel: `${model.name} (${doorLabel})`,
           unitPrice: model.installPrice,
           rate: model.installRate,
           estTotal,
-          jobNotes: [model.features, jobNotes, addonSummary ? `Add-ons: ${addonSummary}` : ""].filter(Boolean).join(" | ")
+          jobNotes: [model.features, `Door: ${doorLabel}`, `Add-ons: ${addons.text}`, jobNotes].filter(Boolean).join(" | ")
+        };
+      } else {
+        estTotal = ((svcPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee;
+        payloadData = {
+          modelId: svc.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+          modelName: svcLabel,
+          kindOfService: svcLabel,
+          kindOfDoor: doorLabel,
+          doorFee: totalDoorFee,
+          packageMode: svc,
+          serviceType: svcLabel,
+          serviceLabel: `${svcLabel} (${doorLabel})`,
+          unitPrice: svcPrice,
+          rate: svcRate,
+          estTotal,
+          jobNotes: [`Door: ${doorLabel}`, `Add-ons: ${addons.text}`, jobNotes].filter(Boolean).join(" | ")
         };
       }
 
@@ -771,8 +498,8 @@
           ...payloadData,
           qty,
           distanceFee,
-          addonFee: addons.total,
-          addons: addons.items,
+          addonFee: addons.addonFee,
+          addonsSummary: addons.text,
           custName,
           custPhone,
           siteAddress,
@@ -787,7 +514,7 @@
         document.getElementById("confirmationCard").classList.remove("hidden");
         document.getElementById("confBookingId").textContent = bookingId;
         document.getElementById("confService").textContent = `${payloadData.serviceLabel} (${qty}x)`;
-        document.getElementById("confAddons").textContent = addonSummary || "None";
+        document.getElementById("confExtras").textContent = `Door: ${doorLabel} • Add-ons: ${addons.text}`;
         document.getElementById("confSchedule").textContent = `${jobDate} • ${siteAddress}`;
         document.getElementById("confTotal").textContent = "₱" + Math.round(estTotal).toLocaleString("en-PH");
 
@@ -828,7 +555,6 @@
       document.getElementById("bookingCard").classList.remove("hidden");
     };
 
-    renderServiceAddons();
     toggleServiceMode();
     renderModels();
     updateEstimate();
