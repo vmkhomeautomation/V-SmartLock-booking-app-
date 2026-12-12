@@ -76,10 +76,47 @@
           </select>
         </div>
 
-        <!-- 3. Quantity & Location Zone -->
+        <!-- 3. Add-ons (Door Type & Parts / Services) -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-4">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-extrabold text-slate-800 uppercase tracking-wide">3. Add-Ons (Optional)</label>
+            <span id="addonSubtotalBadge" class="text-xs font-extrabold text-amber-700">+₱0</span>
+          </div>
+
+          <!-- Door Material Add-ons -->
+          <div>
+            <div class="text-[11px] font-bold text-slate-600 mb-2">Door Material Add-on</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer bg-white border border-slate-200 hover:border-amber-500 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
+                <span class="flex items-center gap-2 font-semibold text-slate-800">
+                  <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4" data-name="Metal door" data-price="500" onchange="updateEstimate()" />
+                  Metal door
+                </span>
+                <span class="font-extrabold text-slate-900">+₱500</span>
+              </label>
+              <label class="cursor-pointer bg-white border border-slate-200 hover:border-amber-500 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
+                <span class="flex items-center gap-2 font-semibold text-slate-800">
+                  <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4" data-name="Aluminum door" data-price="500" onchange="updateEstimate()" />
+                  Aluminum door
+                </span>
+                <span class="font-extrabold text-slate-900">+₱500</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Service & Parts Add-ons -->
+          <div>
+            <div class="text-[11px] font-bold text-slate-600 mb-2">Service, Battery &amp; Parts Add-ons</div>
+            <div id="serviceAddonList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Quantity & Location Zone -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">3. Bilang ng Units / Doors *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">4. Bilang ng Units / Doors *</label>
             <input id="unitQty" type="number" min="1" value="1" required oninput="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
           <div>
@@ -93,10 +130,10 @@
           </div>
         </div>
 
-        <!-- 4. Customer Details -->
+        <!-- 5. Customer Details -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">4. Buong Pangalan (Full Name) *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">5. Buong Pangalan (Full Name) *</label>
             <input id="custName" type="text" required placeholder="e.g., Maria Santos" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
           <div>
@@ -105,10 +142,10 @@
           </div>
         </div>
 
-        <!-- 5. Address & Schedule -->
+        <!-- 6. Address & Schedule -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">5. Complete Address / Condo &amp; Unit *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">6. Complete Address / Condo &amp; Unit *</label>
             <input id="siteAddress" type="text" required placeholder="e.g., SMDC Grace Residences, Taguig" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
           <div>
@@ -117,19 +154,19 @@
           </div>
         </div>
 
-        <!-- 6. Door / Notes -->
+        <!-- 7. Door / Notes -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">6. Door / Wall / Mount Notes</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">7. Door / Wall / Mount Notes</label>
           <input id="jobNotes" type="text" placeholder="e.g., Wood / Glass / Sliding door, gate mount, o CCTV placement" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
         </div>
 
         <!-- Total Estimate Box -->
-        <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between">
+        <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between gap-3">
           <div>
             <div class="text-xs text-slate-400">Estimated Total (FREE Installation Included)</div>
             <div id="estBreakdown" class="text-[11px] text-slate-400">LOOCK S-12 (FREE Installation)</div>
           </div>
-          <div id="estTotal" class="text-xl font-extrabold text-amber-400">₱5,999</div>
+          <div id="estTotal" class="text-xl font-extrabold text-amber-400 whitespace-nowrap">₱5,999</div>
         </div>
 
         <p id="bookingError" class="text-xs text-rose-600 font-semibold hidden"></p>
@@ -153,6 +190,7 @@
         <div><strong>Status:</strong> <span id="liveStatus" class="font-extrabold text-amber-600">Waiting for Technician (Open)</span></div>
         <div><strong>Assigned Technician:</strong> <span id="liveTech" class="font-bold text-slate-800">Naghahanap ng available technician...</span></div>
         <div><strong>Selected Service / Model:</strong> <span id="confService"></span></div>
+        <div><strong>Add-Ons:</strong> <span id="confAddons" class="font-bold text-slate-800"></span></div>
         <div><strong>Schedule &amp; Location:</strong> <span id="confSchedule"></span></div>
         <div><strong>Estimated Total:</strong> <span id="confTotal" class="font-bold text-slate-900"></span></div>
       </div>
@@ -499,12 +537,63 @@
       }
     ];
 
+    const SERVICE_ADDONS = [
+      { id: "addon-1", name: "1) Alkaline battery 4pcs including replacement", price: 1200 },
+      { id: "addon-2", name: "2) Battery replacement sa owner ang battery", price: 700 },
+      { id: "addon-3", name: "3) Gateway device", price: 1000 },
+      { id: "addon-4", name: "4) Gateway device set up", price: 500 },
+      { id: "addon-5", name: "5) Repair services without parts replacement", price: 1000 },
+      { id: "addon-6", name: "6) Replaced mortise", price: 2500 },
+      { id: "addon-7", name: "7) Replaced battery cassette", price: 1500 },
+      { id: "addon-8", name: "8) Replacement PCB motherboard", price: 2500 }
+    ];
+
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getFirestore(app);
     let selectedModelId = SMARTLOCK_MODELS[0].id;
     let unsubBookingStatus = null;
 
     document.getElementById("jobDate").valueAsDate = new Date();
+
+    function renderServiceAddons() {
+      const container = document.getElementById("serviceAddonList");
+      container.innerHTML = SERVICE_ADDONS.map(a => `
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
+          <label class="cursor-pointer flex items-center gap-2 font-semibold text-slate-800 flex-1">
+            <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4 shrink-0" data-id="${a.id}" data-name="${a.name}" data-price="${a.price}" onchange="updateEstimate()" />
+            <span class="leading-snug">${a.name}</span>
+          </label>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="font-extrabold text-slate-900">+₱${a.price.toLocaleString("en-PH")}</span>
+            <input type="number" min="1" value="1" aria-label="Qty for ${a.name}" oninput="updateEstimate()" class="addon-qty w-12 px-1.5 py-1 border border-slate-300 rounded text-center text-xs font-bold" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function getSelectedAddons() {
+      const selected = [];
+      let total = 0;
+
+      document.querySelectorAll(".addon-check:checked").forEach(cb => {
+        const name = cb.dataset.name;
+        const unitPrice = parseFloat(cb.dataset.price) || 0;
+        const row = cb.closest("div");
+        const qtyInput = row ? row.querySelector(".addon-qty") : null;
+        const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
+        const subtotal = unitPrice * qty;
+        total += subtotal;
+        selected.push({
+          name,
+          unitPrice,
+          qty,
+          subtotal,
+          label: qty > 1 ? `${name} (x${qty}) +₱${subtotal.toLocaleString("en-PH")}` : `${name} (+₱${subtotal.toLocaleString("en-PH")})`
+        });
+      });
+
+      return { items: selected, total };
+    }
 
     function getPackageMode() {
       return document.querySelector('input[name="packageMode"]:checked').value;
@@ -599,18 +688,22 @@
       const mode = getPackageMode();
       const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
       const dist = parseFloat(document.getElementById("distanceFee").value) || 0;
+      const addons = getSelectedAddons();
+
+      document.getElementById("addonSubtotalBadge").textContent = `+₱${Math.round(addons.total).toLocaleString("en-PH")}`;
+      const addonPartText = addons.total > 0 ? ` + Add-ons ₱${Math.round(addons.total).toLocaleString("en-PH")}` : "";
 
       if (mode === "INSTALL_ONLY") {
         const catSelect = document.getElementById("installCategory");
         const rate = parseFloat(catSelect.value) || 1500;
         const label = catSelect.options[catSelect.selectedIndex].dataset.label || "Installation Only";
-        const total = (rate * qty) + dist;
-        document.getElementById("estBreakdown").textContent = `${label} x${qty} + Transport ₱${dist.toLocaleString("en-PH")}`;
+        const total = (rate * qty) + addons.total + dist;
+        document.getElementById("estBreakdown").textContent = `${label} x${qty}${addonPartText} + Transport ₱${dist.toLocaleString("en-PH")}`;
         document.getElementById("estTotal").textContent = "₱" + Math.round(total).toLocaleString("en-PH");
       } else {
         const model = getSelectedModel();
-        const total = (model.installPrice * qty) + dist;
-        document.getElementById("estBreakdown").textContent = `${model.name} (FREE Installation) x${qty} + Transport ₱${dist.toLocaleString("en-PH")}`;
+        const total = (model.installPrice * qty) + addons.total + dist;
+        document.getElementById("estBreakdown").textContent = `${model.name} (FREE Installation) x${qty}${addonPartText} + Transport ₱${dist.toLocaleString("en-PH")}`;
         document.getElementById("estTotal").textContent = "₱" + Math.round(total).toLocaleString("en-PH");
       }
     };
@@ -624,12 +717,14 @@
       const mode = getPackageMode();
       const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
       const distanceFee = parseFloat(document.getElementById("distanceFee").value) || 0;
+      const addons = getSelectedAddons();
       const custName = document.getElementById("custName").value.trim();
       const custPhone = document.getElementById("custPhone").value.trim();
       const siteAddress = document.getElementById("siteAddress").value.trim();
       const jobDate = document.getElementById("jobDate").value;
       const jobNotes = document.getElementById("jobNotes").value.trim();
 
+      const addonSummary = addons.items.map(i => i.label).join(", ");
       let payloadData = {};
       let estTotal = 0;
 
@@ -637,7 +732,7 @@
         const catSelect = document.getElementById("installCategory");
         const rate = parseFloat(catSelect.value) || 1500;
         const serviceLabel = catSelect.options[catSelect.selectedIndex].dataset.label || "Installation Only";
-        estTotal = (rate * qty) + distanceFee;
+        estTotal = (rate * qty) + addons.total + distanceFee;
         payloadData = {
           modelId: "install-only",
           modelName: "Customer Own Unit",
@@ -647,11 +742,11 @@
           unitPrice: rate,
           rate,
           estTotal,
-          jobNotes
+          jobNotes: [jobNotes, addonSummary ? `Add-ons: ${addonSummary}` : ""].filter(Boolean).join(" | ")
         };
       } else {
         const model = getSelectedModel();
-        estTotal = (model.installPrice * qty) + distanceFee;
+        estTotal = (model.installPrice * qty) + addons.total + distanceFee;
         payloadData = {
           modelId: model.id,
           modelName: model.name,
@@ -661,7 +756,7 @@
           unitPrice: model.installPrice,
           rate: model.installRate,
           estTotal,
-          jobNotes: [model.features, jobNotes].filter(Boolean).join(" | ")
+          jobNotes: [model.features, jobNotes, addonSummary ? `Add-ons: ${addonSummary}` : ""].filter(Boolean).join(" | ")
         };
       }
 
@@ -676,7 +771,8 @@
           ...payloadData,
           qty,
           distanceFee,
-          addonFee: 0,
+          addonFee: addons.total,
+          addons: addons.items,
           custName,
           custPhone,
           siteAddress,
@@ -691,6 +787,7 @@
         document.getElementById("confirmationCard").classList.remove("hidden");
         document.getElementById("confBookingId").textContent = bookingId;
         document.getElementById("confService").textContent = `${payloadData.serviceLabel} (${qty}x)`;
+        document.getElementById("confAddons").textContent = addonSummary || "None";
         document.getElementById("confSchedule").textContent = `${jobDate} • ${siteAddress}`;
         document.getElementById("confTotal").textContent = "₱" + Math.round(estTotal).toLocaleString("en-PH");
 
@@ -731,6 +828,7 @@
       document.getElementById("bookingCard").classList.remove("hidden");
     };
 
+    renderServiceAddons();
     toggleServiceMode();
     renderModels();
     updateEstimate();
