@@ -163,6 +163,22 @@
     </div>
   </main>
 
+  <!-- Image Zoom Modal -->
+  <div id="imageModal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <div id="modalTitle" class="text-sm font-extrabold"></div>
+          <div id="modalSubtitle" class="text-[11px] text-amber-400 font-bold"></div>
+        </div>
+        <button type="button" onclick="closeImageModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
+      </div>
+      <div class="p-3 bg-slate-100 flex items-center justify-center">
+        <img id="modalImg" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded-lg" />
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -188,6 +204,7 @@
         id: "loock-s12",
         name: "LOOCK S-12",
         subtitle: "SMDC Approved Series",
+        image: "images/loock-s12.png",
         installPrice: 5999,
         installRate: 2000,
         features: "Password, RFID, Fingerprint, TTLock App, Doorbell, Moisture-Proof"
@@ -196,6 +213,7 @@
         id: "loock-b11",
         name: "LOOCK B-11",
         subtitle: "Lever Smart Lock",
+        image: "images/loock-b11.png",
         installPrice: 4499,
         installRate: 1500,
         features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
@@ -204,6 +222,7 @@
         id: "loock-s10",
         name: "LOOCK S-10",
         subtitle: "Hotel Smart Lock",
+        image: "images/loock-s10.png",
         installPrice: 5999,
         installRate: 2000,
         features: "RFID Card, TTLock / TTHotel App, Moisture-Proof, Key"
@@ -212,6 +231,7 @@
         id: "loock-b02",
         name: "LOOCK B-02",
         subtitle: "Standard Lever Series",
+        image: "images/loock-b02.png",
         installPrice: 4999,
         installRate: 1500,
         features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
@@ -220,6 +240,7 @@
         id: "loock-b03",
         name: "LOOCK B-03",
         subtitle: "Keypad / Fingerprint Lever",
+        image: "images/loock-b03.png",
         installPrice: 4499,
         installRate: 1500,
         features: "Password, Fingerprint, Temp Passcode, Tuya App, Key"
@@ -228,6 +249,7 @@
         id: "loock-b02-frosted",
         name: "LOOCK B-02 (Frosted Series)",
         subtitle: "Frosted Finish • TTLock",
+        image: "images/loock-b02-frosted.png",
         installPrice: 4999,
         installRate: 1500,
         features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key"
@@ -236,6 +258,7 @@
         id: "loock-a01-black",
         name: "LOOCK A-01 (Deadbot - Matte Black)",
         subtitle: "Deadbolt Type",
+        image: "images/loock-a01-black.png",
         installPrice: 5499,
         installRate: 1500,
         features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
@@ -244,6 +267,7 @@
         id: "loock-a01-silver",
         name: "LOOCK A-01 (Deadbot - Silver/Black)",
         subtitle: "Deadbolt Type",
+        image: "images/loock-a01-silver.png",
         installPrice: 5499,
         installRate: 1500,
         features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
@@ -252,6 +276,7 @@
         id: "loock-a01-pro",
         name: "LOOCK A-01 (Deadbot Type)",
         subtitle: "Deadbolt Type",
+        image: "images/loock-a01-pro.png",
         installPrice: 5499,
         installRate: 1500,
         features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key"
@@ -260,6 +285,7 @@
         id: "loock-a11",
         name: "LOOCK A-11",
         subtitle: "Avida & Megaworld",
+        image: "images/loock-a11.png",
         installPrice: 5999,
         installRate: 1500,
         features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key"
@@ -268,6 +294,7 @@
         id: "loock-g02",
         name: "LOOCK G-02",
         subtitle: "Glass Door Lock • Facial Recognition",
+        image: "images/loock-g02.png",
         installPrice: 6499,
         installRate: 2000,
         features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Facial Recognition"
@@ -276,6 +303,7 @@
         id: "loock-g11",
         name: "LOOCK G-11",
         subtitle: "CNC Glass Door Lock",
+        image: "images/loock-g11.png",
         installPrice: 5999,
         installRate: 2000,
         features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Doorbell"
@@ -284,6 +312,7 @@
         id: "loock-g01a",
         name: "LOOCK G-01A",
         subtitle: "Magnetic Lock • TTLock",
+        image: "images/loock-g01a.png",
         installPrice: 11999,
         installRate: 2500,
         features: "Password, RFID, Fingerprint, Key, Temp Passcode, TTLock App, Doorbell"
@@ -292,6 +321,7 @@
         id: "loock-g01b-silver",
         name: "LOOCK G-01B (Silver/Black)",
         subtitle: "Magnetic Lock • Facial Recognition",
+        image: "images/loock-g01b-silver.png",
         installPrice: 11999,
         installRate: 2500,
         features: "Password, RFID, Fingerprint, Key, Facial Recognition, TTLock App, Doorbell"
@@ -300,6 +330,7 @@
         id: "loock-g01b-black",
         name: "LOOCK G-01B (Matte Black)",
         subtitle: "Magnetic Lock • Facial Recognition",
+        image: "images/loock-g01b-black.png",
         installPrice: 12999,
         installRate: 2500,
         features: "Password, RFID, Fingerprint, Temp Passcode, Facial Recognition, TTLock App, Doorbell"
@@ -308,6 +339,7 @@
         id: "loock-sc01",
         name: "LOOCK SC-01",
         subtitle: "Cabinet Smart Lock",
+        image: "images/loock-sc01.png",
         installPrice: 2999,
         installRate: 1000,
         features: "Password, RFID Card, Temp Passcode, TTLock App Control"
@@ -316,6 +348,7 @@
         id: "loock-g29",
         name: "LOOCK G-29",
         subtitle: "Premium Ball Lock",
+        image: "images/loock-g29.png",
         installPrice: 4999,
         installRate: 1500,
         features: "Password, Fingerprint, Mechanical Key, Tuya App, Temp Passcode"
@@ -324,6 +357,7 @@
         id: "loock-g06a",
         name: "LOOCK G-06A",
         subtitle: "Sliding / Swing • Waterproof & Sunproof",
+        image: "images/loock-g06a.png",
         installPrice: 7499,
         installRate: 2000,
         features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof"
@@ -332,6 +366,7 @@
         id: "loock-g06b",
         name: "LOOCK G-06B",
         subtitle: "Sliding / Swing • Waterproof & Sunproof",
+        image: "images/loock-g06b.png",
         installPrice: 7499,
         installRate: 2000,
         features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof"
@@ -340,6 +375,7 @@
         id: "loock-g07a",
         name: "LOOCK G-07A",
         subtitle: "Sliding / Swing • Waterproof & Sunproof",
+        image: "images/loock-g07a.png",
         installPrice: 6999,
         installRate: 2000,
         features: "Password, RFID, Fingerprint, Key, Tuya App, Doorbell, Waterproof, Sunproof, Moisture-Proof"
@@ -348,6 +384,7 @@
         id: "ezviz-dl50fvs",
         name: "EZVIZ DL50FVS",
         subtitle: "Face Recognition Lock",
+        image: "images/ezviz-dl50fvs.png",
         installPrice: 19999,
         installRate: 2000,
         features: "Password, IR Night Vision (2m), Fingerprint, Key, Face Recognition, App, Doorbell, Intercom"
@@ -356,6 +393,7 @@
         id: "ezviz-dl50fvx",
         name: "EZVIZ DL50FVX",
         subtitle: "Dual-Cam Face Recognition Lock",
+        image: "images/ezviz-dl50fvx.png",
         installPrice: 29999,
         installRate: 2000,
         features: "Password, Memory Card, Fingerprint, Key, Palm Vein, Face ID, App, Doorbell, Bottom Cam, Intercom"
@@ -364,6 +402,7 @@
         id: "ezviz-hp5",
         name: "EZVIZ HP5",
         subtitle: "Video Doorphone • 7-Inch Touch Screen",
+        image: "images/ezviz-hp5.png",
         installPrice: 10999,
         installRate: 2000,
         features: "2-Wire Install, App Control, Gate/Door Control, RFID, 2-Way Intercom, Live View, Waterproof, 5m IR"
@@ -372,6 +411,7 @@
         id: "ezviz-cp3-pro-solar",
         name: "EZVIZ CP3 PRO CH KIT",
         subtitle: "2K Video Doorbell w/ Solar Panel",
+        image: "images/ezviz-cp3-pro-solar.png",
         installPrice: 6399,
         installRate: 1000,
         features: "2K Resolution, Solar Panel, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, Waterproof"
@@ -380,6 +420,7 @@
         id: "ezviz-h6c-g1",
         name: "EZVIZ H6C G1",
         subtitle: "2K Pan & Tilt Wi-Fi Camera",
+        image: "images/ezviz-h6c-g1.png",
         installPrice: 1999,
         installRate: 700,
         features: "2K Resolution, Pre-Set Directions, AI Human Detection, Smart Tracking, 350° Pan, Color Night Vision, 2-Way Call"
@@ -388,6 +429,7 @@
         id: "ezviz-h3c-2k",
         name: "EZVIZ H3C 2K",
         subtitle: "WiFi Smart Home Camera • IP67",
+        image: "images/ezviz-h3c-2k.png",
         installPrice: 1999,
         installRate: 700,
         features: "2K Resolution, H.265, AI Human Detection, 2-Way Intercom, Voice Alert, MicroSD up to 512GB, Color Night Vision, IP67"
@@ -396,6 +438,7 @@
         id: "ezviz-h9c-dual",
         name: "EZVIZ H9C DUAL",
         subtitle: "2K+2K Dual-Lens Pan & Tilt Camera",
+        image: "images/ezviz-h9c-dual.png",
         installPrice: 4499,
         installRate: 800,
         features: "2K & 2K Dual Lenses, One-Tap Control, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 360°"
@@ -404,6 +447,7 @@
         id: "ezviz-cp3",
         name: "EZVIZ CP3",
         subtitle: "2K Video Doorbell Kit",
+        image: "images/ezviz-cp3.png",
         installPrice: 4499,
         installRate: 800,
         features: "2K Resolution, Privacy Zones, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, 162° View"
@@ -412,6 +456,7 @@
         id: "ezviz-h7c-dual",
         name: "EZVIZ H7C DUAL",
         subtitle: "2K+2K Dual-Lens Pan & Tilt Camera",
+        image: "images/ezviz-h7c-dual.png",
         installPrice: 4499,
         installRate: 800,
         features: "2K & 2K Dual Lenses, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Calling, 360°, Sleep Mode, Loud Noise Alert"
@@ -420,6 +465,7 @@
         id: "ezviz-h8c-pro",
         name: "EZVIZ H8C PRO",
         subtitle: "2K Pan & Tilt Wi-Fi Camera",
+        image: "images/ezviz-h8c-pro.png",
         installPrice: 2999,
         installRate: 800,
         features: "2K Resolution, Pre-Set Directions, AI Human Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 350/50° Pan/Tilt"
@@ -440,6 +486,21 @@
     function getSelectedModel() {
       return SMARTLOCK_MODELS.find(m => m.id === selectedModelId) || SMARTLOCK_MODELS[0];
     }
+
+    window.openImageModal = function (e, id) {
+      e.stopPropagation();
+      const model = SMARTLOCK_MODELS.find(m => m.id === id);
+      if (!model) return;
+      document.getElementById("modalTitle").textContent = model.name;
+      document.getElementById("modalSubtitle").textContent = `₱${model.installPrice.toLocaleString("en-PH")} • FREE Installation Included`;
+      document.getElementById("modalImg").src = model.image;
+      document.getElementById("modalImg").alt = model.name;
+      document.getElementById("imageModal").classList.remove("hidden");
+    };
+
+    window.closeImageModal = function () {
+      document.getElementById("imageModal").classList.add("hidden");
+    };
 
     window.toggleServiceMode = function () {
       const mode = getPackageMode();
@@ -469,19 +530,40 @@
       grid.innerHTML = SMARTLOCK_MODELS.map(m => {
         const active = m.id === selectedModelId;
         return `
-          <button type="button" onclick="selectModel('${m.id}')" class="text-left p-3.5 rounded-xl border-2 transition ${active ? 'border-amber-500 bg-amber-50/50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="text-sm font-extrabold text-slate-900">${m.name}</div>
-                <div class="text-[11px] font-semibold text-slate-500">${m.subtitle}</div>
+          <div onclick="selectModel('${m.id}')" role="button" tabindex="0" class="cursor-pointer text-left rounded-xl border-2 overflow-hidden flex flex-col justify-between transition ${active ? 'border-amber-500 bg-amber-50/40 shadow-md' : 'border-slate-200 bg-white hover:border-slate-300'}">
+            <div>
+              <div class="relative w-full h-36 bg-slate-100 border-b border-slate-200 overflow-hidden group">
+                <img
+                  src="${m.image}"
+                  alt="${m.name}"
+                  loading="lazy"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300"
+                />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center text-slate-400 text-xs font-bold p-3 text-center bg-slate-100">
+                  <span>${m.name}</span>
+                  <span class="text-[10px] font-normal mt-0.5">Upload ${m.image}</span>
+                </div>
+                <button type="button" onclick="openImageModal(event, '${m.id}')" class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-900/80 hover:bg-slate-900 text-white text-[10px] font-bold">
+                  View Spec Sheet
+                </button>
               </div>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-extrabold whitespace-nowrap">₱${m.installPrice.toLocaleString("en-PH")}</span>
+              <div class="p-3.5 pb-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-extrabold text-slate-900">${m.name}</div>
+                    <div class="text-[11px] font-semibold text-slate-500">${m.subtitle}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-extrabold whitespace-nowrap">₱${m.installPrice.toLocaleString("en-PH")}</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-2 leading-snug">${m.features}</div>
+              </div>
             </div>
-            <div class="text-[11px] text-slate-500 mt-2 leading-snug">${m.features}</div>
-            <div class="mt-2">
-              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wide">FREE Installation Included</span>
+            <div class="px-3.5 pb-3 pt-1 flex items-center justify-between">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wide">FREE Installation</span>
+              <span class="text-[11px] font-extrabold ${active ? 'text-amber-700' : 'text-slate-400'}">${active ? '✓ Selected' : 'Select'}</span>
             </div>
-          </button>
+          </div>
         `;
       }).join("");
     };
