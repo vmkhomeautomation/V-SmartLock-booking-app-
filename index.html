@@ -36,14 +36,16 @@
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Kind of Services *</label>
           <select id="kindOfService" onchange="toggleServiceMode(); updateEstimate();" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
-            <option value="BUY_UNIT_FREE_INSTALL" data-price="0" data-rate="0" data-label="Buy Unit (FREE Installation on Standard Wood Door)">Buy Unit (FREE Installation)</option>
-            <option value="ALKALINE_BATTERY_REPLACEMENT" data-price="1200" data-rate="1200" data-label="Alkaline battery 4pcs including replacement">Alkaline battery 4pcs including replacement — ₱1,200</option>
-            <option value="OWNER_BATTERY_REPLACEMENT" data-price="700" data-rate="700" data-label="Battery replacement sa owner ang battery">Battery replacement sa owner ang battery — ₱700</option>
-            <option value="GATEWAY_SETUP" data-price="500" data-rate="500" data-label="Gateway device set up">Gateway device set up — ₱500</option>
-            <option value="REPAIR_NO_PARTS" data-price="1000" data-rate="1000" data-label="Repair services without parts Replacement">Repair services without parts Replacement — ₱1,000</option>
-            <option value="REPLACE_MORTISE" data-price="2500" data-rate="2500" data-label="Replaced mortise">Replaced mortise — ₱2,500</option>
-            <option value="REPLACE_BATTERY_CASSETTE" data-price="1500" data-rate="1500" data-label="Replaced battery cassette">Replaced battery cassette — ₱1,500</option>
-            <option value="REPLACE_PCB_MOTHERBOARD" data-price="2500" data-rate="2500" data-label="Replacement PCB mother board">Replacement PCB mother board — ₱2,500</option>
+            <option value="BUY_UNIT_FREE_INSTALL" data-price="0" data-label="Buy Unit (FREE Installation on Standard Wood Door)">Buy Unit (FREE Installation)</option>
+            <option value="INSTALL_DEADBOLT" data-price="1000" data-label="SmartLock Installation — Deadbolt">SmartLock Installation — Deadbolt — ₱1,000</option>
+            <option value="INSTALL_LEVER_HANDLE" data-price="1800" data-label="SmartLock Installation — With lever/handle">SmartLock Installation — With lever/handle — ₱1,800</option>
+            <option value="ALKALINE_BATTERY_REPLACEMENT" data-price="1200" data-label="Alkaline battery 4pcs including replacement">Alkaline battery 4pcs including replacement — ₱1,200</option>
+            <option value="OWNER_BATTERY_REPLACEMENT" data-price="700" data-label="Battery replacement sa owner ang battery">Battery replacement sa owner ang battery — ₱700</option>
+            <option value="GATEWAY_SETUP" data-price="500" data-label="Gateway device set up">Gateway device set up — ₱500</option>
+            <option value="REPAIR_NO_PARTS" data-price="1000" data-label="Repair services without parts Replacement">Repair services without parts Replacement — ₱1,000</option>
+            <option value="REPLACE_MORTISE" data-price="2500" data-label="Replaced mortise">Replaced mortise — ₱2,500</option>
+            <option value="REPLACE_BATTERY_CASSETTE" data-price="1500" data-label="Replaced battery cassette">Replaced battery cassette — ₱1,500</option>
+            <option value="REPLACE_PCB_MOTHERBOARD" data-price="2500" data-label="Replacement PCB mother board">Replacement PCB mother board — ₱2,500</option>
           </select>
         </div>
 
@@ -67,7 +69,7 @@
             <option value="500" data-label="Aluminum glass (+₱500)">Aluminum glass — ₱500</option>
             <option value="3000" data-label="Glass door for magnetic lock (+₱3,000)">Glass door for magnetic lock — ₱3,000</option>
           </select>
-          <p id="doorNoteHint" class="text-[11px] text-slate-500 mt-1">Kapag Buy Unit ang napili, ang Kind of Door fee ay para sa special door prep/mounting (Free installation sa standard wooden door).</p>
+          <p class="text-[11px] text-slate-500 mt-1">Free installation sa standard wooden door; may dagdag na door prep/mounting fee para sa metal o glass door.</p>
         </div>
 
         <!-- 4. Add-ons -->
@@ -122,8 +124,8 @@
           </div>
         </div>
 
-        <!-- 5. Quantity & Location Zone -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- 5. Quantity, Location Zone & Technician Tip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">5. Bilang ng Units / Doors *</label>
             <input id="unitQty" type="number" min="1" value="1" required oninput="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
@@ -136,6 +138,17 @@
               <option value="500">South / North NCR Edge (+₱500)</option>
               <option value="1000">Cavite / Laguna / Bulacan / Rizal (+₱1,000)</option>
             </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Technician Tip (Optional)</label>
+            <input id="tipAmount" type="number" min="0" step="10" value="0" placeholder="₱0" oninput="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            <div class="flex flex-wrap gap-1 mt-1.5">
+              <button type="button" onclick="setTip(0)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700">₱0</button>
+              <button type="button" onclick="setTip(100)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱100</button>
+              <button type="button" onclick="setTip(200)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱200</button>
+              <button type="button" onclick="setTip(300)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱300</button>
+              <button type="button" onclick="setTip(500)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱500</button>
+            </div>
           </div>
         </div>
 
@@ -199,7 +212,7 @@
         <div><strong>Status:</strong> <span id="liveStatus" class="font-extrabold text-amber-600">Waiting for Technician (Open)</span></div>
         <div><strong>Assigned Technician:</strong> <span id="liveTech" class="font-bold text-slate-800">Naghahanap ng available technician...</span></div>
         <div><strong>Selected Service / Model:</strong> <span id="confService"></span></div>
-        <div><strong>Door &amp; Add-ons:</strong> <span id="confExtras"></span></div>
+        <div><strong>Door, Add-ons &amp; Tip:</strong> <span id="confExtras"></span></div>
         <div><strong>Schedule &amp; Location:</strong> <span id="confSchedule"></span></div>
         <div><strong>Estimated Total:</strong> <span id="confTotal" class="font-bold text-slate-900"></span></div>
       </div>
@@ -292,6 +305,15 @@
     function getSelectedModel() {
       return SMARTLOCK_MODELS.find(m => m.id === selectedModelId) || SMARTLOCK_MODELS[0];
     }
+
+    function getTipAmount() {
+      return Math.max(0, parseFloat(document.getElementById("tipAmount").value) || 0);
+    }
+
+    window.setTip = function (amount) {
+      document.getElementById("tipAmount").value = amount;
+      updateEstimate();
+    };
 
     function getAddonsSummary() {
       const gwQty = Math.max(0, parseInt(document.getElementById("addonGatewayQty").value, 10) || 0);
@@ -400,6 +422,7 @@
       const doorLabel = doorSelect.options[doorSelect.selectedIndex].dataset.label;
       const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
       const dist = parseFloat(document.getElementById("distanceFee").value) || 0;
+      const tip = getTipAmount();
       const addons = getAddonsSummary();
 
       let baseSubtotal = 0;
@@ -416,9 +439,10 @@
         summaryLabel = `${svcLabel} + ${doorLabel} x${qty}`;
       }
 
-      const total = baseSubtotal + addons.addonFee + dist;
+      const total = baseSubtotal + addons.addonFee + dist + tip;
       const addonPart = addons.addonFee > 0 ? ` + Add-ons ₱${addons.addonFee.toLocaleString("en-PH")}` : "";
-      document.getElementById("estBreakdown").textContent = `${summaryLabel}${addonPart} + Transport ₱${dist.toLocaleString("en-PH")}`;
+      const tipPart = tip > 0 ? ` + Tip ₱${tip.toLocaleString("en-PH")}` : "";
+      document.getElementById("estBreakdown").textContent = `${summaryLabel}${addonPart} + Transport ₱${dist.toLocaleString("en-PH")}${tipPart}`;
       document.getElementById("estTotal").textContent = "₱" + Math.round(total).toLocaleString("en-PH");
     };
 
@@ -431,7 +455,6 @@
       const svcSelect = document.getElementById("kindOfService");
       const svc = svcSelect.value;
       const svcPrice = parseFloat(svcSelect.options[svcSelect.selectedIndex].dataset.price) || 0;
-      const svcRate = parseFloat(svcSelect.options[svcSelect.selectedIndex].dataset.rate) || 0;
       const svcLabel = svcSelect.options[svcSelect.selectedIndex].dataset.label;
 
       const doorSelect = document.getElementById("kindOfDoor");
@@ -440,6 +463,7 @@
 
       const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
       const distanceFee = parseFloat(document.getElementById("distanceFee").value) || 0;
+      const tipFee = getTipAmount();
       const addons = getAddonsSummary();
       const totalDoorFee = doorFeePerUnit * qty;
 
@@ -453,8 +477,9 @@
       let estTotal = 0;
 
       if (svc === "BUY_UNIT_FREE_INSTALL") {
+        // Nag-avail ng SmartLock/Unit: walang 20% admin fee deduction sa installRate
         const model = getSelectedModel();
-        estTotal = ((model.installPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee;
+        estTotal = ((model.installPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee + tipFee;
         payloadData = {
           modelId: model.id,
           modelName: model.name,
@@ -465,12 +490,19 @@
           serviceType: "SmartLock + FREE Installation",
           serviceLabel: `${model.name} (${doorLabel})`,
           unitPrice: model.installPrice,
+          grossServiceRate: model.installRate,
+          adminFeePercent: 0,
+          adminFee: 0,
           rate: model.installRate,
           estTotal,
-          jobNotes: [model.features, `Door: ${doorLabel}`, `Add-ons: ${addons.text}`, jobNotes].filter(Boolean).join(" | ")
+          jobNotes: [model.features, `Door: ${doorLabel}`, `Add-ons: ${addons.text}`, tipFee > 0 ? `Tip: ₱${tipFee}` : "", jobNotes].filter(Boolean).join(" | ")
         };
       } else {
-        estTotal = ((svcPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee;
+        // Lahat ng ibang uri ng service: less 20% admin fee sa technician dispatch rate (80% net)
+        const grossServiceRate = svcPrice;
+        const adminFee = Math.round(grossServiceRate * 0.20);
+        const netTechRate = grossServiceRate - adminFee;
+        estTotal = ((svcPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee + tipFee;
         payloadData = {
           modelId: svc.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
           modelName: svcLabel,
@@ -481,9 +513,12 @@
           serviceType: svcLabel,
           serviceLabel: `${svcLabel} (${doorLabel})`,
           unitPrice: svcPrice,
-          rate: svcRate,
+          grossServiceRate,
+          adminFeePercent: 20,
+          adminFee,
+          rate: netTechRate,
           estTotal,
-          jobNotes: [`Door: ${doorLabel}`, `Add-ons: ${addons.text}`, jobNotes].filter(Boolean).join(" | ")
+          jobNotes: [`Door: ${doorLabel}`, `Add-ons: ${addons.text}`, tipFee > 0 ? `Tip: ₱${tipFee}` : "", jobNotes].filter(Boolean).join(" | ")
         };
       }
 
@@ -498,6 +533,7 @@
           ...payloadData,
           qty,
           distanceFee,
+          tipFee,
           addonFee: addons.addonFee,
           addonsSummary: addons.text,
           custName,
@@ -514,7 +550,7 @@
         document.getElementById("confirmationCard").classList.remove("hidden");
         document.getElementById("confBookingId").textContent = bookingId;
         document.getElementById("confService").textContent = `${payloadData.serviceLabel} (${qty}x)`;
-        document.getElementById("confExtras").textContent = `Door: ${doorLabel} • Add-ons: ${addons.text}`;
+        document.getElementById("confExtras").textContent = `Door: ${doorLabel} • Add-ons: ${addons.text} • Tip: ₱${tipFee.toLocaleString("en-PH")}`;
         document.getElementById("confSchedule").textContent = `${jobDate} • ${siteAddress}`;
         document.getElementById("confTotal").textContent = "₱" + Math.round(estTotal).toLocaleString("en-PH");
 
