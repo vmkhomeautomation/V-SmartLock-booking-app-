@@ -23,8 +23,31 @@
         </div>
       </div>
 
-      <!-- Quick Customer Hotline Bar -->
+      <!-- Account Portal + Quick Hotline Bar -->
       <div class="flex flex-wrap items-center gap-1.5">
+        <!-- Logged Out Controls -->
+        <div id="guestAuthControls" class="flex items-center gap-1.5">
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold transition shadow">
+            Customer Sign In
+          </button>
+          <button type="button" onclick="openAuthModal('register')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-[11px] font-bold transition">
+            Register
+          </button>
+        </div>
+
+        <!-- Logged In Controls -->
+        <div id="userAuthControls" class="hidden flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="toggleMyBookings()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold transition shadow">
+            My Bookings (<span id="myBookingsCount">0</span>)
+          </button>
+          <span id="headerUserEmail" class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 font-semibold max-w-[150px] truncate"></span>
+          <button type="button" onclick="logoutCustomer()" class="px-2.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-[11px] font-bold transition">
+            Sign Out
+          </button>
+        </div>
+
+        <span class="hidden sm:inline text-slate-700 mx-0.5">|</span>
+
         <a href="https://wa.me/639764827830?text=Hello%20Vsmartlock%20Home%20Automation%2C%20I%20have%20a%20Customer%20Service%20%2F%20After-Sales%20inquiry." target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold transition">
           WhatsApp
         </a>
@@ -39,11 +62,43 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Logged-In Welcome Banner -->
+    <div id="loggedInBanner" class="hidden bg-slate-900 text-white rounded-2xl border border-slate-800 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
+      <div class="text-xs">
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-extrabold mr-1.5">Signed In</span>
+        Welcome back, <strong id="bannerUserName" class="text-amber-400">Customer</strong>! Auto-filled na ang details mo at naka-link sa account mo ang mga booking.
+      </div>
+      <button type="button" onclick="toggleMyBookings()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 text-xs font-extrabold self-start sm:self-auto">
+        View My Bookings History
+      </button>
+    </div>
+
+    <!-- My Bookings Panel (Collapsible for Logged-In Users) -->
+    <section id="myBookingsSection" class="hidden bg-white rounded-2xl border-2 border-amber-500/50 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">My Bookings &amp; Live Dispatch Status</h2>
+          <p class="text-xs text-slate-500">Real-time status ng lahat ng smart lock at service bookings mo.</p>
+        </div>
+        <button type="button" onclick="toggleMyBookings(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+          Close
+        </button>
+      </div>
+      <div id="myBookingsList" class="space-y-3">
+        <p class="text-xs text-slate-500">Loading your bookings...</p>
+      </div>
+    </section>
+
     <!-- Booking Form Card -->
     <div id="bookingCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
-      <div class="border-b border-slate-100 pb-3">
-        <h2 class="text-lg font-extrabold text-slate-900">Book a SmartLock or Installation Service</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Kasama na ang <strong>FREE Installation</strong> sa standard wooden door kapag bumili ng unit. Agad itong papasok sa VSMARTLOCK INSTALLER dispatch queue.</p>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Book a SmartLock or Installation Service</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Kasama na ang <strong>FREE Installation</strong> sa standard wooden door kapag bumili ng unit. Agad itong papasok sa VSMARTLOCK INSTALLER dispatch queue.</p>
+        </div>
+        <div id="guestPromptTag" class="text-[11px] text-slate-500">
+          May account na? <button type="button" onclick="openAuthModal('login')" class="text-amber-700 font-extrabold underline hover:text-amber-600">Sign in</button> para ma-track lahat ng bookings.
+        </div>
       </div>
 
       <form id="customerBookingForm" onsubmit="submitBooking(event)" class="space-y-5">
@@ -80,11 +135,12 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Kind of Door *</label>
           <select id="kindOfDoor" onchange="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
             <option value="0" data-label="Standard wooden door (Free installation)">Standard wooden door — Free installation</option>
+            <option value="300" data-label="Solid door wood (newly) for lever type smartlock (+₱300)">Solid door wood (newly) for lever type smartlock — ₱300</option>
             <option value="500" data-label="Metal door (+₱500)">Metal door — ₱500</option>
             <option value="500" data-label="Aluminum glass (+₱500)">Aluminum glass — ₱500</option>
             <option value="3000" data-label="Glass door for magnetic lock (+₱3,000)">Glass door for magnetic lock — ₱3,000</option>
           </select>
-          <p class="text-[11px] text-slate-500 mt-1">Free installation sa standard wooden door; may dagdag na door prep/mounting fee para sa metal o glass door.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Free installation sa standard wooden door; may dagdag na door prep/mortising fee para sa newly solid wood, metal, o glass door.</p>
         </div>
 
         <!-- 4. Add-ons -->
@@ -245,9 +301,14 @@
         <div><strong>Estimated Total:</strong> <span id="confTotal" class="font-bold text-slate-900"></span></div>
       </div>
 
-      <button type="button" onclick="resetForNewBooking()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">
-        Mag-book Ulit
-      </button>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="resetForNewBooking()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">
+          Mag-book Ulit
+        </button>
+        <button id="confViewHistoryBtn" type="button" onclick="toggleMyBookings(true)" class="hidden px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">
+          View My Bookings
+        </button>
+      </div>
     </div>
 
     <!-- Customer Hotline Service / After-Sales Card -->
@@ -294,6 +355,88 @@
     </section>
   </main>
 
+  <!-- Customer Login / Registration Modal -->
+  <div id="authModal" onclick="closeAuthModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 bg-slate-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-base flex items-center justify-center">V</div>
+          <div>
+            <h3 id="authModalTitle" class="text-sm font-extrabold">Customer Portal Login</h3>
+            <p class="text-[11px] text-slate-400">Auto-fill details &amp; track your bookings live</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 text-xs font-extrabold">
+        <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')" class="py-2.5 border-b-2 border-amber-500 text-slate-950 bg-white">
+          Sign In
+        </button>
+        <button id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+          Create Account
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p id="authError" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 font-semibold"></p>
+        <p id="authInfo" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 font-semibold"></p>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleCustomerLogin(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+            <input id="loginEmail" type="email" required placeholder="customer@email.com" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between text-[11px]">
+            <button type="button" onclick="handleForgotPassword()" class="text-amber-700 font-bold hover:underline">Forgot password?</button>
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow transition">
+            Sign In to Portal
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" onsubmit="handleCustomerRegister(event)" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Buong Pangalan (Full Name) *</label>
+            <input id="regName" type="text" required placeholder="e.g., Maria Santos" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+            <input id="regPhone" type="tel" required placeholder="09XX-XXX-XXXX" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Default Installation Address *</label>
+            <input id="regAddress" type="text" required placeholder="e.g., SMDC Grace Residences, Taguig" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+            <input id="regEmail" type="email" required placeholder="customer@email.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password (min. 6 characters) *</label>
+            <input id="regPassword" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <button id="regSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow transition">
+            Create Customer Account
+          </button>
+        </form>
+
+        <div class="pt-2 border-t border-slate-100 text-center">
+          <button type="button" onclick="closeAuthModal()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold">
+            Continue as Guest (Book without account)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Image Zoom Modal -->
   <div id="imageModal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
@@ -313,9 +456,22 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
       getFirestore,
       doc,
+      getDoc,
       setDoc,
+      collection,
+      query,
+      where,
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -367,12 +523,251 @@
     ];
 
     const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
     const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentUserProfile = null;
     let selectedModelId = SMARTLOCK_MODELS[0].id;
     let unsubBookingStatus = null;
+    let unsubCustomerBookings = null;
 
     document.getElementById("jobDate").valueAsDate = new Date();
 
+    // --- Auth Modal & Tab Helpers ---
+    window.openAuthModal = function (tab = "login") {
+      clearAuthMessages();
+      switchAuthTab(tab);
+      document.getElementById("authModal").classList.remove("hidden");
+    };
+
+    window.closeAuthModal = function () {
+      document.getElementById("authModal").classList.add("hidden");
+    };
+
+    window.switchAuthTab = function (tab) {
+      clearAuthMessages();
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+      const tabLoginBtn = document.getElementById("tabLoginBtn");
+      const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+      const title = document.getElementById("authModalTitle");
+
+      if (tab === "register") {
+        loginForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+        tabRegisterBtn.className = "py-2.5 border-b-2 border-amber-500 text-slate-950 bg-white";
+        tabLoginBtn.className = "py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800";
+        title.textContent = "Create Customer Account";
+      } else {
+        registerForm.classList.add("hidden");
+        loginForm.classList.remove("hidden");
+        tabLoginBtn.className = "py-2.5 border-b-2 border-amber-500 text-slate-950 bg-white";
+        tabRegisterBtn.className = "py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800";
+        title.textContent = "Customer Portal Login";
+      }
+    };
+
+    function clearAuthMessages() {
+      const err = document.getElementById("authError");
+      const info = document.getElementById("authInfo");
+      err.classList.add("hidden");
+      info.classList.add("hidden");
+      err.textContent = "";
+      info.textContent = "";
+    }
+
+    function showAuthError(msg) {
+      const err = document.getElementById("authError");
+      err.textContent = msg;
+      err.classList.remove("hidden");
+    }
+
+    function showAuthInfo(msg) {
+      const info = document.getElementById("authInfo");
+      info.textContent = msg;
+      info.classList.remove("hidden");
+    }
+
+    window.handleCustomerLogin = async function (e) {
+      e.preventDefault();
+      clearAuthMessages();
+      const btn = document.getElementById("loginSubmitBtn");
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        closeAuthModal();
+      } catch (err) {
+        showAuthError("Login failed: " + err.message.replace("Firebase: ", ""));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In to Portal";
+      }
+    };
+
+    window.handleCustomerRegister = async function (e) {
+      e.preventDefault();
+      clearAuthMessages();
+      const btn = document.getElementById("regSubmitBtn");
+      const fullName = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const address = document.getElementById("regAddress").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: fullName });
+        await setDoc(doc(db, "customers", cred.user.uid), {
+          uid: cred.user.uid,
+          fullName,
+          phone,
+          address,
+          email,
+          role: "customer",
+          createdAt: serverTimestamp()
+        });
+        closeAuthModal();
+      } catch (err) {
+        showAuthError("Registration failed: " + err.message.replace("Firebase: ", ""));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Customer Account";
+      }
+    };
+
+    window.handleForgotPassword = async function () {
+      clearAuthMessages();
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        showAuthError("Ilagay muna ang Email Address mo sa taas bago i-click ang Forgot password.");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAuthInfo("Password reset link sent to " + email + ". Check your inbox or spam folder.");
+      } catch (err) {
+        showAuthError("Could not send reset email: " + err.message.replace("Firebase: ", ""));
+      }
+    };
+
+    window.logoutCustomer = async function () {
+      await signOut(auth);
+      toggleMyBookings(false);
+    };
+
+    window.toggleMyBookings = function (forceState) {
+      const sec = document.getElementById("myBookingsSection");
+      if (typeof forceState === "boolean") {
+        sec.classList.toggle("hidden", !forceState);
+      } else {
+        sec.classList.toggle("hidden");
+      }
+      if (!sec.classList.contains("hidden")) {
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    function subscribeCustomerBookings(uid) {
+      if (unsubCustomerBookings) unsubCustomerBookings();
+      const q = query(collection(db, "bookings"), where("customerUid", "==", uid));
+      unsubCustomerBookings = onSnapshot(q, (snapshot) => {
+        const items = [];
+        snapshot.forEach(d => items.push(d.data()));
+        items.sort((a, b) => (b.bookingId || "").localeCompare(a.bookingId || ""));
+
+        document.getElementById("myBookingsCount").textContent = items.length;
+        const listEl = document.getElementById("myBookingsList");
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">Wala ka pang naka-link na booking sa account na ito. Punan ang form sa ibaba para mag-book.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items.map(b => {
+          const isAccepted = b.status === "Accepted" || b.status === "Completed";
+          const statusBadge = b.status === "Completed"
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold">Completed</span>`
+            : isAccepted
+              ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Accepted by Technician</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">Open • Waiting for Tech</span>`;
+
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="space-y-1 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-slate-900">${b.bookingId || ""}</span>
+                  ${statusBadge}
+                </div>
+                <div class="font-bold text-slate-800">${b.serviceLabel || b.modelName || ""} (${b.qty || 1}x)</div>
+                <div class="text-slate-600">Schedule: <strong>${b.jobDate || ""} ${b.jobTime ? "@ " + b.jobTime : ""}</strong> &bull; ${b.siteAddress || ""}</div>
+                <div class="text-slate-600">Technician: <strong>${b.assignedTechName || "Naghahanap ng available technician..."}</strong></div>
+              </div>
+              <div class="text-left sm:text-right shrink-0">
+                <div class="text-[11px] text-slate-500">Estimated Total</div>
+                <div class="text-base font-extrabold text-slate-950">₱${Math.round(b.estTotal || 0).toLocaleString("en-PH")}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const guestControls = document.getElementById("guestAuthControls");
+      const userControls = document.getElementById("userAuthControls");
+      const banner = document.getElementById("loggedInBanner");
+      const guestTag = document.getElementById("guestPromptTag");
+      const confHistBtn = document.getElementById("confViewHistoryBtn");
+
+      if (user) {
+        guestControls.classList.add("hidden");
+        userControls.classList.remove("hidden");
+        banner.classList.remove("hidden");
+        guestTag.classList.add("hidden");
+        confHistBtn.classList.remove("hidden");
+        document.getElementById("headerUserEmail").textContent = user.email || "";
+
+        try {
+          const profSnap = await getDoc(doc(db, "customers", user.uid));
+          currentUserProfile = profSnap.exists() ? profSnap.data() : null;
+        } catch (_) {
+          currentUserProfile = null;
+        }
+
+        const displayName = (currentUserProfile && currentUserProfile.fullName) || user.displayName || user.email;
+        document.getElementById("bannerUserName").textContent = displayName;
+
+        // Auto-fill booking fields if currently blank
+        const nameInput = document.getElementById("custName");
+        const phoneInput = document.getElementById("custPhone");
+        const addrInput = document.getElementById("siteAddress");
+
+        if (!nameInput.value && displayName && !displayName.includes("@")) nameInput.value = displayName;
+        if (!phoneInput.value && currentUserProfile && currentUserProfile.phone) phoneInput.value = currentUserProfile.phone;
+        if (!addrInput.value && currentUserProfile && currentUserProfile.address) addrInput.value = currentUserProfile.address;
+
+        subscribeCustomerBookings(user.uid);
+      } else {
+        currentUserProfile = null;
+        if (unsubCustomerBookings) unsubCustomerBookings();
+        guestControls.classList.remove("hidden");
+        userControls.classList.add("hidden");
+        banner.classList.add("hidden");
+        guestTag.classList.remove("hidden");
+        confHistBtn.classList.add("hidden");
+        document.getElementById("myBookingsSection").classList.add("hidden");
+      }
+    });
+
+    // --- Hotline Copy Helper ---
     window.copyHotline = function (num) {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(num).catch(() => {});
@@ -619,6 +1014,8 @@
           addonsSummary: addons.text,
           custName,
           custPhone,
+          customerEmail: currentUser ? (currentUser.email || "") : "",
+          customerUid: currentUser ? currentUser.uid : null,
           siteAddress,
           jobDate,
           jobTime,
@@ -627,6 +1024,18 @@
           assignedTechName: "",
           createdAt: serverTimestamp()
         });
+
+        // Update customer saved profile details if logged in
+        if (currentUser) {
+          setDoc(doc(db, "customers", currentUser.uid), {
+            uid: currentUser.uid,
+            fullName: custName,
+            phone: custPhone,
+            address: siteAddress,
+            email: currentUser.email || "",
+            updatedAt: serverTimestamp()
+          }, { merge: true }).catch(() => {});
+        }
 
         document.getElementById("bookingCard").classList.add("hidden");
         document.getElementById("confirmationCard").classList.remove("hidden");
@@ -665,6 +1074,12 @@
       if (unsubBookingStatus) unsubBookingStatus();
       document.getElementById("customerBookingForm").reset();
       document.getElementById("jobDate").valueAsDate = new Date();
+      if (currentUser) {
+        const displayName = (currentUserProfile && currentUserProfile.fullName) || currentUser.displayName || "";
+        if (displayName) document.getElementById("custName").value = displayName;
+        if (currentUserProfile && currentUserProfile.phone) document.getElementById("custPhone").value = currentUserProfile.phone;
+        if (currentUserProfile && currentUserProfile.address) document.getElementById("siteAddress").value = currentUserProfile.address;
+      }
       selectedModelId = SMARTLOCK_MODELS[0].id;
       toggleServiceMode();
       renderModels();
