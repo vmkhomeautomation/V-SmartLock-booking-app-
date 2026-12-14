@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-SmartLock Booking App | SmartLock &amp; Installation</title>
+  <title>V-SmartLock Booking App | SmartLock Catalog &amp; Installation</title>
   <meta property="og:title" content="V-SmartLock Booking App" />
-  <meta property="og:description" content="Mag-book ng SmartLock supply at installation na may ID-verified installers, real-time tracking, at live chat." />
+  <meta property="og:description" content="Pumili ng SmartLock model na may FREE installation o mag-book ng installation service na may ID-verified technicians." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -24,7 +24,7 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-slate-950 text-white border-b border-slate-800 shadow-lg">
-    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow">V</div>
         <div>
@@ -38,129 +38,145 @@
     </div>
   </header>
 
-  <main class="max-w-3xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
 
     <!-- Mode Switcher: New Booking vs Track Existing Booking -->
-    <div class="grid grid-cols-2 bg-slate-200/80 p-1 rounded-2xl text-xs sm:text-sm font-extrabold">
+    <div class="max-w-md mx-auto grid grid-cols-2 bg-slate-200/80 p-1 rounded-2xl text-xs sm:text-sm font-extrabold">
       <button type="button" id="tabNewBooking" onclick="switchCustTab('new')" class="py-2.5 rounded-xl bg-white text-slate-900 shadow-sm transition">
-        New Booking
+        Catalog &amp; Booking
       </button>
       <button type="button" id="tabTrackBooking" onclick="switchCustTab('track')" class="py-2.5 rounded-xl text-slate-600 hover:text-slate-900 transition">
         Track Booking &amp; Chat
       </button>
     </div>
 
-    <!-- PANEL 1: NEW BOOKING FORM -->
-    <section id="newBookingSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
-      <div class="border-b border-slate-100 pb-3">
-        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase">ID-Verified Technicians</span>
-        <h2 class="text-lg font-extrabold text-slate-900 mt-1">Mag-book ng SmartLock o Installation</h2>
-        <p class="text-xs text-slate-500">Piliin ang service, ilagay ang detalye, at makipag-chat agad sa magkakabit.</p>
+    <!-- PANEL 1: SMARTLOCK CATALOG + BOOKING FORM -->
+    <section id="newBookingSection" class="space-y-6">
+
+      <!-- SmartLock Product & Service Catalog Grid -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">Step 1: Pumili ng SmartLock o Service</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">SmartLock Models &amp; Installation Rates</h2>
+          </div>
+          <p class="text-xs text-slate-500">I-tap ang card para awtomatikong mapili sa booking form</p>
+        </div>
+
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <form id="bookingForm" onsubmit="submitCustomerBooking(event)" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Booking Form -->
+      <div id="bookingFormCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Service Type *</label>
-            <select id="serviceType" onchange="recalculateEstimate()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
-              <option value="Installation Only" data-rate="1500">Installation Only (May sariling Smart Lock) — ₱1,500/unit</option>
-              <option value="SmartLock + Free Installation" data-rate="6500">SmartLock Package + Free Installation — ₱6,500/unit</option>
-              <option value="Door Rectification + Install" data-rate="2000">Door Rectification + SmartLock Install — ₱2,000/unit</option>
-            </select>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase">Step 2: Complete Booking Details</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Schedule &amp; Customer Information</h3>
           </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Number of Doors / Units *</label>
-            <input id="qtyInput" type="number" min="1" max="50" value="1" oninput="recalculateEstimate()" required
-              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          <div id="selectedItemBadge" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold">
+            Selected: X20 Smart Lock + Free Install (₱6,500)
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
-            <input id="custName" type="text" required placeholder="e.g., Maria Santos"
-              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / Viber Number *</label>
-            <input id="custPhone" type="tel" required placeholder="09XX XXX XXXX"
-              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Complete Installation Address (Condo / House / Office) *</label>
-          <input id="siteAddress" type="text" required placeholder="Unit/Bldg/Street, Barangay, City"
-            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Schedule Date *</label>
-            <input id="jobDate" type="date" required
-              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Door Type &amp; Lock Model Notes</label>
-            <input id="jobNotes" type="text" placeholder="e.g., Wooden condo door, X20 / S11 / Glass door"
-              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-        </div>
-
-        <!-- Estimated Total Card -->
-        <div class="p-4 rounded-2xl bg-slate-950 text-white flex items-center justify-between">
-          <div>
-            <p class="text-xs text-slate-400 font-semibold">Estimated Total</p>
-            <p class="text-[11px] text-slate-400">Walang hidden charge &bull; Puwedeng magbayad via GCash / BDO</p>
-          </div>
-          <div id="estTotalDisplay" class="text-2xl font-extrabold text-amber-400">₱1,500</div>
-        </div>
-
-        <!-- Optional Payment Reference / Receipt Upload -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-extrabold uppercase text-slate-800">Optional: Advance / Reservation Payment Proof</h3>
-            <span class="text-[11px] font-semibold text-slate-500">GCash / BDO</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Payment Method</label>
-              <select id="paymentMethod" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white">
-                <option value="Cash on Installation">Cash / Pay Upon Completion</option>
-                <option value="GCash">GCash Transfer</option>
-                <option value="BDO Online / Bank">BDO Online / Bank Transfer</option>
-              </select>
+        <form id="bookingForm" onsubmit="submitCustomerBooking(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Selected SmartLock / Service *</label>
+              <select id="serviceType" onchange="syncSelectToCatalog()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none"></select>
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Reference Number (if paid)</label>
-              <input id="paymentRef" type="text" placeholder="e.g., GCash / BDO Ref No."
-                class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Number of Doors / Units *</label>
+              <input id="qtyInput" type="number" min="1" max="50" value="1" oninput="recalculateEstimate()" required
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+              <input id="custName" type="text" required placeholder="e.g., Maria Santos"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / Viber Number *</label>
+              <input id="custPhone" type="tel" required placeholder="09XX XXX XXXX"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload Receipt Screenshot (Optional)</label>
-            <input id="receiptFile" type="file" accept="image/*" onchange="handleNewReceiptPreview(event)"
-              class="w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-slate-900 file:text-amber-400 border border-slate-300 rounded-lg p-1.5 bg-white" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Complete Installation Address (Condo / House / Office) *</label>
+            <input id="siteAddress" type="text" required placeholder="Unit/Bldg/Street, Barangay, City"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
-        </div>
 
-        <p id="bookingError" class="hidden text-xs text-rose-600 font-semibold"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Schedule Date *</label>
+              <input id="jobDate" type="date" required
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
 
-        <button id="submitBookingBtn" type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-lg transition">
-          Submit Booking Now
-        </button>
-      </form>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Door Material / Thickness Notes</label>
+              <input id="jobNotes" type="text" placeholder="e.g., Wooden condo door, 45mm thickness, left/right swing"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Estimated Total Card -->
+          <div class="p-4 rounded-2xl bg-slate-950 text-white flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-400 font-semibold">Estimated Total</p>
+              <p id="estBreakdownText" class="text-[11px] text-slate-400">1 unit &times; ₱6,500 &bull; Free Installation Included</p>
+            </div>
+            <div id="estTotalDisplay" class="text-2xl font-extrabold text-amber-400">₱6,500</div>
+          </div>
+
+          <!-- Optional Payment Reference / Receipt Upload -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase text-slate-800">Optional: Advance / Reservation Payment Proof</h4>
+              <span class="text-[11px] font-semibold text-slate-500">GCash / BDO</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Payment Method</label>
+                <select id="paymentMethod" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white">
+                  <option value="Cash on Installation">Cash / Pay Upon Completion</option>
+                  <option value="GCash">GCash Transfer</option>
+                  <option value="BDO Online / Bank">BDO Online / Bank Transfer</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Reference Number (if paid)</label>
+                <input id="paymentRef" type="text" placeholder="e.g., GCash / BDO Ref No."
+                  class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload Receipt Screenshot (Optional)</label>
+              <input id="receiptFile" type="file" accept="image/*" onchange="handleNewReceiptPreview(event)"
+                class="w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-slate-900 file:text-amber-400 border border-slate-300 rounded-lg p-1.5 bg-white" />
+            </div>
+          </div>
+
+          <p id="bookingError" class="hidden text-xs text-rose-600 font-semibold"></p>
+
+          <button id="submitBookingBtn" type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-lg transition">
+            Submit Booking Now
+          </button>
+        </form>
+      </div>
     </section>
 
     <!-- PANEL 2: LIVE BOOKING TRACKER, RECEIPT UPLOAD & INSTALLER CHAT -->
-    <section id="trackBookingSection" class="hidden space-y-4">
-      <!-- Lookup Box -->
+    <section id="trackBookingSection" class="hidden max-w-3xl mx-auto space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
         <h2 class="text-base font-extrabold text-slate-900">Track Your Booking &amp; Chat Installer</h2>
         <form onsubmit="lookupBookingById(event)" class="flex items-center gap-2">
@@ -173,7 +189,6 @@
         <p id="trackError" class="hidden text-xs text-rose-600 font-semibold"></p>
       </div>
 
-      <!-- Active Tracked Booking Card -->
       <div id="trackedBookingCard" class="hidden bg-white rounded-2xl border-2 border-amber-400/70 shadow-sm p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
@@ -193,7 +208,6 @@
           <div><strong>Ref No.:</strong> <span id="trkPayRef" class="font-mono">N/A</span></div>
         </div>
 
-        <!-- Upload / Update Receipt After Booking -->
         <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
           <p class="text-xs font-extrabold text-slate-800">Upload / Update GCash or BDO Receipt</p>
           <div class="flex flex-col sm:flex-row gap-2">
@@ -209,7 +223,6 @@
           </div>
         </div>
 
-        <!-- Live Chat With Installer -->
         <div class="border border-slate-200 rounded-2xl overflow-hidden">
           <div class="px-4 py-2.5 bg-slate-950 text-white flex items-center justify-between">
             <span class="text-xs font-extrabold text-sky-400">Live Chat with Installer / Admin</span>
@@ -258,6 +271,87 @@
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getFirestore(app);
 
+    // Helper: crisp inline SVG product renders so photos never break even offline
+    function makeProductArt(title, sub, accent = "#f59e0b", type = "handle") {
+      const graphic = type === "glass"
+        ? `<rect x="115" y="25" width="70" height="130" rx="10" fill="#1e293b" stroke="${accent}" stroke-width="3"/>
+           <circle cx="150" cy="62" r="14" fill="#0f172a" stroke="${accent}" stroke-width="2.5"/>
+           <rect x="130" y="90" width="40" height="45" rx="6" fill="#334155"/>`
+        : type === "service"
+        ? `<circle cx="150" cy="88" r="46" fill="#1e293b" stroke="${accent}" stroke-width="3"/>
+           <path d="M132 88 L145 101 L170 74" stroke="${accent}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<rect x="122" y="20" width="56" height="140" rx="12" fill="#1e293b" stroke="${accent}" stroke-width="3"/>
+           <circle cx="150" cy="52" r="12" fill="#0f172a" stroke="${accent}" stroke-width="2.5"/>
+           <rect x="135" y="75" width="30" height="26" rx="4" fill="#334155"/>
+           <rect x="108" y="112" width="48" height="12" rx="6" fill="${accent}"/>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180" viewBox="0 0 300 180">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="180" fill="url(#bg)"/>
+        ${graphic}
+        <text x="16" y="28" fill="${accent}" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800">${title}</text>
+        <text x="16" y="166" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600">${sub}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    // SmartLock Models & Services Catalog (Edit image URLs or prices anytime)
+    const CATALOG_ITEMS = [
+      {
+        id: "x20",
+        name: "X20 Smart Lock + Free Install",
+        badge: "Best Seller",
+        price: 6500,
+        subtitle: "TTLock App, Fingerprint, Passcode, RFID Card & Mechanical Key",
+        image: makeProductArt("MODEL X20", "Fingerprint + TTLock + Free Install", "#f59e0b", "handle")
+      },
+      {
+        id: "s11",
+        name: "S11 Slim Smart Lock + Free Install",
+        badge: "Condo Favorite",
+        price: 7500,
+        subtitle: "Slim Mortise for Wooden/Aluminum Doors, TTLock, Biometric & Key",
+        image: makeProductArt("MODEL S11 SLIM", "Slim Mortise + Free Install", "#38bdf8", "handle")
+      },
+      {
+        id: "s12",
+        name: "S12 (Loock) Smart Lock + Free Install",
+        badge: "Premium",
+        price: 9500,
+        subtitle: "Heavy-Duty Automatic Lock Body, Wi-Fi/TTLock Ready, Anti-Peep PIN",
+        image: makeProductArt("MODEL S12 LOOCK", "Auto-Lock + Free Install", "#a78bfa", "handle")
+      },
+      {
+        id: "dl350",
+        name: "DL350 Smart Lock + Free Install",
+        badge: "Heavy Duty",
+        price: 8500,
+        subtitle: "Ideal for Main Doors & Airbnb Units, Remote Passcode Generation",
+        image: makeProductArt("MODEL DL350", "Airbnb / Main Door + Free Install", "#34d399", "handle")
+      },
+      {
+        id: "k2p",
+        name: "K2P Glass Door Dropbolt + Free Install",
+        badge: "Frameless Glass",
+        price: 8800,
+        subtitle: "No-Drill Clamp Design for Frameless Glass Office & Store Doors",
+        image: makeProductArt("MODEL K2P GLASS", "Frameless Glass Lock + Free Install", "#fb7185", "glass")
+      },
+      {
+        id: "install-only",
+        name: "Installation Only (Own Smart Lock)",
+        badge: "Labor Service",
+        price: 1500,
+        subtitle: "Professional Mortising, Alignment, App Setup & Testing by Verified Tech",
+        image: makeProductArt("INSTALL ONLY", "May Sariling Smart Lock • Labor", "#fbbf24", "service")
+      }
+    ];
+
+    let selectedCatalogId = "x20";
     let pendingNewReceiptDataUrl = "";
     let trackedBookingId = null;
     let lastBookingSnapshot = null;
@@ -279,11 +373,89 @@
       return "₱" + Math.round(n).toLocaleString("en-PH");
     }
 
-    // Set default schedule date to today
+    // Render Catalog Cards & Populate Select Dropdown
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const sel = document.getElementById("serviceType");
+
+      sel.innerHTML = CATALOG_ITEMS.map(item =>
+        `<option value="${escapeHtml(item.name)}" data-id="${item.id}" data-rate="${item.price}">${escapeHtml(item.name)} — ${peso(item.price)}/unit</option>`
+      ).join("");
+
+      grid.innerHTML = CATALOG_ITEMS.map(item => {
+        const isSelected = item.id === selectedCatalogId;
+        return `
+          <div onclick="selectCatalogItem('${item.id}', true)"
+            class="cursor-pointer rounded-2xl overflow-hidden bg-white border-2 transition shadow-sm hover:shadow-md flex flex-col ${isSelected ? "border-amber-500 ring-2 ring-amber-400/40" : "border-slate-200"}">
+            <div class="relative h-40 bg-slate-900 overflow-hidden">
+              <img src="${item.image}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isSelected ? "bg-amber-500 text-slate-950" : "bg-slate-950/80 text-amber-300 border border-amber-400/30"}">
+                ${escapeHtml(item.badge)}
+              </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(item.name)}</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(item.subtitle)}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Price / Unit</span>
+                  <span class="text-base font-extrabold text-slate-900">${peso(item.price)}</span>
+                </div>
+                <button type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${isSelected ? "bg-amber-500 text-slate-950" : "bg-slate-900 text-amber-400 hover:bg-slate-800"}">
+                  ${isSelected ? "Selected ✓" : "Select"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.selectCatalogItem = function (id, scrollToForm = false) {
+      selectedCatalogId = id;
+      const item = CATALOG_ITEMS.find(x => x.id === id) || CATALOG_ITEMS[0];
+      const sel = document.getElementById("serviceType");
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].getAttribute("data-id") === item.id) {
+          sel.selectedIndex = i;
+          break;
+        }
+      }
+      renderCatalog();
+      recalculateEstimate();
+      if (scrollToForm) {
+        document.getElementById("bookingFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    window.syncSelectToCatalog = function () {
+      const sel = document.getElementById("serviceType");
+      const opt = sel.options[sel.selectedIndex];
+      selectedCatalogId = opt.getAttribute("data-id") || "x20";
+      renderCatalog();
+      recalculateEstimate();
+    };
+
+    window.recalculateEstimate = function () {
+      const sel = document.getElementById("serviceType");
+      const opt = sel.options[sel.selectedIndex];
+      const rate = parseFloat(opt.getAttribute("data-rate") || "6500") || 6500;
+      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10) || 1);
+      const total = rate * qty;
+
+      document.getElementById("estTotalDisplay").textContent = peso(total);
+      document.getElementById("estBreakdownText").textContent = `${qty} unit(s) × ${peso(rate)}`;
+      document.getElementById("selectedItemBadge").textContent = `Selected: ${sel.value} (${peso(rate)})`;
+    };
+
+    renderCatalog();
+    recalculateEstimate();
+
     const dateEl = document.getElementById("jobDate");
     if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
 
-    // --- Sound + Floating Toast + Browser Notification ---
     function playCustomerChime() {
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -397,14 +569,6 @@
       }
     };
 
-    window.recalculateEstimate = function () {
-      const sel = document.getElementById("serviceType");
-      const opt = sel.options[sel.selectedIndex];
-      const rate = parseFloat(opt.getAttribute("data-rate") || "1500") || 1500;
-      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10) || 1);
-      document.getElementById("estTotalDisplay").textContent = peso(rate * qty);
-    };
-
     window.handleNewReceiptPreview = async function (e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -424,7 +588,7 @@
       const sel = document.getElementById("serviceType");
       const opt = sel.options[sel.selectedIndex];
       const serviceType = sel.value;
-      const rate = parseFloat(opt.getAttribute("data-rate") || "1500") || 1500;
+      const rate = parseFloat(opt.getAttribute("data-rate") || "6500") || 6500;
       const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10) || 1);
       const estTotal = rate * qty;
 
@@ -467,7 +631,7 @@
         localStorage.setItem("vsmartlock_last_booking_id", bookingId);
         pendingNewReceiptDataUrl = "";
         document.getElementById("bookingForm").reset();
-        recalculateEstimate();
+        selectCatalogItem("x20", false);
 
         switchCustTab("track");
         document.getElementById("trackBookingIdInput").value = bookingId;
@@ -528,7 +692,6 @@
         document.getElementById("trkPayStatus").textContent = b.paymentStatus || "Pending";
         document.getElementById("trkPayRef").textContent = b.paymentRef || "N/A";
 
-        // Notify customer on live updates
         if (lastBookingSnapshot) {
           if (lastBookingSnapshot.status !== b.status) {
             notifyCustomer(
@@ -645,7 +808,6 @@
       }
     };
 
-    // Auto-load last booking ID from device if available
     const savedId = localStorage.getItem("vsmartlock_last_booking_id");
     if (savedId) {
       document.getElementById("trackBookingIdInput").value = savedId;
