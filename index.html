@@ -3,653 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-SmartLock Booking | SmartLock & Installation Service</title>
+  <title>V-SmartLock Booking App | SmartLock &amp; Installation</title>
+  <meta property="og:title" content="V-SmartLock Booking App" />
+  <meta property="og:description" content="Mag-book ng SmartLock supply at installation na may ID-verified installers, real-time tracking, at live chat." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter { animation: slideDown 0.25s ease-out forwards; }
   </style>
 </head>
-<body class="antialiased">
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Floating Customer Notification Container -->
+  <div id="custToastContainer" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 space-y-2 pointer-events-none"></div>
 
   <!-- Header -->
-  <header class="bg-slate-950 text-white border-b border-slate-800 shadow">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-slate-950 text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow shrink-0">V</div>
+        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow">V</div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight">V-SMARTLOCK BOOKING PORTAL</h1>
-          <p class="text-xs text-slate-400">Vsmartlock Home Automation Technology &bull; Smart Door Lock Supply &amp; Free Installation</p>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight">V-SMARTLOCK BOOKING APP</h1>
+          <p class="text-[11px] text-slate-400">Vsmartlock Home Automation Technology &bull; Verified Installers</p>
         </div>
       </div>
-
-      <!-- Account Portal + Quick Hotline Bar -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <!-- Logged Out Controls -->
-        <div id="guestAuthControls" class="flex items-center gap-1.5">
-          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold transition shadow">
-            Customer Sign In
-          </button>
-          <button type="button" onclick="openAuthModal('register')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-[11px] font-bold transition">
-            Register
-          </button>
-        </div>
-
-        <!-- Logged In Controls -->
-        <div id="userAuthControls" class="hidden flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="toggleMyBookings()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold transition shadow">
-            My Bookings (<span id="myBookingsCount">0</span>)
-          </button>
-          <span id="headerUserEmail" class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 font-semibold max-w-[150px] truncate"></span>
-          <button type="button" onclick="logoutCustomer()" class="px-2.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-[11px] font-bold transition">
-            Sign Out
-          </button>
-        </div>
-
-        <span class="hidden sm:inline text-slate-700 mx-0.5">|</span>
-
-        <a href="https://wa.me/639764827830?text=Hello%20Vsmartlock%20Home%20Automation%2C%20I%20have%20a%20Customer%20Service%20%2F%20After-Sales%20inquiry." target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold transition">
-          WhatsApp
-        </a>
-        <a href="viber://chat?number=%2B639764827830" onclick="copyHotline('09764827830')" class="px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-extrabold transition">
-          Viber
-        </a>
-        <a href="mailto:vmk.homeautomation@gmail.com?subject=Customer%20Service%20%2F%20After-Sales%20Inquiry%20-%20Vsmartlock" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 text-[11px] font-extrabold transition">
-          Email Us
-        </a>
-      </div>
+      <button id="custNotifBtn" type="button" onclick="enableCustomerAlerts()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition shadow shrink-0">
+        Enable Alerts
+      </button>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <!-- Logged-In Welcome Banner -->
-    <div id="loggedInBanner" class="hidden bg-slate-900 text-white rounded-2xl border border-slate-800 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
-      <div class="text-xs">
-        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-extrabold mr-1.5">Signed In</span>
-        Welcome back, <strong id="bannerUserName" class="text-amber-400">Customer</strong>! Auto-filled na ang pangalan mo at naka-link sa account mo ang mga booking.
-      </div>
-      <button type="button" onclick="toggleMyBookings()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 text-xs font-extrabold self-start sm:self-auto">
-        View My Bookings History
+  <main class="max-w-3xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+
+    <!-- Mode Switcher: New Booking vs Track Existing Booking -->
+    <div class="grid grid-cols-2 bg-slate-200/80 p-1 rounded-2xl text-xs sm:text-sm font-extrabold">
+      <button type="button" id="tabNewBooking" onclick="switchCustTab('new')" class="py-2.5 rounded-xl bg-white text-slate-900 shadow-sm transition">
+        New Booking
+      </button>
+      <button type="button" id="tabTrackBooking" onclick="switchCustTab('track')" class="py-2.5 rounded-xl text-slate-600 hover:text-slate-900 transition">
+        Track Booking &amp; Chat
       </button>
     </div>
 
-    <!-- My Bookings Panel (Collapsible for Logged-In Users) -->
-    <section id="myBookingsSection" class="hidden bg-white rounded-2xl border-2 border-amber-500/50 shadow-sm p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">My Bookings &amp; Live Dispatch Status</h2>
-          <p class="text-xs text-slate-500">Free cancellation habang <strong>Open</strong> (wala pang technician) at <strong>&ge; 4 hours</strong> bago ang schedule; <strong>₱300</strong> charge kapag accepted na o &lt; 4 hours bago ang schedule.</p>
-        </div>
-        <button type="button" onclick="toggleMyBookings(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold self-start sm:self-auto">
-          Close
-        </button>
-      </div>
-      <div id="myBookingsList" class="space-y-3">
-        <p class="text-xs text-slate-500">Loading your bookings...</p>
-      </div>
-    </section>
-
-    <!-- Booking Form Card -->
-    <div id="bookingCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Book a SmartLock or Installation Service</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Kasama na ang <strong>FREE Installation</strong> sa standard wooden door kapag bumili ng unit. Agad itong papasok sa VSMARTLOCK INSTALLER dispatch queue.</p>
-        </div>
-        <div id="guestPromptTag" class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-semibold">
-          Required ang Customer Account bago ma-confirm ang booking.
-          <button type="button" onclick="openAuthModal('login')" class="text-amber-700 font-extrabold underline hover:text-amber-600 ml-1">Sign In</button> /
-          <button type="button" onclick="openAuthModal('register')" class="text-amber-700 font-extrabold underline hover:text-amber-600">Register</button>
-        </div>
+    <!-- PANEL 1: NEW BOOKING FORM -->
+    <section id="newBookingSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase">ID-Verified Technicians</span>
+        <h2 class="text-lg font-extrabold text-slate-900 mt-1">Mag-book ng SmartLock o Installation</h2>
+        <p class="text-xs text-slate-500">Piliin ang service, ilagay ang detalye, at makipag-chat agad sa magkakabit.</p>
       </div>
 
-      <form id="customerBookingForm" onsubmit="submitBooking(event)" class="space-y-5">
-        <!-- 1. Kind of Services -->
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Kind of Services *</label>
-          <select id="kindOfService" onchange="toggleServiceMode(); updateEstimate();" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
-            <option value="BUY_UNIT_FREE_INSTALL" data-price="0" data-label="Buy Unit (FREE Installation on Standard Wood Door)">Buy Unit (FREE Installation)</option>
-            <option value="INSTALL_DEADBOLT" data-price="1000" data-label="SmartLock Installation — Deadbolt">SmartLock Installation — Deadbolt — ₱1,000</option>
-            <option value="INSTALL_LEVER_HANDLE" data-price="1800" data-label="SmartLock Installation — With lever/handle">SmartLock Installation — With lever/handle — ₱1,800</option>
-            <option value="ALKALINE_BATTERY_REPLACEMENT" data-price="1200" data-label="Alkaline battery 4pcs including replacement">Alkaline battery 4pcs including replacement — ₱1,200</option>
-            <option value="OWNER_BATTERY_REPLACEMENT" data-price="700" data-label="Battery replacement sa owner ang battery">Battery replacement sa owner ang battery — ₱700</option>
-            <option value="GATEWAY_SETUP" data-price="500" data-label="Gateway device set up">Gateway device set up — ₱500</option>
-            <option value="REPAIR_NO_PARTS" data-price="1000" data-label="Repair services without parts Replacement">Repair services without parts Replacement — ₱1,000</option>
-            <option value="REPLACE_MORTISE" data-price="2500" data-label="Replaced mortise">Replaced mortise — ₱2,500</option>
-            <option value="REPLACE_BATTERY_CASSETTE" data-price="1500" data-label="Replaced battery cassette">Replaced battery cassette — ₱1,500</option>
-            <option value="REPLACE_PCB_MOTHERBOARD" data-price="2500" data-label="Replacement PCB mother board">Replacement PCB mother board — ₱2,500</option>
-          </select>
-        </div>
-
-        <!-- 2. SmartLock & Smart Home Model Selector (Shown when Buy Unit is selected) -->
-        <div id="catalogSection">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <label class="block text-xs font-bold text-slate-700">2. Piliin ang Unit (All Prices Include FREE Installation) *</label>
-            <span id="selectedModelBadge" class="text-xs font-extrabold text-amber-700"></span>
-          </div>
-          <div id="modelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- 3. Kind of Door -->
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Kind of Door *</label>
-          <select id="kindOfDoor" onchange="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
-            <option value="0" data-label="Standard wooden door (Free installation)">Standard wooden door — Free installation</option>
-            <option value="300" data-label="Solid door wood (newly) for lever type smartlock (+₱300)">Solid door wood (newly) for lever type smartlock — ₱300</option>
-            <option value="500" data-label="Metal door (+₱500)">Metal door — ₱500</option>
-            <option value="500" data-label="Aluminum glass (+₱500)">Aluminum glass — ₱500</option>
-            <option value="3000" data-label="Glass door for magnetic lock (+₱3,000)">Glass door for magnetic lock — ₱3,000</option>
-          </select>
-          <p class="text-[11px] text-slate-500 mt-1">Free installation sa standard wooden door; may dagdag na door prep/mortising fee para sa newly solid wood, metal, o glass door.</p>
-        </div>
-
-        <!-- 4. Add-ons -->
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-3">
+      <form id="bookingForm" onsubmit="submitCustomerBooking(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-extrabold text-slate-800">4. Add-ons (Optional)</label>
-            <p class="text-[11px] text-slate-500 mt-0.5">
-              <strong>Para saan ang Gateway Device?</strong> Ikonekta nito ang smart lock mo sa Wi-Fi at app para makapag-unlock remotely, makagawa/mag-delete ng passcode kahit wala ka sa bahay, at makatanggap ng real-time activity alerts.
-            </p>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Service Type *</label>
+            <select id="serviceType" onchange="recalculateEstimate()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+              <option value="Installation Only" data-rate="1500">Installation Only (May sariling Smart Lock) — ₱1,500/unit</option>
+              <option value="SmartLock + Free Installation" data-rate="6500">SmartLock Package + Free Installation — ₱6,500/unit</option>
+              <option value="Door Rectification + Install" data-rate="2000">Door Rectification + SmartLock Install — ₱2,000/unit</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Number of Doors / Units *</label>
+            <input id="qtyInput" type="number" min="1" max="50" value="1" oninput="recalculateEstimate()" required
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+            <input id="custName" type="text" required placeholder="e.g., Maria Santos"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / Viber Number *</label>
+            <input id="custPhone" type="tel" required placeholder="09XX XXX XXXX"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Complete Installation Address (Condo / House / Office) *</label>
+          <input id="siteAddress" type="text" required placeholder="Unit/Bldg/Street, Barangay, City"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Schedule Date *</label>
+            <input id="jobDate" type="date" required
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Door Type &amp; Lock Model Notes</label>
+            <input id="jobNotes" type="text" placeholder="e.g., Wooden condo door, X20 / S11 / Glass door"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Estimated Total Card -->
+        <div class="p-4 rounded-2xl bg-slate-950 text-white flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-400 font-semibold">Estimated Total</p>
+            <p class="text-[11px] text-slate-400">Walang hidden charge &bull; Puwedeng magbayad via GCash / BDO</p>
+          </div>
+          <div id="estTotalDisplay" class="text-2xl font-extrabold text-amber-400">₱1,500</div>
+        </div>
+
+        <!-- Optional Payment Reference / Receipt Upload -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase text-slate-800">Optional: Advance / Reservation Payment Proof</h3>
+            <span class="text-[11px] font-semibold text-slate-500">GCash / BDO</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-extrabold text-slate-900">Gateway device</div>
-                <div class="text-[11px] text-amber-700 font-bold">₱1,200 / unit</div>
-                <div class="text-[10px] text-slate-500">Para sa remote app unlock, remote passcode &amp; Wi-Fi sync</div>
-              </div>
-              <input id="addonGatewayQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Payment Method</label>
+              <select id="paymentMethod" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white">
+                <option value="Cash on Installation">Cash / Pay Upon Completion</option>
+                <option value="GCash">GCash Transfer</option>
+                <option value="BDO Online / Bank">BDO Online / Bank Transfer</option>
+              </select>
             </div>
 
-            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-extrabold text-slate-900">4pcs alkaline battery</div>
-                <div class="text-[11px] text-amber-700 font-bold">₱500 / pack</div>
-                <div class="text-[10px] text-slate-500">Extra 4pcs alkaline battery pack</div>
-              </div>
-              <input id="addonBatteryQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-            </div>
-
-            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-extrabold text-slate-900">RFID key card</div>
-                <div class="text-[11px] text-amber-700 font-bold">₱100 / pc</div>
-                <div class="text-[10px] text-slate-500">Printed / standard RFID access card</div>
-              </div>
-              <input id="addonRfidCardQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-            </div>
-
-            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-extrabold text-slate-900">RFID key plain white</div>
-                <div class="text-[11px] text-amber-700 font-bold">₱50 / pc</div>
-                <div class="text-[10px] text-slate-500">Plain white RFID key / tag</div>
-              </div>
-              <input id="addonRfidPlainQty" type="number" min="0" value="0" oninput="updateEstimate()" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-sm text-center font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Reference Number (if paid)</label>
+              <input id="paymentRef" type="text" placeholder="e.g., GCash / BDO Ref No."
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono" />
             </div>
           </div>
-        </div>
 
-        <!-- 5. Quantity, Location Zone & Technician Tip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">5. Bilang ng Units / Doors *</label>
-            <input id="unitQty" type="number" min="1" value="1" required oninput="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Location Zone (Transport Estimate)</label>
-            <select id="distanceFee" onchange="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
-              <option value="0">CAMANAVA / Malabon Area (Free Transport)</option>
-              <option value="300">Metro Manila Core (+₱300)</option>
-              <option value="500">South / North NCR Edge (+₱500)</option>
-              <option value="1000">Cavite / Laguna / Bulacan / Rizal (+₱1,000)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Technician Tip (Optional)</label>
-            <input id="tipAmount" type="number" min="0" step="10" value="0" placeholder="₱0" oninput="updateEstimate()" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-            <div class="flex flex-wrap gap-1 mt-1.5">
-              <button type="button" onclick="setTip(0)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700">₱0</button>
-              <button type="button" onclick="setTip(100)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱100</button>
-              <button type="button" onclick="setTip(200)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱200</button>
-              <button type="button" onclick="setTip(300)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱300</button>
-              <button type="button" onclick="setTip(500)" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-bold text-amber-800">+₱500</button>
-            </div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload Receipt Screenshot (Optional)</label>
+            <input id="receiptFile" type="file" accept="image/*" onchange="handleNewReceiptPreview(event)"
+              class="w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-slate-900 file:text-amber-400 border border-slate-300 rounded-lg p-1.5 bg-white" />
           </div>
         </div>
 
-        <!-- 6. Customer Details -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">6. Buong Pangalan (Full Name) *</label>
-            <input id="custName" type="text" required placeholder="e.g., Maria Santos" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
-            <input id="custPhone" type="tel" required placeholder="09XX-XXX-XXXX" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-        </div>
+        <p id="bookingError" class="hidden text-xs text-rose-600 font-semibold"></p>
 
-        <!-- 7. Address & Schedule (Date & Preferred Time) -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">7. Complete Address / Condo &amp; Unit *</label>
-            <input id="siteAddress" type="text" required placeholder="e.g., SMDC Grace Residences, Taguig" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Date *</label>
-            <input id="jobDate" type="date" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Time *</label>
-            <select id="jobTime" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
-              <option value="09:00 AM">09:00 AM</option>
-              <option value="10:00 AM">10:00 AM</option>
-              <option value="11:00 AM">11:00 AM</option>
-              <option value="01:00 PM">01:00 PM</option>
-              <option value="02:00 PM">02:00 PM</option>
-              <option value="03:00 PM">03:00 PM</option>
-              <option value="04:00 PM">04:00 PM</option>
-              <option value="05:00 PM">05:00 PM</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 8. Notes -->
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">8. Additional Notes</label>
-          <input id="jobNotes" type="text" placeholder="e.g., May existing lock, gate mount, o CCTV placement" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-        </div>
-
-        <!-- Cancellation & Payment Policy Reminder -->
-        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-          <div><strong>Cancellation Policy:</strong> Libre ang pag-cancel kapag wala pang technician na nag-a-accept <strong>AT</strong> higit sa <strong>4 hours</strong> pa bago ang iyong preferred schedule. Kapag accepted na o mas mababa sa 4 hours bago ang schedule, may <strong>₱300</strong> cancellation fee.</div>
-          <div><strong>Payment After Installation:</strong> <strong>GCash</strong> at <strong>BDO Bank Transfer</strong> lamang ang tinatanggap pagkatapos ng installation (puwede ring mag-upload ng screenshot ng resibo).</div>
-        </div>
-
-        <!-- Total Estimate Box -->
-        <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-xs text-slate-400">Estimated Total</div>
-            <div id="estBreakdown" class="text-[11px] text-slate-400">LOOCK S-12 (FREE Installation)</div>
-          </div>
-          <div id="estTotal" class="text-xl font-extrabold text-amber-400">₱5,999</div>
-        </div>
-
-        <p id="bookingError" class="text-xs text-rose-600 font-semibold hidden"></p>
-
-        <button id="submitBtn" type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow transition">
-          Sign In / Register to Confirm Booking
+        <button id="submitBookingBtn" type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-lg transition">
+          Submit Booking Now
         </button>
       </form>
-    </div>
+    </section>
 
-    <!-- Live Status Tracker After Booking -->
-    <div id="confirmationCard" class="hidden bg-white rounded-2xl border-2 border-emerald-500/60 shadow-sm p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <span id="confHeaderBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Booking Submitted</span>
-        <span id="confBookingId" class="text-xs font-extrabold text-slate-500"></span>
-      </div>
-      <h2 id="confHeading" class="text-lg font-extrabold text-slate-900">Nakatanggap na ang aming Technician Dispatch!</h2>
-      <p id="confSubheading" class="text-xs text-slate-600">Live status ng booking mo:</p>
-
-      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-        <div><strong>Status:</strong> <span id="liveStatus" class="font-extrabold text-amber-600">Waiting for Technician (Open)</span></div>
-        <div><strong>Assigned Technician:</strong> <span id="liveTech" class="font-bold text-slate-800">Naghahanap ng available technician...</span></div>
-        <div><strong>Selected Service / Model:</strong> <span id="confService"></span></div>
-        <div><strong>Door, Add-ons &amp; Tip:</strong> <span id="confExtras"></span></div>
-        <div><strong>Schedule &amp; Location:</strong> <span id="confSchedule"></span></div>
-        <div><strong>Estimated Total:</strong> <span id="confTotal" class="font-bold text-slate-900"></span></div>
-        <div id="confCancelPolicyNote" class="pt-1.5 text-[11px] text-slate-600"></div>
+    <!-- PANEL 2: LIVE BOOKING TRACKER, RECEIPT UPLOAD & INSTALLER CHAT -->
+    <section id="trackBookingSection" class="hidden space-y-4">
+      <!-- Lookup Box -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-slate-900">Track Your Booking &amp; Chat Installer</h2>
+        <form onsubmit="lookupBookingById(event)" class="flex items-center gap-2">
+          <input id="trackBookingIdInput" type="text" required placeholder="Ilagay ang Booking ID (e.g., BK-12345)"
+            class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-mono font-bold uppercase focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs sm:text-sm font-extrabold shadow">
+            Track
+          </button>
+        </form>
+        <p id="trackError" class="hidden text-xs text-rose-600 font-semibold"></p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="resetForNewBooking()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">
-          Mag-book Ulit
-        </button>
-        <button id="confChatBtn" type="button" onclick="openChatModal(activeConfirmationBooking)" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">
-          Chat with Technician
-        </button>
-        <button id="confPayBtn" type="button" onclick="openPaymentModal(activeConfirmationBooking)" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
-          Pay After Installation
-        </button>
-        <button id="confViewHistoryBtn" type="button" onclick="toggleMyBookings(true)" class="hidden px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">
-          View My Bookings
-        </button>
-        <button id="confCancelBtn" type="button" onclick="openCancelModal(activeConfirmationBooking)" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
-          Cancel Booking
-        </button>
-      </div>
-    </div>
-
-    <!-- Customer Hotline Service / After-Sales Card -->
-    <section class="bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800 pb-3">
-        <div>
-          <h3 class="text-base font-extrabold text-amber-400">Customer Hotline Service &amp; After-Sales Support</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Para sa katanungan, follow-up, warranty, o after-sales technical assistance, direktang makipag-ugnayan sa amin:</p>
+      <!-- Active Tracked Booking Card -->
+      <div id="trackedBookingCard" class="hidden bg-white rounded-2xl border-2 border-amber-400/70 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span id="trkBookingCode" class="text-sm font-extrabold text-amber-700 font-mono"></span>
+            <h3 id="trkServiceTitle" class="text-base font-extrabold text-slate-900"></h3>
+          </div>
+          <span id="trkStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Open</span>
         </div>
-        <span id="copyToast" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Number copied!</span>
-      </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <a href="https://wa.me/639764827830?text=Hello%20Vsmartlock%20Home%20Automation%2C%20I%20need%20Customer%20Service%20%2F%20After-Sales%20assistance." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition shadow">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-100">WhatsApp Direct</div>
-            <div class="text-sm font-extrabold mt-0.5">0976-482-7830</div>
-            <div class="text-[10px] text-emerald-100 mt-0.5">Tap to chat on WhatsApp</div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">Chat &rarr;</span>
-        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div><strong>Customer:</strong> <span id="trkCustName"></span></div>
+          <div><strong>Schedule:</strong> <span id="trkJobDate"></span></div>
+          <div class="sm:col-span-2"><strong>Address:</strong> <span id="trkAddress"></span></div>
+          <div><strong>Estimated Total:</strong> <span id="trkTotal" class="font-extrabold text-slate-900"></span></div>
+          <div><strong>Assigned Installer:</strong> <span id="trkInstaller" class="font-extrabold text-emerald-700">Waiting for verified installer...</span></div>
+          <div><strong>Payment Status:</strong> <span id="trkPayStatus" class="font-bold">Pending</span></div>
+          <div><strong>Ref No.:</strong> <span id="trkPayRef" class="font-mono">N/A</span></div>
+        </div>
 
-        <a href="viber://chat?number=%2B639764827830" onclick="copyHotline('09764827830')" class="flex items-center justify-between p-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition shadow">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wide text-purple-100">Viber Direct</div>
-            <div class="text-sm font-extrabold mt-0.5">0976-482-7830</div>
-            <div class="text-[10px] text-purple-100 mt-0.5">Tap to open Viber chat</div>
+        <!-- Upload / Update Receipt After Booking -->
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+          <p class="text-xs font-extrabold text-slate-800">Upload / Update GCash or BDO Receipt</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="trkPayMethodInput" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white">
+              <option value="GCash">GCash</option>
+              <option value="BDO Online / Bank">BDO Online / Bank</option>
+            </select>
+            <input id="trkPayRefInput" type="text" placeholder="Reference No." class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono flex-1" />
+            <label class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-extrabold cursor-pointer text-center">
+              Upload Receipt
+              <input type="file" accept="image/*" onchange="uploadReceiptForTrackedBooking(event)" class="hidden" />
+            </label>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-extrabold">Viber &rarr;</span>
-        </a>
+        </div>
 
-        <a href="mailto:vmk.homeautomation@gmail.com?subject=Customer%20Service%20%2F%20After-Sales%20Inquiry%20-%20Vsmartlock" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white transition shadow">
-          <div class="min-w-0 pr-2">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-amber-400">Email After-Sales</div>
-            <div class="text-xs sm:text-sm font-extrabold mt-0.5 truncate">vmk.homeautomation@gmail.com</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">Tap to send email</div>
+        <!-- Live Chat With Installer -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-950 text-white flex items-center justify-between">
+            <span class="text-xs font-extrabold text-sky-400">Live Chat with Installer / Admin</span>
+            <span class="text-[11px] text-slate-400">Real-time</span>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold shrink-0">Email &rarr;</span>
-        </a>
+          <div id="custChatMessages" class="p-4 space-y-2.5 max-h-72 overflow-y-auto bg-slate-50 text-xs">
+            <p class="text-center text-slate-400 py-4">Wala pang mensahe. Mag-chat sa installer sa ibaba.</p>
+          </div>
+          <form onsubmit="sendCustomerChatMessage(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
+            <input id="custChatInput" type="text" required placeholder="Magtanong sa installer (oras ng dating, door details, etc.)..."
+              class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            <button id="custChatSendBtn" type="submit" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow">
+              Send
+            </button>
+          </form>
+        </div>
       </div>
     </section>
+
   </main>
-
-  <!-- Customer <-> Technician Installer Chat Modal -->
-  <div id="chatModal" onclick="closeChatModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
-      <div class="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between gap-2 shrink-0">
-        <div>
-          <h3 class="text-sm font-extrabold text-sky-400">Chat with Technician Installer</h3>
-          <p id="chatSubtitle" class="text-[11px] text-slate-300 font-semibold"></p>
-        </div>
-        <button type="button" onclick="closeChatModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
-      </div>
-
-      <div id="chatMessagesBox" class="p-4 space-y-2.5 overflow-y-auto flex-1 bg-slate-50 text-xs">
-        <p class="text-slate-400 text-center py-6">Loading messages...</p>
-      </div>
-
-      <p id="chatError" class="hidden px-4 py-1.5 text-[11px] text-rose-600 bg-rose-50 font-semibold"></p>
-
-      <form id="chatSendForm" onsubmit="sendChatMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
-        <input id="chatMessageInput" type="text" required placeholder="Sumulat ng mensahe para sa technician installer..." class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
-        <button id="chatSendBtn" type="submit" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow">
-          Send
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- After-Installation Payment Modal (GCash & BDO Bank Transfer Only + Receipt Screenshot Upload) -->
-  <div id="paymentModal" onclick="closePaymentModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col">
-      <div class="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between shrink-0">
-        <div>
-          <h3 class="text-sm font-extrabold text-emerald-400">Payment After Installation</h3>
-          <p id="paymentSubtitle" class="text-[11px] text-slate-300 font-semibold"></p>
-        </div>
-        <button type="button" onclick="closePaymentModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
-      </div>
-
-      <div class="p-5 space-y-4 overflow-y-auto text-xs">
-        <div class="p-3.5 rounded-xl bg-slate-900 text-white flex items-center justify-between">
-          <div>
-            <div class="text-[11px] text-slate-400">Amount Due After Installation</div>
-            <div id="paymentBookingLabel" class="text-xs font-bold text-slate-200"></div>
-          </div>
-          <div id="paymentAmountDue" class="text-lg font-extrabold text-amber-400">₱0</div>
-        </div>
-
-        <!-- Strictly GCash and BDO Bank Transfer Only -->
-        <div>
-          <label class="block text-xs font-extrabold text-slate-800 mb-2">Piliin ang Payment Method (GCash o BDO Bank Transfer lang) *</label>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="payTabGcash" type="button" onclick="selectPaymentMethod('GCASH')" class="p-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-left transition">
-              <div class="text-xs font-extrabold text-sky-900">GCash</div>
-              <div class="text-[10px] text-sky-700 font-semibold">QR / Mobile Transfer</div>
-            </button>
-            <button id="payTabBdo" type="button" onclick="selectPaymentMethod('BDO_BANK_TRANSFER')" class="p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition">
-              <div class="text-xs font-extrabold text-slate-900">BDO Bank Transfer</div>
-              <div class="text-[10px] text-slate-500 font-semibold">BDO / InstaPay QR</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- GCash Details & QR -->
-        <div id="gcashPaymentPanel" class="p-4 rounded-xl border border-sky-200 bg-sky-50/50 space-y-3">
-          <div class="flex flex-col sm:flex-row items-center gap-4">
-            <img
-              src="1000067045.jpg"
-              alt="GCash QR Code"
-              onclick="zoomStaticImage('1000067045.jpg', 'GCash QR Code', 'MI**E M** M. • +63 976 424 ....')"
-              class="w-40 h-56 object-contain rounded-xl border border-sky-200 bg-white cursor-pointer shadow-sm shrink-0"
-            />
-            <div class="space-y-1.5 text-center sm:text-left">
-              <div class="text-sm font-extrabold text-sky-950">GCash Payment Details</div>
-              <div><strong>Account Name:</strong> MI**E M** M.</div>
-              <div><strong>Mobile No.:</strong> +63 976 424 ....</div>
-              <div><strong>User ID:</strong> ••••••••••2TYY13</div>
-              <p class="text-[11px] text-slate-600 pt-1">I-scan ang GCash QR code sa kaliwa pagkatapos makumpleto ang installation, tapos ilagay ang reference number at screenshot ng resibo sa ibaba.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- BDO Bank Transfer Details & QR -->
-        <div id="bdoPaymentPanel" class="hidden p-4 rounded-xl border border-blue-200 bg-blue-50/50 space-y-3">
-          <div class="flex flex-col sm:flex-row items-center gap-4">
-            <img
-              src="1000067046.jpg"
-              alt="BDO Bank Transfer QR Code"
-              onclick="zoomStaticImage('1000067046.jpg', 'BDO Bank Transfer QR Code', 'mikee • Account ending in 3224')"
-              class="w-40 h-56 object-contain rounded-xl border border-blue-200 bg-white cursor-pointer shadow-sm shrink-0"
-            />
-            <div class="space-y-1.5 text-center sm:text-left">
-              <div class="text-sm font-extrabold text-blue-950">BDO Bank Transfer Details</div>
-              <div><strong>Bank:</strong> Banco de Oro (BDO)</div>
-              <div><strong>Account Name:</strong> mikee</div>
-              <div><strong>Account No.:</strong> ••••••••3224</div>
-              <p class="text-[11px] text-slate-600 pt-1">BDO to BDO transfers are free; fees may apply for non-BDO transfers. I-scan ang QR code pagkatapos ng installation at i-upload ang screenshot ng resibo.</p>
-            </div>
-          </div>
-        </div>
-
-        <form id="paymentProofForm" onsubmit="submitPaymentProof(event)" class="space-y-3 border-t border-slate-100 pt-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Reference / Transaction No. *</label>
-            <input id="paymentRefInput" type="text" required placeholder="e.g., GCash Ref No. o BDO InstaPay Ref No." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-          </div>
-
-          <!-- Upload Receipt Screenshot -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Upload Screenshot ng Resibo (GCash / BDO Receipt) *</label>
-            <input id="paymentReceiptFile" type="file" accept="image/*" onchange="handleReceiptFileChange(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-slate-900 file:text-amber-400 hover:file:bg-slate-800 border border-slate-300 rounded-lg p-1.5 bg-slate-50" />
-            <p class="text-[10px] text-slate-500 mt-1">Pumili ng screenshot mula sa phone gallery (auto-compressed para mabilis ma-save).</p>
-
-            <div id="receiptPreviewBox" class="hidden mt-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <img id="receiptPreviewImg" src="" alt="Receipt Preview" onclick="zoomCurrentReceipt()" class="w-16 h-20 object-cover rounded-lg border border-slate-300 bg-white cursor-pointer shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-slate-800 truncate" id="receiptFileName">Receipt Screenshot</div>
-                  <div class="text-[10px] text-emerald-700 font-bold">Ready to submit (Tap image to zoom)</div>
-                </div>
-              </div>
-              <button type="button" onclick="clearReceiptSelection()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold shrink-0">
-                Remove
-              </button>
-            </div>
-          </div>
-
-          <p id="paymentStatusNote" class="text-[11px] text-slate-600"></p>
-          <p id="paymentError" class="hidden text-xs text-rose-600 font-semibold"></p>
-          <div class="flex items-center justify-end gap-2">
-            <button type="button" onclick="closePaymentModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-              Cancel
-            </button>
-            <button id="submitPaymentBtn" type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">
-              Submit Payment &amp; Receipt
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cancel Booking Confirmation Modal -->
-  <div id="cancelModal" onclick="closeCancelModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div class="px-5 py-4 bg-slate-950 text-white flex items-center justify-between">
-        <div>
-          <h3 class="text-sm font-extrabold text-rose-400">Cancel Booking</h3>
-          <p id="cancelModalBookingId" class="text-[11px] text-slate-400 font-bold"></p>
-        </div>
-        <button type="button" onclick="closeCancelModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
-      </div>
-
-      <div class="p-5 space-y-4">
-        <div id="cancelFeeBanner" class="p-3.5 rounded-xl border text-xs space-y-1">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Dahilan ng pag-cancel (Optional)</label>
-          <input id="cancelReasonInput" type="text" placeholder="e.g., Reschedule ng date, nagbago ng plano" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
-        </div>
-
-        <p id="cancelError" class="hidden text-xs text-rose-600 font-semibold"></p>
-
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button type="button" onclick="closeCancelModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-            Huwag I-cancel
-          </button>
-          <button id="confirmCancelBtn" type="button" onclick="confirmBookingCancellation()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow">
-            Confirm Cancellation
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Customer Login / Registration Modal -->
-  <div id="authModal" onclick="closeAuthModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div class="px-5 py-4 bg-slate-950 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-base flex items-center justify-center">V</div>
-          <div>
-            <h3 id="authModalTitle" class="text-sm font-extrabold">Customer Portal Login</h3>
-            <p class="text-[11px] text-slate-400">Sign in or register to confirm &amp; track your booking</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeAuthModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
-      </div>
-
-      <!-- Tab Switcher -->
-      <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 text-xs font-extrabold">
-        <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')" class="py-2.5 border-b-2 border-amber-500 text-slate-950 bg-white">
-          Sign In
-        </button>
-        <button id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')" class="py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800">
-          Create Account
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4">
-        <p id="authPendingNotice" class="hidden text-xs text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-3 py-2 font-semibold">
-          Mag-sign in o gumawa muna ng account para awtomatikong ma-confirm at maipadala ang iyong booking.
-        </p>
-        <p id="authError" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 font-semibold"></p>
-        <p id="authInfo" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 font-semibold"></p>
-
-        <!-- Login Form -->
-        <form id="loginForm" onsubmit="handleCustomerLogin(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
-            <input id="loginEmail" type="email" required placeholder="customer@email.com" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
-            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div class="flex items-center justify-between text-[11px]">
-            <button type="button" onclick="handleForgotPassword()" class="text-amber-700 font-bold hover:underline">Forgot password?</button>
-          </div>
-          <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow transition">
-            Sign In to Portal
-          </button>
-        </form>
-
-        <!-- Register Form (Full Name, Email, Password only) -->
-        <form id="registerForm" onsubmit="handleCustomerRegister(event)" class="hidden space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Buong Pangalan (Full Name) *</label>
-            <input id="regName" type="text" required placeholder="e.g., Maria Santos" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
-            <input id="regEmail" type="email" required placeholder="customer@email.com" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Password (min. 6 characters) *</label>
-            <input id="regPassword" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-          </div>
-          <button id="regSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow transition">
-            Create Customer Account
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Image Zoom Modal -->
-  <div id="imageModal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
-        <div>
-          <div id="modalTitle" class="text-sm font-extrabold"></div>
-          <div id="modalSubtitle" class="text-[11px] text-amber-400 font-bold"></div>
-        </div>
-        <button type="button" onclick="closeImageModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Close</button>
-      </div>
-      <div class="p-3 bg-slate-100 flex items-center justify-center">
-        <img id="modalImg" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded-lg" />
-      </div>
-    </div>
-  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      sendPasswordResetEmail,
-      signOut,
-      onAuthStateChanged,
-      updateProfile
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
       getFirestore,
       doc,
-      getDoc,
       setDoc,
       updateDoc,
       addDoc,
       collection,
-      query,
-      where,
       onSnapshot,
+      query,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -663,68 +255,103 @@
       measurementId: "G-QGHR20KLDJ"
     };
 
-    const SMARTLOCK_MODELS = [
-      { id: "loock-s12", name: "LOOCK S-12", subtitle: "SMDC Approved Series", image: "Loock-s12.png", installPrice: 5999, installRate: 2000, features: "Password, RFID, Fingerprint, TTLock App, Doorbell, Moisture-Proof" },
-      { id: "loock-b11", name: "LOOCK B-11", subtitle: "Lever Smart Lock", image: "Loock-b11.png", installPrice: 4499, installRate: 1500, features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key" },
-      { id: "loock-s10", name: "LOOCK S-10", subtitle: "Hotel Smart Lock", image: "Loock-s10.png", installPrice: 5999, installRate: 2000, features: "RFID Card, TTLock / TTHotel App, Moisture-Proof, Key" },
-      { id: "loock-s11", name: "LOOCK S-11", subtitle: "Smart Door Lock", image: "Loock-s11.png", installPrice: 5999, installRate: 2000, features: "Smart Access, App Control, Passcode, Key" },
-      { id: "loock-b02", name: "LOOCK B-02", subtitle: "Standard Lever Series", image: "Loock-b02.png", installPrice: 4999, installRate: 1500, features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key" },
-      { id: "loock-b03", name: "LOOCK B-03", subtitle: "Keypad / Fingerprint Lever", image: "Loock-b03.png", installPrice: 4499, installRate: 1500, features: "Password, Fingerprint, Temp Passcode, Tuya App, Key" },
-      { id: "loock-b02-frosted", name: "LOOCK B-02 (Frosted Series)", subtitle: "Frosted Finish • TTLock", image: "Loock-b02-frosted.png", installPrice: 4999, installRate: 1500, features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key" },
-      { id: "loock-a01-silver", name: "LOOCK A-01 (Deadbot - Silver)", subtitle: "Deadbolt Type", image: "Loock-a01-silver.png", installPrice: 5499, installRate: 1500, features: "Password, RFID, Fingerprint, Tuya App, Temp Passcode, Key" },
-      { id: "loock-a04", name: "LOOCK A-04", subtitle: "Smart Lock Series", image: "Loock-a04.png", installPrice: 5499, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
-      { id: "loock-a05", name: "LOOCK A-05", subtitle: "Smart Lock Series", image: "Loock-a05.png", installPrice: 5499, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
-      { id: "loock-a10", name: "LOOCK A-10", subtitle: "Smart Lock Series", image: "Loock-a10.png", installPrice: 5999, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
-      { id: "loock-a11", name: "LOOCK A-11", subtitle: "Avida & Megaworld", image: "Loock-a11.png", installPrice: 5999, installRate: 1500, features: "Password, RFID, Fingerprint, TTLock App, Temp Passcode, Key" },
-      { id: "loock-a12", name: "LOOCK A-12", subtitle: "Smart Lock Series", image: "Loock-a12.png", installPrice: 5999, installRate: 1500, features: "Smart Access, App Control, Passcode, Key" },
-      { id: "loock-g02", name: "LOOCK G-02", subtitle: "Glass Door Lock • Facial Recognition", image: "Loock-g02.png", installPrice: 6499, installRate: 2000, features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Facial Recognition" },
-      { id: "loock-g11", name: "LOOCK G-11", subtitle: "CNC Glass Door Lock", image: "Loock-g11.png", installPrice: 5999, installRate: 2000, features: "Password, RFID, Fingerprint, Temp Passcode, TTLock App, Doorbell" },
-      { id: "loock-g01a", name: "LOOCK G-01A", subtitle: "Magnetic Lock • TTLock", image: "Loock-g01a.png", installPrice: 11999, installRate: 2500, features: "Password, RFID, Fingerprint, Key, Temp Passcode, TTLock App, Doorbell" },
-      { id: "loock-g01b-silver", name: "LOOCK G-01B (Silver/Black)", subtitle: "Magnetic Lock • Facial Recognition", image: "Loock-g01b-silver.png", installPrice: 11999, installRate: 2500, features: "Password, RFID, Fingerprint, Key, Facial Recognition, TTLock App, Doorbell" },
-      { id: "loock-g01b-black", name: "LOOCK G-01B (Matte Black)", subtitle: "Magnetic Lock • Facial Recognition", image: "Loock-g01b-black.png", installPrice: 12999, installRate: 2500, features: "Password, RFID, Fingerprint, Temp Passcode, Facial Recognition, TTLock App, Doorbell" },
-      { id: "loock-sc01", name: "LOOCK SC-01", subtitle: "Cabinet Smart Lock", image: "Loock-sc01.png", installPrice: 2999, installRate: 1000, features: "Password, RFID Card, Temp Passcode, TTLock App Control" },
-      { id: "loock-g29", name: "LOOCK G-29", subtitle: "Premium Ball Lock", image: "Loock-g29.png", installPrice: 4999, installRate: 1500, features: "Password, Fingerprint, Mechanical Key, Tuya App, Temp Passcode" },
-      { id: "loock-g06a", name: "LOOCK G-06A", subtitle: "Sliding / Swing • Waterproof & Sunproof", image: "Loock-g06a.png", installPrice: 7499, installRate: 2000, features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof" },
-      { id: "loock-g06b", name: "LOOCK G-06B", subtitle: "Sliding / Swing • Waterproof & Sunproof", image: "Loock-g06b.png", installPrice: 7499, installRate: 2000, features: "Password, RFID, Fingerprint, Key, TTLock App, Moisture-Proof, Waterproof, Sunproof" },
-      { id: "loock-g07a", name: "LOOCK G-07A", subtitle: "Sliding / Swing • Waterproof & Sunproof", image: "Loock-g07a.png", installPrice: 6999, installRate: 2000, features: "Password, RFID, Fingerprint, Key, Tuya App, Doorbell, Waterproof, Sunproof, Moisture-Proof" },
-      { id: "ezviz-dl50fvs", name: "EZVIZ DL50FVS", subtitle: "Face Recognition Lock", image: "Ezviz-dl50fvs.png", installPrice: 19999, installRate: 2000, features: "Password, IR Night Vision (2m), Fingerprint, Key, Face Recognition, App, Doorbell, Intercom" },
-      { id: "ezviz-dl50fvx", name: "EZVIZ DL50FVX", subtitle: "Dual-Cam Face Recognition Lock", image: "Ezviz-dl50fvx.png", installPrice: 29999, installRate: 2000, features: "Password, Memory Card, Fingerprint, Key, Palm Vein, Face ID, App, Doorbell, Bottom Cam, Intercom" },
-      { id: "ezviz-hp5", name: "EZVIZ HP5", subtitle: "Video Doorphone • 7-Inch Touch Screen", image: "Ezviz-hp5.png", installPrice: 10999, installRate: 2000, features: "2-Wire Install, App Control, Gate/Door Control, RFID, 2-Way Intercom, Live View, Waterproof, 5m IR" },
-      { id: "ezviz-cp3-pro-solar", name: "EZVIZ CP3 PRO CH KIT", subtitle: "2K Video Doorbell w/ Solar Panel", image: "Ezviz-cp3-pro-solar.png", installPrice: 6399, installRate: 1000, features: "2K Resolution, Solar Panel, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, Waterproof" },
-      { id: "ezviz-h6c-g1", name: "EZVIZ H6C G1", subtitle: "2K Pan & Tilt Wi-Fi Camera", image: "Ezviz-h6c-g1.png", installPrice: 1999, installRate: 700, features: "2K Resolution, Pre-Set Directions, AI Human Detection, Smart Tracking, 350° Pan, Color Night Vision, 2-Way Call" },
-      { id: "ezviz-h3c-2k", name: "EZVIZ H3C 2K", subtitle: "WiFi Smart Home Camera • IP67", image: "Ezviz-h3c-2k.png", installPrice: 1999, installRate: 700, features: "2K Resolution, H.265, AI Human Detection, 2-Way Intercom, Voice Alert, MicroSD up to 512GB, Color Night Vision, IP67" },
-      { id: "ezviz-h9c-dual", name: "EZVIZ H9C DUAL", subtitle: "2K+2K Dual-Lens Pan & Tilt Camera", image: "Ezviz-h9c-dual.png", installPrice: 4499, installRate: 800, features: "2K & 2K Dual Lenses, One-Tap Control, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 360°" },
-      { id: "ezviz-cp3", name: "EZVIZ CP3", subtitle: "2K Video Doorbell Kit", image: "Ezviz-cp3.png", installPrice: 4499, installRate: 800, features: "2K Resolution, Privacy Zones, Smart Motion Detection, Anti-Tamper Alarm, 2-Way Intercom, Voice Changer, 162° View" },
-      { id: "ezviz-h7c-dual", name: "EZVIZ H7C DUAL", subtitle: "2K+2K Dual-Lens Pan & Tilt Camera", image: "Ezviz-h7c-dual.png", installPrice: 4499, installRate: 800, features: "2K & 2K Dual Lenses, AI Human/Vehicle Detection, Siren & Strobe, 2-Way Calling, 360°, Sleep Mode, Loud Noise Alert" },
-      { id: "ezviz-h8c-pro", name: "EZVIZ H8C PRO", subtitle: "2K Pan & Tilt Wi-Fi Camera", image: "Ezviz-h8c-pro.png", installPrice: 2999, installRate: 800, features: "2K Resolution, Pre-Set Directions, AI Human Detection, Siren & Strobe, 2-Way Intercom, Waterproof, 350/50° Pan/Tilt" }
-    ];
-
     const app = initializeApp(FIREBASE_CONFIG);
-    const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUser = null;
-    let currentUserProfile = null;
-    let selectedModelId = SMARTLOCK_MODELS[0].id;
-    let pendingBookingSubmit = false;
-    let unsubBookingStatus = null;
-    let unsubCustomerBookings = null;
-    let unsubChatMessages = null;
-    let customerBookingsMap = {};
-    let bookingPendingCancel = null;
-    let activeChatBooking = null;
-    let activePaymentBooking = null;
-    let selectedPaymentMethod = "GCASH";
-    let pendingReceiptDataUrl = "";
-    window.activeConfirmationBooking = null;
+    let pendingNewReceiptDataUrl = "";
+    let trackedBookingId = null;
+    let lastBookingSnapshot = null;
+    let unsubTrackedBooking = null;
+    let unsubTrackedChat = null;
+    let initialChatLoaded = false;
+    const seenCustChatIds = new Set();
+    let custAudioCtx = null;
 
-    document.getElementById("jobDate").valueAsDate = new Date();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    // --- Compress Receipt Screenshot to Data URL ---
-    function compressReceiptImage(file, maxDim = 960, quality = 0.72) {
+    function peso(n) {
+      return "₱" + Math.round(n).toLocaleString("en-PH");
+    }
+
+    // Set default schedule date to today
+    const dateEl = document.getElementById("jobDate");
+    if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
+
+    // --- Sound + Floating Toast + Browser Notification ---
+    function playCustomerChime() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!custAudioCtx) custAudioCtx = new AudioContextClass();
+        if (custAudioCtx.state === "suspended") custAudioCtx.resume();
+
+        const now = custAudioCtx.currentTime;
+        [783.99, 1046.5].forEach((freq, idx) => {
+          const osc = custAudioCtx.createOscillator();
+          const gain = custAudioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.32);
+          osc.connect(gain);
+          gain.connect(custAudioCtx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.35);
+        });
+      } catch (_) {}
+    }
+
+    function showCustomerToast(title, body) {
+      const container = document.getElementById("custToastContainer");
+      if (!container) return;
+      const card = document.createElement("div");
+      card.className = "toast-enter pointer-events-auto bg-slate-950 text-white border-2 border-amber-400 rounded-2xl shadow-2xl p-4 flex items-start justify-between gap-3";
+      card.innerHTML = `
+        <div class="space-y-1 text-xs">
+          <div class="font-extrabold text-amber-400 uppercase">${escapeHtml(title)}</div>
+          <p class="text-slate-200">${escapeHtml(body)}</p>
+        </div>
+        <button type="button" onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white text-xs font-bold">✕</button>
+      `;
+      container.prepend(card);
+      setTimeout(() => { if (card.parentElement) card.remove(); }, 9000);
+    }
+
+    function notifyCustomer(title, body, tag = "vsmartlock-cust") {
+      playCustomerChime();
+      showCustomerToast(title, body);
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          const n = new Notification(title, { body, tag });
+          n.onclick = () => { window.focus(); n.close(); };
+        } catch (_) {}
+      }
+    }
+
+    window.enableCustomerAlerts = async function () {
+      playCustomerChime();
+      if ("Notification" in window && Notification.permission === "default") {
+        await Notification.requestPermission();
+      }
+      const btn = document.getElementById("custNotifBtn");
+      if ("Notification" in window && Notification.permission === "granted") {
+        btn.textContent = "Alerts Active";
+        btn.className = "px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold";
+      }
+      showCustomerToast("Alerts Enabled", "Makakatanggap ka ng update kapag na-accept na ang booking mo o nag-chat ang installer.");
+    };
+
+    function compressImageFile(file, maxDim = 1024, quality = 0.75) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Hindi mabasa ang napiling image file."));
+        reader.onerror = () => reject(new Error("Hindi mabasa ang image file."));
         reader.onload = () => {
           const img = new Image();
           img.onerror = () => reject(new Error("Invalid image file."));
@@ -742,8 +369,7 @@
             const canvas = document.createElement("canvas");
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.src = reader.result;
@@ -752,95 +378,216 @@
       });
     }
 
-    window.handleReceiptFileChange = async function (e) {
+    window.switchCustTab = function (tab) {
+      const newSec = document.getElementById("newBookingSection");
+      const trkSec = document.getElementById("trackBookingSection");
+      const tabNew = document.getElementById("tabNewBooking");
+      const tabTrk = document.getElementById("tabTrackBooking");
+
+      if (tab === "new") {
+        newSec.classList.remove("hidden");
+        trkSec.classList.add("hidden");
+        tabNew.className = "py-2.5 rounded-xl bg-white text-slate-900 shadow-sm transition";
+        tabTrk.className = "py-2.5 rounded-xl text-slate-600 hover:text-slate-900 transition";
+      } else {
+        newSec.classList.add("hidden");
+        trkSec.classList.remove("hidden");
+        tabTrk.className = "py-2.5 rounded-xl bg-white text-slate-900 shadow-sm transition";
+        tabNew.className = "py-2.5 rounded-xl text-slate-600 hover:text-slate-900 transition";
+      }
+    };
+
+    window.recalculateEstimate = function () {
+      const sel = document.getElementById("serviceType");
+      const opt = sel.options[sel.selectedIndex];
+      const rate = parseFloat(opt.getAttribute("data-rate") || "1500") || 1500;
+      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10) || 1);
+      document.getElementById("estTotalDisplay").textContent = peso(rate * qty);
+    };
+
+    window.handleNewReceiptPreview = async function (e) {
       const file = e.target.files && e.target.files[0];
-      const errEl = document.getElementById("paymentError");
-      errEl.classList.add("hidden");
       if (!file) return;
+      try {
+        pendingNewReceiptDataUrl = await compressImageFile(file);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    window.submitCustomerBooking = async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBookingBtn");
+      const errEl = document.getElementById("bookingError");
+      errEl.classList.add("hidden");
+
+      const sel = document.getElementById("serviceType");
+      const opt = sel.options[sel.selectedIndex];
+      const serviceType = sel.value;
+      const rate = parseFloat(opt.getAttribute("data-rate") || "1500") || 1500;
+      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10) || 1);
+      const estTotal = rate * qty;
+
+      const custName = document.getElementById("custName").value.trim();
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const siteAddress = document.getElementById("siteAddress").value.trim();
+      const jobDate = document.getElementById("jobDate").value;
+      const jobNotes = document.getElementById("jobNotes").value.trim();
+      const paymentMethod = document.getElementById("paymentMethod").value;
+      const paymentRef = document.getElementById("paymentRef").value.trim();
+
+      const bookingId = "BK-" + Date.now().toString().slice(-6);
+
+      btn.disabled = true;
+      btn.textContent = "Submitting Booking...";
 
       try {
-        const compressedUrl = await compressReceiptImage(file);
-        pendingReceiptDataUrl = compressedUrl;
-        document.getElementById("receiptPreviewImg").src = compressedUrl;
-        document.getElementById("receiptFileName").textContent = file.name;
-        document.getElementById("receiptPreviewBox").classList.remove("hidden");
+        await setDoc(doc(db, "bookings", bookingId), {
+          bookingId,
+          status: "Open",
+          serviceType,
+          serviceLabel: serviceType,
+          rate,
+          qty,
+          estTotal,
+          custName,
+          custPhone,
+          siteAddress,
+          jobDate,
+          jobNotes,
+          paymentMethod,
+          paymentRef,
+          paymentReceiptUrl: pendingNewReceiptDataUrl || "",
+          paymentStatus: pendingNewReceiptDataUrl || paymentRef ? "For Verification" : "Pending",
+          assignedTechUid: null,
+          assignedTechName: "",
+          createdAt: serverTimestamp()
+        });
+
+        localStorage.setItem("vsmartlock_last_booking_id", bookingId);
+        pendingNewReceiptDataUrl = "";
+        document.getElementById("bookingForm").reset();
+        recalculateEstimate();
+
+        switchCustTab("track");
+        document.getElementById("trackBookingIdInput").value = bookingId;
+        startTrackingBooking(bookingId);
+        notifyCustomer("Booking Submitted!", `Booking ID: ${bookingId}. Naghahanap na ng verified installer.`);
       } catch (err) {
-        errEl.textContent = err.message;
+        errEl.textContent = "Hindi na-submit ang booking: " + err.message;
         errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Booking Now";
       }
     };
 
-    window.clearReceiptSelection = function () {
-      pendingReceiptDataUrl = "";
-      document.getElementById("paymentReceiptFile").value = "";
-      document.getElementById("receiptPreviewImg").src = "";
-      document.getElementById("receiptPreviewBox").classList.add("hidden");
+    window.lookupBookingById = function (e) {
+      e.preventDefault();
+      const raw = document.getElementById("trackBookingIdInput").value.trim().toUpperCase();
+      if (!raw) return;
+      startTrackingBooking(raw);
     };
 
-    window.zoomCurrentReceipt = function () {
-      if (!pendingReceiptDataUrl) return;
-      zoomStaticImage(
-        pendingReceiptDataUrl,
-        "Payment Receipt Screenshot",
-        activePaymentBooking ? `${activePaymentBooking.bookingId} • ${selectedPaymentMethod}` : "Receipt Preview"
-      );
-    };
+    function startTrackingBooking(bookingId) {
+      trackedBookingId = bookingId;
+      lastBookingSnapshot = null;
+      initialChatLoaded = false;
+      seenCustChatIds.clear();
+      localStorage.setItem("vsmartlock_last_booking_id", bookingId);
 
-    window.viewSavedReceiptById = function (bookingId) {
-      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
-      if (!booking || !booking.paymentReceiptUrl) return;
-      zoomStaticImage(
-        booking.paymentReceiptUrl,
-        `Receipt • ${booking.bookingId}`,
-        `${booking.paymentMethod || ""} • Ref: ${booking.paymentRef || ""}`
-      );
-    };
+      const errEl = document.getElementById("trackError");
+      const cardEl = document.getElementById("trackedBookingCard");
+      errEl.classList.add("hidden");
 
-    // --- Customer <-> Technician Chat Logic ---
-    window.openChatModalById = function (bookingId) {
-      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
-      if (booking) openChatModal(booking);
-    };
+      if (unsubTrackedBooking) unsubTrackedBooking();
+      if (unsubTrackedChat) unsubTrackedChat();
 
-    window.openChatModal = function (booking) {
-      if (!auth.currentUser) {
-        openAuthModal("login", false);
-        return;
-      }
-      if (!booking || !booking.bookingId) return;
-      activeChatBooking = booking;
-      const techLabel = booking.assignedTechName
-        ? `Technician Installer: ${booking.assignedTechName}`
-        : "Technician Installer (Waiting / Dispatch)";
-      document.getElementById("chatSubtitle").textContent = `${booking.bookingId} • ${techLabel}`;
-      document.getElementById("chatError").classList.add("hidden");
-      document.getElementById("chatMessageInput").value = "";
-      document.getElementById("chatModal").classList.remove("hidden");
+      unsubTrackedBooking = onSnapshot(doc(db, "bookings", bookingId), (snap) => {
+        if (!snap.exists()) {
+          cardEl.classList.add("hidden");
+          errEl.textContent = `Walang nahanap na booking para sa ID: ${bookingId}`;
+          errEl.classList.remove("hidden");
+          return;
+        }
 
-      if (unsubChatMessages) unsubChatMessages();
-      const q = query(collection(db, "bookings", booking.bookingId, "messages"));
-      unsubChatMessages = onSnapshot(q, (snap) => {
+        const b = snap.data();
+        cardEl.classList.remove("hidden");
+        errEl.classList.add("hidden");
+
+        document.getElementById("trkBookingCode").textContent = b.bookingId || bookingId;
+        document.getElementById("trkServiceTitle").textContent = `${b.serviceType || "SmartLock"} (${b.qty || 1} unit/s)`;
+        document.getElementById("trkStatusBadge").textContent = b.status || "Open";
+        document.getElementById("trkCustName").textContent = `${b.custName || ""} (${b.custPhone || ""})`;
+        document.getElementById("trkJobDate").textContent = b.jobDate || "ASAP";
+        document.getElementById("trkAddress").textContent = b.siteAddress || "";
+        document.getElementById("trkTotal").textContent = peso(b.estTotal || 0);
+        document.getElementById("trkInstaller").textContent = b.assignedTechName
+          ? `${b.assignedTechName} (ID Verified)`
+          : "Naghihintay ng available verified installer...";
+        document.getElementById("trkPayStatus").textContent = b.paymentStatus || "Pending";
+        document.getElementById("trkPayRef").textContent = b.paymentRef || "N/A";
+
+        // Notify customer on live updates
+        if (lastBookingSnapshot) {
+          if (lastBookingSnapshot.status !== b.status) {
+            notifyCustomer(
+              `Booking ${b.status}!`,
+              b.assignedTechName
+                ? `Tinanggap na ni ${b.assignedTechName} ang booking ${bookingId}.`
+                : `Ang status ng ${bookingId} ay ${b.status} na.`,
+              `status-${bookingId}`
+            );
+          }
+          if (lastBookingSnapshot.paymentStatus !== b.paymentStatus && b.paymentStatus === "Verified") {
+            notifyCustomer(
+              "Payment Verified!",
+              `Kumpirmado na ang bayad para sa booking ${bookingId}.`,
+              `pay-${bookingId}`
+            );
+          }
+        }
+        lastBookingSnapshot = { ...b };
+      });
+
+      const chatRef = query(collection(db, "bookings", bookingId, "messages"));
+      unsubTrackedChat = onSnapshot(chatRef, (snap) => {
         const msgs = [];
-        snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+        snap.forEach(d => {
+          msgs.push({ id: d.id, ...d.data() });
+          if (!seenCustChatIds.has(d.id)) {
+            seenCustChatIds.add(d.id);
+            const m = d.data();
+            if (initialChatLoaded && m.senderRole !== "customer") {
+              notifyCustomer(
+                `Mensahe mula kay ${m.senderName || "Installer"}`,
+                m.text || "May bagong chat message.",
+                `chat-${bookingId}`
+              );
+            }
+          }
+        });
+        initialChatLoaded = true;
+
         msgs.sort((a, b) => {
           const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
           const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
           return ta - tb;
         });
 
-        const box = document.getElementById("chatMessagesBox");
+        const box = document.getElementById("custChatMessages");
         if (msgs.length === 0) {
-          box.innerHTML = `<div class="text-center text-slate-400 py-8">Wala pang mensahe sa booking na ito. Mag-message sa iyong technician installer sa ibaba.</div>`;
+          box.innerHTML = `<p class="text-center text-slate-400 py-4">Wala pang mensahe. Mag-chat sa installer sa ibaba.</p>`;
           return;
         }
 
         box.innerHTML = msgs.map(m => {
-          const isMine = m.senderRole === "customer" || m.senderUid === auth.currentUser.uid;
-          const senderTag = isMine ? "You (Customer)" : (m.senderName || "Technician Installer");
+          const isCust = m.senderRole === "customer";
+          const label = isCust ? "You" : `${m.senderName || "Installer"} (Verified Tech)`;
           return `
-            <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
-              <div class="text-[10px] font-bold text-slate-400 mb-0.5">${escapeHtml(senderTag)}</div>
-              <div class="max-w-[80%] px-3.5 py-2 rounded-2xl ${isMine ? 'bg-sky-600 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-sm'}">
+            <div class="flex flex-col ${isCust ? "items-end" : "items-start"}">
+              <div class="text-[10px] font-bold text-slate-400 mb-0.5">${escapeHtml(label)}</div>
+              <div class="max-w-[80%] px-3.5 py-2 rounded-2xl ${isCust ? "bg-amber-500 text-slate-950 font-semibold rounded-br-sm" : "bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-sm"}">
                 ${escapeHtml(m.text || "")}
               </div>
             </div>
@@ -848,961 +595,61 @@
         }).join("");
         box.scrollTop = box.scrollHeight;
       });
-    };
+    }
 
-    window.closeChatModal = function () {
-      if (unsubChatMessages) {
-        unsubChatMessages();
-        unsubChatMessages = null;
+    window.uploadReceiptForTrackedBooking = async function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !trackedBookingId) return;
+
+      try {
+        const dataUrl = await compressImageFile(file);
+        const method = document.getElementById("trkPayMethodInput").value;
+        const refNo = document.getElementById("trkPayRefInput").value.trim();
+
+        await updateDoc(doc(db, "bookings", trackedBookingId), {
+          paymentMethod: method,
+          paymentRef: refNo,
+          paymentReceiptUrl: dataUrl
+        });
+
+        showCustomerToast("Receipt Uploaded", "Naipadala na ang payment receipt para sa verification.");
+      } catch (err) {
+        alert("Hindi na-upload ang receipt: " + err.message);
+      } finally {
+        e.target.value = "";
       }
-      activeChatBooking = null;
-      document.getElementById("chatModal").classList.add("hidden");
     };
 
-    window.sendChatMessage = async function (e) {
+    window.sendCustomerChatMessage = async function (e) {
       e.preventDefault();
-      if (!auth.currentUser || !activeChatBooking) return;
-      const input = document.getElementById("chatMessageInput");
-      const btn = document.getElementById("chatSendBtn");
-      const errEl = document.getElementById("chatError");
+      if (!trackedBookingId) return;
+      const input = document.getElementById("custChatInput");
+      const btn = document.getElementById("custChatSendBtn");
       const text = input.value.trim();
       if (!text) return;
 
-      errEl.classList.add("hidden");
       btn.disabled = true;
       try {
-        const senderName = (currentUserProfile && currentUserProfile.fullName) || auth.currentUser.displayName || auth.currentUser.email || "Customer";
-        await addDoc(collection(db, "bookings", activeChatBooking.bookingId, "messages"), {
+        const senderName = (lastBookingSnapshot && lastBookingSnapshot.custName) || "Customer";
+        await addDoc(collection(db, "bookings", trackedBookingId, "messages"), {
           text,
-          senderUid: auth.currentUser.uid,
           senderName,
           senderRole: "customer",
           createdAt: serverTimestamp()
         });
         input.value = "";
       } catch (err) {
-        errEl.textContent = "Hindi naipadala ang mensahe: " + err.message;
-        errEl.classList.remove("hidden");
+        alert("Hindi naipadala ang mensahe: " + err.message);
       } finally {
         btn.disabled = false;
       }
     };
 
-    // --- After-Installation Payment Logic (GCash & BDO Bank Transfer Only + Receipt Upload) ---
-    window.openPaymentModalById = function (bookingId) {
-      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
-      if (booking) openPaymentModal(booking);
-    };
-
-    window.openPaymentModal = function (booking) {
-      if (!booking || !booking.bookingId) return;
-      activePaymentBooking = booking;
-      document.getElementById("paymentSubtitle").textContent = `${booking.bookingId} • GCash or BDO Bank Transfer Only`;
-      document.getElementById("paymentBookingLabel").textContent = `${booking.serviceLabel || booking.modelName || ""} (${booking.qty || 1}x)`;
-      document.getElementById("paymentAmountDue").textContent = "₱" + Math.round(booking.estTotal || 0).toLocaleString("en-PH");
-      document.getElementById("paymentRefInput").value = booking.paymentRef || "";
-      document.getElementById("paymentReceiptFile").value = "";
-      document.getElementById("paymentError").classList.add("hidden");
-
-      if (booking.paymentReceiptUrl) {
-        pendingReceiptDataUrl = booking.paymentReceiptUrl;
-        document.getElementById("receiptPreviewImg").src = booking.paymentReceiptUrl;
-        document.getElementById("receiptFileName").textContent = "Uploaded Receipt Screenshot";
-        document.getElementById("receiptPreviewBox").classList.remove("hidden");
-      } else {
-        clearReceiptSelection();
-      }
-
-      const statusNote = document.getElementById("paymentStatusNote");
-      if (booking.paymentStatus) {
-        statusNote.textContent = `Current Payment Status: ${booking.paymentStatus} (${booking.paymentMethod || ""} • Ref: ${booking.paymentRef || ""})`;
-      } else {
-        statusNote.textContent = "Magbayad via GCash o BDO Bank Transfer pagkatapos ng installation, ilagay ang reference number, at i-upload ang screenshot ng resibo.";
-      }
-
-      selectPaymentMethod(booking.paymentMethod === "BDO_BANK_TRANSFER" ? "BDO_BANK_TRANSFER" : "GCASH");
-      document.getElementById("paymentModal").classList.remove("hidden");
-    };
-
-    window.closePaymentModal = function () {
-      activePaymentBooking = null;
-      document.getElementById("paymentModal").classList.add("hidden");
-    };
-
-    window.selectPaymentMethod = function (method) {
-      selectedPaymentMethod = method === "BDO_BANK_TRANSFER" ? "BDO_BANK_TRANSFER" : "GCASH";
-      const gcashTab = document.getElementById("payTabGcash");
-      const bdoTab = document.getElementById("payTabBdo");
-      const gcashPanel = document.getElementById("gcashPaymentPanel");
-      const bdoPanel = document.getElementById("bdoPaymentPanel");
-
-      if (selectedPaymentMethod === "BDO_BANK_TRANSFER") {
-        bdoTab.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition";
-        gcashTab.className = "p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition";
-        bdoPanel.classList.remove("hidden");
-        gcashPanel.classList.add("hidden");
-      } else {
-        gcashTab.className = "p-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-left transition";
-        bdoTab.className = "p-3 rounded-xl border-2 border-slate-200 bg-white text-left hover:border-slate-300 transition";
-        gcashPanel.classList.remove("hidden");
-        bdoPanel.classList.add("hidden");
-      }
-    };
-
-    window.submitPaymentProof = async function (e) {
-      e.preventDefault();
-      if (!activePaymentBooking) return;
-      const refInput = document.getElementById("paymentRefInput");
-      const btn = document.getElementById("submitPaymentBtn");
-      const errEl = document.getElementById("paymentError");
-      const paymentRef = refInput.value.trim();
-
-      if (!paymentRef) return;
-      if (!pendingReceiptDataUrl) {
-        errEl.textContent = "Paki-upload muna ang screenshot ng iyong GCash o BDO payment receipt.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      errEl.classList.add("hidden");
-      btn.disabled = true;
-      btn.textContent = "Uploading & Saving...";
-
-      try {
-        await updateDoc(doc(db, "bookings", activePaymentBooking.bookingId), {
-          paymentMethod: selectedPaymentMethod,
-          paymentRef,
-          paymentReceiptUrl: pendingReceiptDataUrl,
-          paymentStatus: "Submitted - Pending Verification",
-          paymentPaidAt: serverTimestamp()
-        });
-        closePaymentModal();
-      } catch (err) {
-        errEl.textContent = "Hindi na-save ang payment receipt: " + err.message;
-        errEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Submit Payment & Receipt";
-      }
-    };
-
-    window.zoomStaticImage = function (src, title, subtitle) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalSubtitle").textContent = subtitle;
-      document.getElementById("modalImg").src = src;
-      document.getElementById("modalImg").alt = title;
-      document.getElementById("imageModal").classList.remove("hidden");
-    };
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // Auto-load last booking ID from device if available
+    const savedId = localStorage.getItem("vsmartlock_last_booking_id");
+    if (savedId) {
+      document.getElementById("trackBookingIdInput").value = savedId;
     }
-
-    // --- Cancellation Fee & Schedule Evaluation Helper ---
-    function parseScheduledDateTime(jobDate, jobTime) {
-      if (!jobDate) return null;
-      const [y, m, d] = jobDate.split("-").map(Number);
-      if (!y || !m || !d) return null;
-      let hours = 9;
-      let minutes = 0;
-      if (jobTime) {
-        const match = jobTime.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-        if (match) {
-          hours = parseInt(match[1], 10);
-          minutes = parseInt(match[2], 10);
-          const mer = match[3].toUpperCase();
-          if (mer === "PM" && hours !== 12) hours += 12;
-          if (mer === "AM" && hours === 12) hours = 0;
-        }
-      }
-      return new Date(y, m - 1, d, hours, minutes, 0, 0);
-    }
-
-    function evaluateCancellationPolicy(booking) {
-      if (!booking) return { fee: 0, isFree: true, reason: "" };
-      const status = booking.status || "Open";
-      const isAccepted = status === "Accepted";
-      const schedDt = parseScheduledDateTime(booking.jobDate, booking.jobTime);
-      const fourHoursMs = 4 * 60 * 60 * 1000;
-      const withinFourHours = schedDt ? (schedDt.getTime() - Date.now() < fourHoursMs) : false;
-
-      if (!isAccepted && !withinFourHours) {
-        return {
-          fee: 0,
-          isFree: true,
-          reason: "Libre ang cancellation (₱0) dahil wala pang technician na nag-accept at mahigit 4 hours pa bago ang iyong schedule."
-        };
-      }
-
-      const reasons = [];
-      if (isAccepted) reasons.push("may technician nang nag-accept ng booking");
-      if (withinFourHours) reasons.push("mas mababa na sa 4 hours bago ang nakatakdang schedule");
-      return {
-        fee: 300,
-        isFree: false,
-        reason: `May ₱300 cancellation charge dahil ${reasons.join(" at ")}.`
-      };
-    }
-
-    window.openCancelModalById = function (bookingId) {
-      const booking = customerBookingsMap[bookingId] || window.activeConfirmationBooking;
-      if (booking) openCancelModal(booking);
-    };
-
-    window.openCancelModal = function (booking) {
-      if (!booking || booking.status === "Completed" || booking.status === "Cancelled") return;
-      bookingPendingCancel = booking;
-      const evalResult = evaluateCancellationPolicy(booking);
-
-      document.getElementById("cancelModalBookingId").textContent = `${booking.bookingId} • ${booking.serviceLabel || booking.modelName || ""}`;
-      document.getElementById("cancelReasonInput").value = "";
-      document.getElementById("cancelError").classList.add("hidden");
-
-      const banner = document.getElementById("cancelFeeBanner");
-      if (evalResult.isFree) {
-        banner.className = "p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs space-y-1";
-        banner.innerHTML = `
-          <div class="font-extrabold text-sm">Cancellation Fee: ₱0 (FREE Cancellation)</div>
-          <div>${evalResult.reason}</div>
-        `;
-      } else {
-        banner.className = "p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs space-y-1";
-        banner.innerHTML = `
-          <div class="font-extrabold text-sm">Cancellation Fee: ₱300</div>
-          <div>${evalResult.reason}</div>
-        `;
-      }
-
-      document.getElementById("cancelModal").classList.remove("hidden");
-    };
-
-    window.closeCancelModal = function () {
-      bookingPendingCancel = null;
-      document.getElementById("cancelModal").classList.add("hidden");
-    };
-
-    window.confirmBookingCancellation = async function () {
-      if (!bookingPendingCancel) return;
-      const btn = document.getElementById("confirmCancelBtn");
-      const errEl = document.getElementById("cancelError");
-      errEl.classList.add("hidden");
-
-      const evalResult = evaluateCancellationPolicy(bookingPendingCancel);
-      const cancelReason = document.getElementById("cancelReasonInput").value.trim();
-
-      btn.disabled = true;
-      btn.textContent = "Cancelling...";
-
-      try {
-        await updateDoc(doc(db, "bookings", bookingPendingCancel.bookingId), {
-          status: "Cancelled",
-          cancellationFee: evalResult.fee,
-          cancellationReason: cancelReason,
-          cancelledBy: "customer",
-          cancelledAt: serverTimestamp()
-        });
-        closeCancelModal();
-      } catch (err) {
-        errEl.textContent = "Hindi ma-cancel ang booking: " + err.message;
-        errEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Confirm Cancellation";
-      }
-    };
-
-    // --- Auth Modal & Tab Helpers ---
-    window.openAuthModal = function (tab = "login", fromSubmit = false) {
-      clearAuthMessages();
-      switchAuthTab(tab);
-      const notice = document.getElementById("authPendingNotice");
-      if (fromSubmit) {
-        notice.classList.remove("hidden");
-      } else {
-        notice.classList.add("hidden");
-      }
-      document.getElementById("authModal").classList.remove("hidden");
-    };
-
-    window.closeAuthModal = function () {
-      pendingBookingSubmit = false;
-      document.getElementById("authPendingNotice").classList.add("hidden");
-      document.getElementById("authModal").classList.add("hidden");
-    };
-
-    window.switchAuthTab = function (tab) {
-      clearAuthMessages();
-      const loginForm = document.getElementById("loginForm");
-      const registerForm = document.getElementById("registerForm");
-      const tabLoginBtn = document.getElementById("tabLoginBtn");
-      const tabRegisterBtn = document.getElementById("tabRegisterBtn");
-      const title = document.getElementById("authModalTitle");
-
-      if (tab === "register") {
-        loginForm.classList.add("hidden");
-        registerForm.classList.remove("hidden");
-        tabRegisterBtn.className = "py-2.5 border-b-2 border-amber-500 text-slate-950 bg-white";
-        tabLoginBtn.className = "py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800";
-        title.textContent = "Create Customer Account";
-      } else {
-        registerForm.classList.add("hidden");
-        loginForm.classList.remove("hidden");
-        tabLoginBtn.className = "py-2.5 border-b-2 border-amber-500 text-slate-950 bg-white";
-        tabRegisterBtn.className = "py-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800";
-        title.textContent = "Customer Portal Login";
-      }
-    };
-
-    function clearAuthMessages() {
-      const err = document.getElementById("authError");
-      const info = document.getElementById("authInfo");
-      err.classList.add("hidden");
-      info.classList.add("hidden");
-      err.textContent = "";
-      info.textContent = "";
-    }
-
-    function showAuthError(msg) {
-      const err = document.getElementById("authError");
-      err.textContent = msg;
-      err.classList.remove("hidden");
-    }
-
-    function showAuthInfo(msg) {
-      const info = document.getElementById("authInfo");
-      info.textContent = msg;
-      info.classList.remove("hidden");
-    }
-
-    window.handleCustomerLogin = async function (e) {
-      e.preventDefault();
-      clearAuthMessages();
-      const btn = document.getElementById("loginSubmitBtn");
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const shouldContinueBooking = pendingBookingSubmit;
-
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        document.getElementById("authPendingNotice").classList.add("hidden");
-        document.getElementById("authModal").classList.add("hidden");
-        if (shouldContinueBooking) {
-          pendingBookingSubmit = false;
-          await executeBookingSubmission();
-        }
-      } catch (err) {
-        showAuthError("Login failed: " + err.message.replace("Firebase: ", ""));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Sign In to Portal";
-      }
-    };
-
-    window.handleCustomerRegister = async function (e) {
-      e.preventDefault();
-      clearAuthMessages();
-      const btn = document.getElementById("regSubmitBtn");
-      const fullName = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim();
-      const password = document.getElementById("regPassword").value;
-      const shouldContinueBooking = pendingBookingSubmit;
-
-      btn.disabled = true;
-      btn.textContent = "Creating account...";
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(cred.user, { displayName: fullName });
-        await setDoc(doc(db, "customers", cred.user.uid), {
-          uid: cred.user.uid,
-          fullName,
-          email,
-          role: "customer",
-          createdAt: serverTimestamp()
-        });
-        document.getElementById("authPendingNotice").classList.add("hidden");
-        document.getElementById("authModal").classList.add("hidden");
-        if (shouldContinueBooking) {
-          pendingBookingSubmit = false;
-          await executeBookingSubmission();
-        }
-      } catch (err) {
-        showAuthError("Registration failed: " + err.message.replace("Firebase: ", ""));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Create Customer Account";
-      }
-    };
-
-    window.handleForgotPassword = async function () {
-      clearAuthMessages();
-      const email = document.getElementById("loginEmail").value.trim();
-      if (!email) {
-        showAuthError("Ilagay muna ang Email Address mo sa taas bago i-click ang Forgot password.");
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showAuthInfo("Password reset link sent to " + email + ". Check your inbox or spam folder.");
-      } catch (err) {
-        showAuthError("Could not send reset email: " + err.message.replace("Firebase: ", ""));
-      }
-    };
-
-    window.logoutCustomer = async function () {
-      await signOut(auth);
-      toggleMyBookings(false);
-    };
-
-    window.toggleMyBookings = function (forceState) {
-      const sec = document.getElementById("myBookingsSection");
-      if (typeof forceState === "boolean") {
-        sec.classList.toggle("hidden", !forceState);
-      } else {
-        sec.classList.toggle("hidden");
-      }
-      if (!sec.classList.contains("hidden")) {
-        sec.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    };
-
-    function subscribeCustomerBookings(uid) {
-      if (unsubCustomerBookings) unsubCustomerBookings();
-      const q = query(collection(db, "bookings"), where("customerUid", "==", uid));
-      unsubCustomerBookings = onSnapshot(q, (snapshot) => {
-        const items = [];
-        customerBookingsMap = {};
-        snapshot.forEach(d => {
-          const data = d.data();
-          items.push(data);
-          if (data.bookingId) customerBookingsMap[data.bookingId] = data;
-        });
-        items.sort((a, b) => (b.bookingId || "").localeCompare(a.bookingId || ""));
-
-        document.getElementById("myBookingsCount").textContent = items.length;
-        const listEl = document.getElementById("myBookingsList");
-
-        if (items.length === 0) {
-          listEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">Wala ka pang naka-link na booking sa account na ito. Punan ang form sa ibaba para mag-book.</div>`;
-          return;
-        }
-
-        listEl.innerHTML = items.map(b => {
-          const isAccepted = b.status === "Accepted";
-          const isCompleted = b.status === "Completed";
-          const isCancelled = b.status === "Cancelled";
-          const evalCancel = evaluateCancellationPolicy(b);
-
-          let statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">Open • Waiting for Tech</span>`;
-          if (isCompleted) {
-            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold">Completed</span>`;
-          } else if (isAccepted) {
-            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Accepted by Technician</span>`;
-          } else if (isCancelled) {
-            const feeTxt = (b.cancellationFee || 0) > 0 ? ` • Fee: ₱${b.cancellationFee}` : " • Free Cancel";
-            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">Cancelled${feeTxt}</span>`;
-          }
-
-          const payBadge = b.paymentStatus
-            ? `<div class="text-[10px] font-extrabold text-emerald-700 mt-0.5">Payment: ${escapeHtml(b.paymentMethod || "")} • ${escapeHtml(b.paymentStatus)}</div>`
-            : `<div class="text-[10px] text-slate-400 mt-0.5">Payment: After Installation (GCash / BDO)</div>`;
-
-          const viewReceiptBtnHtml = b.paymentReceiptUrl
-            ? `<button type="button" onclick="viewSavedReceiptById('${b.bookingId}')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-amber-400 text-[11px] font-extrabold transition">
-                View Receipt
-               </button>`
-            : "";
-
-          const chatBtnHtml = !isCancelled
-            ? `<button type="button" onclick="openChatModalById('${b.bookingId}')" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold transition">
-                Chat Tech
-               </button>`
-            : "";
-
-          const payBtnHtml = !isCancelled
-            ? `<button type="button" onclick="openPaymentModalById('${b.bookingId}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition">
-                Pay (GCash/BDO)
-               </button>`
-            : "";
-
-          const cancelActionHtml = (!isCompleted && !isCancelled)
-            ? `<button type="button" onclick="openCancelModalById('${b.bookingId}')" class="px-3 py-1 rounded-lg ${evalCancel.isFree ? 'bg-slate-200 hover:bg-rose-600 text-slate-800 hover:text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'} text-[11px] font-extrabold transition">
-                ${evalCancel.isFree ? 'Cancel (Free)' : 'Cancel (₱300 Fee)'}
-               </button>`
-            : "";
-
-          return `
-            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="space-y-1 text-xs">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-extrabold text-slate-900">${b.bookingId || ""}</span>
-                  ${statusBadge}
-                </div>
-                <div class="font-bold text-slate-800">${b.serviceLabel || b.modelName || ""} (${b.qty || 1}x)</div>
-                <div class="text-slate-600">Schedule: <strong>${b.jobDate || ""} ${b.jobTime ? "@ " + b.jobTime : ""}</strong> &bull; ${b.siteAddress || ""}</div>
-                <div class="text-slate-600">Technician: <strong>${b.assignedTechName || (isCancelled ? "Cancelled" : "Naghahanap ng available technician...")}</strong></div>
-                ${payBadge}
-              </div>
-              <div class="text-left sm:text-right shrink-0 space-y-1.5">
-                <div>
-                  <div class="text-[11px] text-slate-500">Estimated Total</div>
-                  <div class="text-base font-extrabold text-slate-950">₱${Math.round(b.estTotal || 0).toLocaleString("en-PH")}</div>
-                </div>
-                <div class="flex flex-wrap sm:justify-end gap-1.5">
-                  ${chatBtnHtml}
-                  ${payBtnHtml}
-                  ${viewReceiptBtnHtml}
-                  ${cancelActionHtml}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      });
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      const guestControls = document.getElementById("guestAuthControls");
-      const userControls = document.getElementById("userAuthControls");
-      const banner = document.getElementById("loggedInBanner");
-      const guestTag = document.getElementById("guestPromptTag");
-      const confHistBtn = document.getElementById("confViewHistoryBtn");
-      const submitBtn = document.getElementById("submitBtn");
-
-      if (user) {
-        guestControls.classList.add("hidden");
-        userControls.classList.remove("hidden");
-        banner.classList.remove("hidden");
-        guestTag.classList.add("hidden");
-        confHistBtn.classList.remove("hidden");
-        submitBtn.textContent = "Confirm & Submit Booking";
-        document.getElementById("headerUserEmail").textContent = user.email || "";
-
-        try {
-          const profSnap = await getDoc(doc(db, "customers", user.uid));
-          currentUserProfile = profSnap.exists() ? profSnap.data() : null;
-        } catch (_) {
-          currentUserProfile = null;
-        }
-
-        const displayName = (currentUserProfile && currentUserProfile.fullName) || user.displayName || user.email;
-        document.getElementById("bannerUserName").textContent = displayName;
-
-        const nameInput = document.getElementById("custName");
-        if (!nameInput.value && displayName && !displayName.includes("@")) {
-          nameInput.value = displayName;
-        }
-
-        subscribeCustomerBookings(user.uid);
-      } else {
-        currentUserProfile = null;
-        customerBookingsMap = {};
-        if (unsubCustomerBookings) unsubCustomerBookings();
-        guestControls.classList.remove("hidden");
-        userControls.classList.add("hidden");
-        banner.classList.add("hidden");
-        guestTag.classList.remove("hidden");
-        confHistBtn.classList.add("hidden");
-        submitBtn.textContent = "Sign In / Register to Confirm Booking";
-        document.getElementById("myBookingsSection").classList.add("hidden");
-      }
-    });
-
-    // --- Hotline Copy Helper ---
-    window.copyHotline = function (num) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(num).catch(() => {});
-      }
-      const toast = document.getElementById("copyToast");
-      if (toast) {
-        toast.classList.remove("hidden");
-        setTimeout(() => toast.classList.add("hidden"), 2500);
-      }
-    };
-
-    function getSelectedModel() {
-      return SMARTLOCK_MODELS.find(m => m.id === selectedModelId) || SMARTLOCK_MODELS[0];
-    }
-
-    function getTipAmount() {
-      return Math.max(0, parseFloat(document.getElementById("tipAmount").value) || 0);
-    }
-
-    window.setTip = function (amount) {
-      document.getElementById("tipAmount").value = amount;
-      updateEstimate();
-    };
-
-    function getAddonsSummary() {
-      const gwQty = Math.max(0, parseInt(document.getElementById("addonGatewayQty").value, 10) || 0);
-      const batQty = Math.max(0, parseInt(document.getElementById("addonBatteryQty").value, 10) || 0);
-      const cardQty = Math.max(0, parseInt(document.getElementById("addonRfidCardQty").value, 10) || 0);
-      const plainQty = Math.max(0, parseInt(document.getElementById("addonRfidPlainQty").value, 10) || 0);
-
-      const gwTotal = gwQty * 1200;
-      const batTotal = batQty * 500;
-      const cardTotal = cardQty * 100;
-      const plainTotal = plainQty * 50;
-      const addonFee = gwTotal + batTotal + cardTotal + plainTotal;
-
-      const parts = [];
-      if (gwQty > 0) parts.push(`Gateway device x${gwQty} (₱${gwTotal.toLocaleString("en-PH")})`);
-      if (batQty > 0) parts.push(`4pcs alkaline battery x${batQty} (₱${batTotal.toLocaleString("en-PH")})`);
-      if (cardQty > 0) parts.push(`RFID key card x${cardQty} (₱${cardTotal.toLocaleString("en-PH")})`);
-      if (plainQty > 0) parts.push(`RFID key plain white x${plainQty} (₱${plainTotal.toLocaleString("en-PH")})`);
-
-      return { addonFee, text: parts.join(", ") || "None" };
-    }
-
-    window.openImageModal = function (e, id) {
-      e.stopPropagation();
-      const model = SMARTLOCK_MODELS.find(m => m.id === id);
-      if (!model) return;
-      document.getElementById("modalTitle").textContent = model.name;
-      document.getElementById("modalSubtitle").textContent = `₱${model.installPrice.toLocaleString("en-PH")} • FREE Installation Included`;
-      document.getElementById("modalImg").src = model.image;
-      document.getElementById("modalImg").alt = model.name;
-      document.getElementById("imageModal").classList.remove("hidden");
-    };
-
-    window.closeImageModal = function () {
-      document.getElementById("imageModal").classList.add("hidden");
-    };
-
-    window.toggleServiceMode = function () {
-      const svc = document.getElementById("kindOfService").value;
-      const catalogSec = document.getElementById("catalogSection");
-      if (svc === "BUY_UNIT_FREE_INSTALL") {
-        catalogSec.classList.remove("hidden");
-      } else {
-        catalogSec.classList.add("hidden");
-      }
-    };
-
-    window.selectModel = function (id) {
-      selectedModelId = id;
-      renderModels();
-      updateEstimate();
-    };
-
-    window.renderModels = function () {
-      const grid = document.getElementById("modelGrid");
-      const badge = document.getElementById("selectedModelBadge");
-      const currentModel = getSelectedModel();
-      badge.textContent = `${currentModel.name} • ₱${currentModel.installPrice.toLocaleString("en-PH")} (FREE Installation)`;
-
-      grid.innerHTML = SMARTLOCK_MODELS.map(m => {
-        const active = m.id === selectedModelId;
-        return `
-          <div onclick="selectModel('${m.id}')" role="button" tabindex="0" class="cursor-pointer text-left rounded-xl border-2 overflow-hidden flex flex-col justify-between transition ${active ? 'border-amber-500 bg-amber-50/40 shadow-md' : 'border-slate-200 bg-white hover:border-slate-300'}">
-            <div>
-              <div class="relative w-full h-36 bg-slate-100 border-b border-slate-200 overflow-hidden group">
-                <img
-                  src="${m.image}"
-                  alt="${m.name}"
-                  loading="lazy"
-                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300"
-                />
-                <div class="hidden w-full h-full flex flex-col items-center justify-center text-slate-400 text-xs font-bold p-3 text-center bg-slate-100">
-                  <span>${m.name}</span>
-                  <span class="text-[10px] font-normal mt-0.5">Upload ${m.image}</span>
-                </div>
-                <button type="button" onclick="openImageModal(event, '${m.id}')" class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-900/80 hover:bg-slate-900 text-white text-[10px] font-bold">
-                  View Spec Sheet
-                </button>
-              </div>
-              <div class="p-3.5 pb-2">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="text-sm font-extrabold text-slate-900">${m.name}</div>
-                    <div class="text-[11px] font-semibold text-slate-500">${m.subtitle}</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-extrabold whitespace-nowrap">₱${m.installPrice.toLocaleString("en-PH")}</span>
-                </div>
-                <div class="text-[11px] text-slate-500 mt-2 leading-snug">${m.features}</div>
-              </div>
-            </div>
-            <div class="px-3.5 pb-3 pt-1 flex items-center justify-between">
-              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wide">FREE Installation</span>
-              <span class="text-[11px] font-extrabold ${active ? 'text-amber-700' : 'text-slate-400'}">${active ? '✓ Selected' : 'Select'}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    };
-
-    window.updateEstimate = function () {
-      const svcSelect = document.getElementById("kindOfService");
-      const svc = svcSelect.value;
-      const doorSelect = document.getElementById("kindOfDoor");
-      const doorFee = parseFloat(doorSelect.value) || 0;
-      const doorLabel = doorSelect.options[doorSelect.selectedIndex].dataset.label;
-      const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
-      const dist = parseFloat(document.getElementById("distanceFee").value) || 0;
-      const tip = getTipAmount();
-      const addons = getAddonsSummary();
-
-      let baseSubtotal = 0;
-      let summaryLabel = "";
-
-      if (svc === "BUY_UNIT_FREE_INSTALL") {
-        const model = getSelectedModel();
-        baseSubtotal = (model.installPrice + doorFee) * qty;
-        summaryLabel = `${model.name} (${doorLabel}) x${qty}`;
-      } else {
-        const svcPrice = parseFloat(svcSelect.options[svcSelect.selectedIndex].dataset.price) || 0;
-        const svcLabel = svcSelect.options[svcSelect.selectedIndex].dataset.label;
-        baseSubtotal = (svcPrice + doorFee) * qty;
-        summaryLabel = `${svcLabel} + ${doorLabel} x${qty}`;
-      }
-
-      const total = baseSubtotal + addons.addonFee + dist + tip;
-      const addonPart = addons.addonFee > 0 ? ` + Add-ons ₱${addons.addonFee.toLocaleString("en-PH")}` : "";
-      const tipPart = tip > 0 ? ` + Tip ₱${tip.toLocaleString("en-PH")}` : "";
-      document.getElementById("estBreakdown").textContent = `${summaryLabel}${addonPart} + Transport ₱${dist.toLocaleString("en-PH")}${tipPart}`;
-      document.getElementById("estTotal").textContent = "₱" + Math.round(total).toLocaleString("en-PH");
-    };
-
-    window.submitBooking = async function (e) {
-      e.preventDefault();
-      const errEl = document.getElementById("bookingError");
-      errEl.classList.add("hidden");
-
-      if (!auth.currentUser) {
-        pendingBookingSubmit = true;
-        const enteredName = document.getElementById("custName").value.trim();
-        if (enteredName && !document.getElementById("regName").value) {
-          document.getElementById("regName").value = enteredName;
-        }
-        openAuthModal("register", true);
-        return;
-      }
-
-      await executeBookingSubmission();
-    };
-
-    async function executeBookingSubmission() {
-      const user = auth.currentUser;
-      if (!user) return;
-
-      const btn = document.getElementById("submitBtn");
-      const errEl = document.getElementById("bookingError");
-      errEl.classList.add("hidden");
-
-      const svcSelect = document.getElementById("kindOfService");
-      const svc = svcSelect.value;
-      const svcPrice = parseFloat(svcSelect.options[svcSelect.selectedIndex].dataset.price) || 0;
-      const svcLabel = svcSelect.options[svcSelect.selectedIndex].dataset.label;
-
-      const doorSelect = document.getElementById("kindOfDoor");
-      const doorFeePerUnit = parseFloat(doorSelect.value) || 0;
-      const doorLabel = doorSelect.options[doorSelect.selectedIndex].dataset.label;
-
-      const qty = parseInt(document.getElementById("unitQty").value, 10) || 1;
-      const distanceFee = parseFloat(document.getElementById("distanceFee").value) || 0;
-      const tipFee = getTipAmount();
-      const addons = getAddonsSummary();
-      const totalDoorFee = doorFeePerUnit * qty;
-
-      const custName = document.getElementById("custName").value.trim() || user.displayName || "Customer";
-      const custPhone = document.getElementById("custPhone").value.trim();
-      const siteAddress = document.getElementById("siteAddress").value.trim();
-      const jobDate = document.getElementById("jobDate").value;
-      const jobTime = document.getElementById("jobTime").value;
-      const jobNotes = document.getElementById("jobNotes").value.trim();
-
-      let payloadData = {};
-      let estTotal = 0;
-
-      if (svc === "BUY_UNIT_FREE_INSTALL") {
-        const model = getSelectedModel();
-        estTotal = ((model.installPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee + tipFee;
-        payloadData = {
-          modelId: model.id,
-          modelName: model.name,
-          kindOfService: svcLabel,
-          kindOfDoor: doorLabel,
-          doorFee: totalDoorFee,
-          packageMode: "BUY_UNIT_FREE_INSTALL",
-          serviceType: "SmartLock + FREE Installation",
-          serviceLabel: `${model.name} (${doorLabel})`,
-          unitPrice: model.installPrice,
-          grossServiceRate: model.installRate,
-          adminFeePercent: 0,
-          adminFee: 0,
-          rate: model.installRate,
-          estTotal,
-          jobNotes: [model.features, `Time: ${jobTime}`, `Door: ${doorLabel}`, `Add-ons: ${addons.text}`, tipFee > 0 ? `Tip: ₱${tipFee}` : "", jobNotes].filter(Boolean).join(" | ")
-        };
-      } else {
-        const grossServiceRate = svcPrice;
-        const adminFee = Math.round(grossServiceRate * 0.20);
-        const netTechRate = grossServiceRate - adminFee;
-        estTotal = ((svcPrice + doorFeePerUnit) * qty) + addons.addonFee + distanceFee + tipFee;
-        payloadData = {
-          modelId: svc.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-          modelName: svcLabel,
-          kindOfService: svcLabel,
-          kindOfDoor: doorLabel,
-          doorFee: totalDoorFee,
-          packageMode: svc,
-          serviceType: svcLabel,
-          serviceLabel: `${svcLabel} (${doorLabel})`,
-          unitPrice: svcPrice,
-          grossServiceRate,
-          adminFeePercent: 20,
-          adminFee,
-          rate: netTechRate,
-          estTotal,
-          jobNotes: [`Time: ${jobTime}`, `Door: ${doorLabel}`, `Add-ons: ${addons.text}`, tipFee > 0 ? `Tip: ₱${tipFee}` : "", jobNotes].filter(Boolean).join(" | ")
-        };
-      }
-
-      const bookingId = "BK-" + Date.now().toString().slice(-5);
-
-      btn.disabled = true;
-      btn.textContent = "Sending Booking...";
-
-      try {
-        const bookingRecord = {
-          bookingId,
-          ...payloadData,
-          qty,
-          distanceFee,
-          tipFee,
-          addonFee: addons.addonFee,
-          addonsSummary: addons.text,
-          custName,
-          custPhone,
-          customerEmail: user.email || "",
-          customerUid: user.uid,
-          siteAddress,
-          jobDate,
-          jobTime,
-          status: "Open",
-          assignedTechUid: null,
-          assignedTechName: "",
-          createdAt: serverTimestamp()
-        };
-
-        await setDoc(doc(db, "bookings", bookingId), bookingRecord);
-        window.activeConfirmationBooking = bookingRecord;
-
-        document.getElementById("bookingCard").classList.add("hidden");
-        document.getElementById("confirmationCard").classList.remove("hidden");
-        document.getElementById("confBookingId").textContent = bookingId;
-        document.getElementById("confService").textContent = `${payloadData.serviceLabel} (${qty}x)`;
-        document.getElementById("confExtras").textContent = `Door: ${doorLabel} • Add-ons: ${addons.text} • Tip: ₱${tipFee.toLocaleString("en-PH")}`;
-        document.getElementById("confSchedule").textContent = `${jobDate} @ ${jobTime} • ${siteAddress}`;
-        document.getElementById("confTotal").textContent = "₱" + Math.round(estTotal).toLocaleString("en-PH");
-
-        if (unsubBookingStatus) unsubBookingStatus();
-        unsubBookingStatus = onSnapshot(doc(db, "bookings", bookingId), (snap) => {
-          if (!snap.exists()) return;
-          const data = snap.data();
-          window.activeConfirmationBooking = data;
-
-          const badgeEl = document.getElementById("confHeaderBadge");
-          const headingEl = document.getElementById("confHeading");
-          const subheadingEl = document.getElementById("confSubheading");
-          const statusEl = document.getElementById("liveStatus");
-          const techEl = document.getElementById("liveTech");
-          const policyNoteEl = document.getElementById("confCancelPolicyNote");
-          const cancelBtn = document.getElementById("confCancelBtn");
-          const chatBtn = document.getElementById("confChatBtn");
-          const payBtn = document.getElementById("confPayBtn");
-
-          if (data.status === "Cancelled") {
-            const feeApplied = data.cancellationFee || 0;
-            badgeEl.textContent = "Booking Cancelled";
-            badgeEl.className = "px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold";
-            headingEl.textContent = "Na-cancel na ang Booking na ito.";
-            subheadingEl.textContent = feeApplied > 0
-              ? `Cancellation Charge Applied: ₱${feeApplied}`
-              : "Cancelled nang walang charge (Free Cancellation).";
-            statusEl.textContent = feeApplied > 0 ? `Cancelled (₱${feeApplied} Fee)` : "Cancelled (Free)";
-            statusEl.className = "font-extrabold text-rose-600";
-            techEl.textContent = "Cancelled by customer";
-            policyNoteEl.textContent = data.cancellationReason ? `Reason: ${data.cancellationReason}` : "";
-            cancelBtn.classList.add("hidden");
-            chatBtn.classList.add("hidden");
-            payBtn.classList.add("hidden");
-          } else if (data.status === "Completed") {
-            badgeEl.textContent = "Job Completed";
-            badgeEl.className = "px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold";
-            statusEl.textContent = "Completed";
-            statusEl.className = "font-extrabold text-blue-600";
-            techEl.textContent = data.assignedTechName || "Assigned Technician";
-            policyNoteEl.textContent = data.paymentStatus ? `Payment: ${data.paymentMethod || ""} • ${data.paymentStatus}` : "Ready for GCash / BDO Bank Transfer payment.";
-            cancelBtn.classList.add("hidden");
-            chatBtn.classList.remove("hidden");
-            payBtn.classList.remove("hidden");
-          } else if (data.status === "Accepted") {
-            const evalC = evaluateCancellationPolicy(data);
-            badgeEl.textContent = "Booking Accepted";
-            badgeEl.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold";
-            headingEl.textContent = "May Technician nang naka-assign sa Booking mo!";
-            subheadingEl.textContent = "Live status ng booking mo:";
-            statusEl.textContent = "Accepted by Technician";
-            statusEl.className = "font-extrabold text-emerald-600";
-            techEl.textContent = data.assignedTechName || "Assigned Technician";
-            policyNoteEl.textContent = evalC.reason;
-            chatBtn.classList.remove("hidden");
-            payBtn.classList.remove("hidden");
-            cancelBtn.classList.remove("hidden");
-            cancelBtn.textContent = "Cancel Booking (₱300 Fee)";
-          } else {
-            const evalC = evaluateCancellationPolicy(data);
-            badgeEl.textContent = "Booking Submitted";
-            badgeEl.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold";
-            headingEl.textContent = "Nakatanggap na ang aming Technician Dispatch!";
-            subheadingEl.textContent = "Live status ng booking mo:";
-            statusEl.textContent = "Waiting for Technician (Open)";
-            statusEl.className = "font-extrabold text-amber-600";
-            techEl.textContent = "Naghahanap ng available technician...";
-            policyNoteEl.textContent = evalC.reason;
-            chatBtn.classList.remove("hidden");
-            payBtn.classList.remove("hidden");
-            cancelBtn.classList.remove("hidden");
-            cancelBtn.textContent = evalC.isFree ? "Cancel Booking (Free)" : "Cancel Booking (₱300 Fee)";
-          }
-        });
-      } catch (err) {
-        errEl.textContent = "Hindi naipadala ang booking: " + err.message;
-        errEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = auth.currentUser ? "Confirm & Submit Booking" : "Sign In / Register to Confirm Booking";
-      }
-    }
-
-    window.resetForNewBooking = function () {
-      if (unsubBookingStatus) unsubBookingStatus();
-      window.activeConfirmationBooking = null;
-      document.getElementById("customerBookingForm").reset();
-      document.getElementById("jobDate").valueAsDate = new Date();
-      if (currentUser) {
-        const displayName = (currentUserProfile && currentUserProfile.fullName) || currentUser.displayName || "";
-        if (displayName) document.getElementById("custName").value = displayName;
-      }
-      selectedModelId = SMARTLOCK_MODELS[0].id;
-      toggleServiceMode();
-      renderModels();
-      updateEstimate();
-      document.getElementById("confirmationCard").classList.add("hidden");
-      document.getElementById("bookingCard").classList.remove("hidden");
-    };
-
-    toggleServiceMode();
-    renderModels();
-    updateEstimate();
   </script>
 </body>
 </html>
