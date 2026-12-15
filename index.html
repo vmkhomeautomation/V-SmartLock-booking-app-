@@ -152,7 +152,8 @@
             <input id="modelSearchInput" type="text" oninput="renderModelGrid()" placeholder="Search model (e.g., F-04, S11, G34C, DL05)..." class="w-full sm:w-64 px-3 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
           </div>
 
-          <div id="modelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto pr-1">
+          <!-- Full Product Grid (Displayed directly without scroll box) -->
+          <div id="modelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <!-- Rendered by JS -->
           </div>
         </div>
@@ -415,6 +416,7 @@
 
   <script>
     // Firebase Configuration (Project: v-smartlock-installer)
+    // Palitan ang apiKey ng totoong Web API Key mula sa Firebase Project Settings
     const firebaseConfig = {
       apiKey: "AIzaSyDummyReplaceWithYourFirebaseWebApiKey",
       authDomain: "v-smartlock-installer.firebaseapp.com",
@@ -485,45 +487,55 @@
 
     function renderModelGrid() {
       const grid = document.getElementById('modelGrid');
-      const query = (document.getElementById('modelSearchInput')?.value || '').toLowerCase().trim();
+      if (!grid) return;
 
-      const filtered = SMARTLOCK_CATALOG.filter(m => {
-        const matchesBrand = currentBrandFilter === 'ALL' || m.brand === currentBrandFilter;
-        const matchesQuery = !query || m.name.toLowerCase().includes(query) || m.brand.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query);
-        return matchesBrand && matchesQuery;
-      });
+      try {
+        const query = (document.getElementById('modelSearchInput')?.value || '').toLowerCase().trim();
+        const filtered = (currentBrandFilter === 'ALL' && !query)
+          ? SMARTLOCK_CATALOG
+          : SMARTLOCK_CATALOG.filter(m => {
+              const matchesBrand = currentBrandFilter === 'ALL' || m.brand === currentBrandFilter;
+              const matchesQuery = !query ||
+                m.name.toLowerCase().includes(query) ||
+                m.brand.toLowerCase().includes(query) ||
+                m.desc.toLowerCase().includes(query);
+              return matchesBrand && matchesQuery;
+            });
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-500">Walang model na tugma sa search mo.</div>`;
-        return;
-      }
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-500">Walang model na tugma sa search mo.</div>`;
+          return;
+        }
 
-      grid.innerHTML = filtered.map(m => {
-        const isSelected = selectedModel && selectedModel.id === m.id;
-        return `
-          <div onclick="selectModel('${m.id}')" class="cursor-pointer rounded-xl border-2 p-3 transition flex flex-col justify-between ${isSelected ? 'border-amber-500 bg-amber-50/60 shadow-sm' : 'border-slate-200 bg-white hover:border-amber-300'}">
-            <div>
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${m.brand === 'EZVIZ' ? 'bg-sky-100 text-sky-800' : 'bg-slate-900 text-amber-400'}">${m.brand}</span>
-                ${isSelected ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-extrabold">Selected</span>' : ''}
+        grid.innerHTML = filtered.map(m => {
+          const isSelected = selectedModel && selectedModel.id === m.id;
+          return `
+            <div onclick="selectModel('${m.id}')" class="cursor-pointer rounded-xl border-2 p-3 transition flex flex-col justify-between ${isSelected ? 'border-amber-500 bg-amber-50/60 shadow-sm' : 'border-slate-200 bg-white hover:border-amber-300'}">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${m.brand === 'EZVIZ' ? 'bg-sky-100 text-sky-800' : 'bg-slate-900 text-amber-400'}">${m.brand}</span>
+                  ${isSelected ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-extrabold">Selected</span>' : ''}
+                </div>
+                <div class="w-full h-32 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-center overflow-hidden mb-2 p-1.5">
+                  <img src="${m.img}" alt="${m.name}" onerror="this.onerror=null; this.src='https://placehold.co/200x200/f1f5f9/334155?text=${encodeURIComponent(m.name)}';" class="max-h-full max-w-full object-contain" />
+                </div>
+                <div class="text-xs font-extrabold text-slate-900">${m.name}</div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${m.desc}</p>
               </div>
-              <div class="w-full h-32 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-center overflow-hidden mb-2 p-1.5">
-                <img src="${m.img}" alt="${m.name}" onerror="this.onerror=null; this.src='https://placehold.co/200x200/f1f5f9/334155?text=${encodeURIComponent(m.name)}';" class="max-h-full max-w-full object-contain" />
+              <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-sm font-extrabold text-amber-700">₱${Number(m.price || 0).toLocaleString()}</span>
+                <span class="text-[10px] font-bold text-emerald-700">FREE Install</span>
               </div>
-              <div class="text-xs font-extrabold text-slate-900">${m.name}</div>
-              <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${m.desc}</p>
             </div>
-            <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
-              <span class="text-sm font-extrabold text-amber-700">₱${m.price.toLocaleString()}</span>
-              <span class="text-[10px] font-bold text-emerald-700">FREE Install</span>
-            </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
 
-      const badge = document.getElementById('selectedModelBadge');
-      if (badge && selectedModel) {
-        badge.textContent = `Selected: ${selectedModel.name} (₱${selectedModel.price.toLocaleString()})`;
+        const badge = document.getElementById('selectedModelBadge');
+        if (badge && selectedModel) {
+          badge.textContent = `Selected: ${selectedModel.name} (₱${Number(selectedModel.price || 0).toLocaleString()})`;
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="col-span-full rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700 font-semibold">Catalog render error: ${err.message}</div>`;
       }
     }
 
@@ -858,4 +870,42 @@
           snap.forEach(doc => {
             const m = doc.data();
             const isMe = m.senderRole === 'customer';
-            const div = document.
+            const div = document.createElement('div');
+            div.className = `flex ${isMe ? 'justify-end' : 'justify-start'}`;
+            div.innerHTML = `<div class="max-w-[80%] px-3 py-2 rounded-xl text-xs ${isMe ? 'bg-amber-500 text-slate-950 font-semibold' : 'bg-white border border-slate-200 text-slate-800'}">${m.text}</div>`;
+            box.appendChild(div);
+          });
+          box.scrollTop = box.scrollHeight;
+        });
+    }
+
+    function closeChatModal() {
+      document.getElementById('chatModal').classList.add('hidden');
+      if (chatUnsubscribe) chatUnsubscribe();
+    }
+
+    async function sendCustomerChatMessage(e) {
+      e.preventDefault();
+      if (!activeChatBookingId || !currentUser) return;
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await db.collection('bookings').doc(activeChatBookingId).collection('messages').add({
+        text,
+        senderUid: currentUser.uid,
+        senderName: currentUser.displayName || currentUser.email,
+        senderRole: 'customer',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      document.getElementById('jobDate').value = tomorrow;
+      renderModelGrid();
+      updateEstimate();
+    });
+  </script>
+</body>
+</html>
